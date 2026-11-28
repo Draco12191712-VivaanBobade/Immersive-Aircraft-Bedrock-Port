@@ -2544,6 +2544,1086 @@
           ]
         }
       }
+    },
+    "animation.ia.rider.roll_m180": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 180"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m178": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 178"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m176": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 176"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m174": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 174"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m172": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 172"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m170": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 170"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m168": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 168"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m166": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 166"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m164": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 164"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m162": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 162"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m160": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 160"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m158": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 158"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m156": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 156"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m154": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 154"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m152": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 152"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m150": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 150"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m148": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 148"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m146": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 146"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m144": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 144"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m142": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 142"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m140": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 140"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m138": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 138"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m136": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 136"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m134": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 134"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m132": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 132"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m130": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 130"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m128": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 128"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m126": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 126"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m124": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 124"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m122": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 122"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m120": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 120"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m118": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 118"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m116": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 116"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m114": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 114"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m112": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 112"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m110": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 110"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m108": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 108"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m106": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 106"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m104": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 104"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m102": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 102"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m100": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 100"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m98": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 98"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m96": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 96"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m94": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 94"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_m92": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 92"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p92": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -92"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p94": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -94"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p96": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -96"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p98": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -98"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p100": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -100"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p102": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -102"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p104": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -104"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p106": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -106"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p108": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -108"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p110": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -110"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p112": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -112"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p114": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -114"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p116": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -116"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p118": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -118"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p120": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -120"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p122": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -122"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p124": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -124"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p126": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -126"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p128": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -128"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p130": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -130"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p132": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -132"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p134": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -134"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p136": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -136"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p138": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -138"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p140": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -140"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p142": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -142"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p144": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -144"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p146": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -146"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p148": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -148"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p150": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -150"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p152": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -152"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p154": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -154"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p156": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -156"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p158": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -158"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p160": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -160"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p162": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -162"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p164": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -164"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p166": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -166"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p168": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -168"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p170": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -170"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p172": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -172"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p174": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -174"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p176": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -176"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p178": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -178"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.roll_p180": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -180"
+          ]
+        }
+      }
     }
   }
 }

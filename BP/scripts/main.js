@@ -19,6 +19,8 @@ var w = mc.world,
   BlockPermutation = mc.BlockPermutation,
   LocationWaypoint = mc.LocationWaypoint,
   WaypointTexture = mc.WaypointTexture,
+  BlockVolume = mc.BlockVolume,
+  BiomeTypes = mc.BiomeTypes,
   ActionFormData = mui.ActionFormData,
   ModalFormData = mui.ModalFormData,
   MessageFormData = mui.MessageFormData;
@@ -3462,11 +3464,14 @@ function cfi(e, s, W, q, ix, p) {
   if (AF && !afw(W)) return;
   var mt = { pos: v3(q.m.x, q.m.y, q.m.z), mat: q.m.matrix };
   if (W.t == "rc") {
+    var pq = pst(p),
+      au = AF && AF.rc && pq.rcT >= T - 4;
+    if (AF && !AF.v && !au) return;
     var o = q.rl;
     q.rl += 0.25;
     if (Math.floor(o) != Math.floor(q.rl)) {
       if (spa(e, s, q, gc().gunpowderAmmunition, 10))
-        frc(e, s, mt, vdr(p, e, 4 * (s.u.weaponRange || 1)));
+        frc(e, s, mt, au ? nm(ad(pq.rcp, sc(ad(mv(rmx(s), mt.pos), e.location), -1))) : vdr(p, e, 4 * (s.u.weaponRange || 1)));
     }
   } else if (W.t == "hc") {
     if (q.cd <= 0) {
@@ -3495,8 +3500,51 @@ function afw(W) {
   var d = WPI[W.id];
   if (!d || W.t == "ts" || W.t == "bb" || W.t == "ap" || BMB[d.kind] || d.kind == "flare" || d.kind == "smoke")
     return false;
-  if (W.t == "rc") return AF.v;
+  if (W.t == "rc") return AF.v || !!AF.rc;
   return d.mount == "FRONT" ? AF.f : d.mount == "ROTATING" ? AF.v : false;
+}
+function hrc(e, s, p) {
+  var rs = rdr(e);
+  for (var k in s.wp) {
+    if (s.wp[k].t != "rc") continue;
+    var g = gun(rs, s.wp[k].off);
+    if (g && g.id == p.id) return true;
+  }
+  return false;
+}
+function rca(e, s, p) {
+  var h = p.getHeadLocation(),
+    dm = p.dimension,
+    lq = pst(p).lk,
+    b = null,
+    bs = 1e9,
+    cs = [],
+    vs = 4 * (s.u.weaponRange || 1);
+  var lt = lq ? w.getEntity(lq) : undefined;
+  if (lt && lt.isValid && lt.dimension.id == dm.id) cs.push(lt);
+  for (var x of dm.getEntities({ location: h, maxDistance: 64, families: ["monster"] })) cs.push(x);
+  for (var a of AL) if (a.d == dm.id && a.e.isValid && a.e.id != e.id && rdr(a.e).some(isP)) cs.push(a.e);
+  for (var t of cs) {
+    if (!tok(t, e, p) || rdo(t) === e || (isA(t) && rdr(t).some(function (y) {
+      return y.id == p.id;
+    })))
+      continue;
+    var to = ad(tgc(t), sc(h, -1)),
+      dd = ln(to),
+      sc0 = dd * (t.id == lq ? 0.3 : 1);
+    if (dd < 2 || dd > 64 || sc0 >= bs || to.y / dd < -0.9) continue;
+    try {
+      if (dm.getBlockFromRay(h, nm(to), { maxDistance: dd - 1, includeLiquidBlocks: false, includePassableBlocks: false })) continue;
+    } catch (z) { }
+    b = t;
+    bs = sc0;
+  }
+  if (!b) return null;
+  var c = tgc(b),
+    rv = ad(tvl(b), sc(sv(s), -1)),
+    tt = ln(ad(c, sc(h, -1))) / vs;
+  for (var i = 0; i < 3; i++) tt = ln(ad(ad(c, sc(rv, tt)), sc(h, -1))) / vs;
+  return ad(c, sc(rv, tt));
 }
 function afm(e, s, p, mo) {
   var o = { v: false, f: false },
@@ -4396,24 +4444,27 @@ function ndv(e, s, c, rs, pi, og, iw) {
       return;
     }
     if (s.dvt > 400) return cra(e, s);
-    if (s.dv == 1 && (ut(e, s) > 0 || s.wf || !c.nosedives)) {
+    if (s.dv == 1 && ((s.dvs ? s.tg > 0.05 || s.ap : ut(e, s) > 0) || s.wf || !c.nosedives)) {
       s.dv = 0;
+      s.dvs = false;
       s.dpt = undefined;
       return;
     }
     brn(e, s);
     return;
   }
-  if (c.nosedives && s.oof && !s.wf && !og && !iw && s.d.cls == "airplane") {
+  if (c.nosedives && (s.oof || (s.stl > 20 && (s.agl || 99) > 6)) && !s.wf && !og && !iw && s.d.cls == "airplane") {
     s.dv = 1;
+    s.dvs = !s.oof;
     s.dvt = 0;
     s.dvy = l.y;
     s.dpt = undefined;
-    if (isP(pi)) say(pi, { rawtext: [{ text: "§c§l" }, { translate: "ia.hud.dive" }] });
+    if (isP(pi)) say(pi, { rawtext: [{ text: "§c§l" }, { translate: s.dvs ? "ia.hud.stall" : "ia.hud.dive" }] });
   }
 }
 function dwn(e, s, pi) {
   s.dv = 2;
+  s.dvs = false;
   s.dvt = 0;
   s.dvy = e.location.y;
   s.dpt = undefined;
@@ -4431,6 +4482,14 @@ function dwn(e, s, pi) {
   for (var r of rdr(e)) if (isP(r)) say(r, { rawtext: [{ text: "§c§l" }, { translate: "ia.hud.shotdown" }] });
 }
 function dvp(e, s) {
+  if (s.dvs) {
+    s.dpt = Math.min(70, (s.dpt === undefined ? s.pit : s.dpt) + 3);
+    s.pit = s.dpt;
+    s.vx *= 0.97;
+    s.vz *= 0.97;
+    s.vy = Math.max(s.vy - 0.05, -1.4);
+    return;
+  }
   if (s.d.cls == "airplane") {
     s.dpt = Math.min(88, (s.dpt === undefined ? s.pit : s.dpt) + ((s.dpt === undefined ? s.pit : s.dpt) < 55 ? 6 : 2));
     s.pit = s.dpt;
@@ -5405,7 +5464,8 @@ function syn(e, s, rs) {
     spp(e, s, "ia:wpn" + k, W ? WPI[W.id].id : 0);
     if (W) {
       var g = gun(rs, W.off),
-        dw = g ? g.getViewDirection() : fw(s);
+        gq = g && W.t == "rc" ? pst(g) : null,
+        dw = gq && gq.rcT >= T - 6 ? nm(ad(gq.rcp, sc(g.getHeadLocation(), -1))) : g ? g.getViewDirection() : fw(s);
       R = R || tp(rmx(s));
       var lc = mv(R, dw);
       spp(
@@ -5609,9 +5669,11 @@ function tk(e, s) {
     iw = e.isInWater;
   upg(e, s);
   s.oof = d.fuelType != "fat" && rs.length > 0 && ut(e, s) == 0;
+  s.tgr = og || iw || !rs.length ? 0 : Math.max(s.tgr || 0, s.tg);
+  s.stl = d.cls == "airplane" && isP(pi) && !og && !iw && !s.ap && !s.oof && !s.wf && s.tg <= 0.001 && s.tgr > 0.2 && c.nosedives ? (s.stl || 0) + 1 : 0;
   ndv(e, s, c, rs, pi, og, iw);
   if (!e.isValid) return;
-  if (s.oof && !og && s.tc % 5 == 0) {
+  if ((s.oof || s.stl) && !og && s.tc % 5 == 0) {
     var gh = null;
     try {
       gh = e.dimension.getBlockFromRay(l, v3(0, -1, 0), {
@@ -5782,6 +5844,11 @@ function tk(e, s) {
   }
   if (T % 10 == 0) vld(e, s);
   if (s.dv) dvp(e, s);
+  if (s.mv) mvt(e, s, rs);
+  else if (s.hld) {
+    if (og || !rs.length) s.hld = 0;
+    else s.rol = s.hld;
+  }
   s.pit = s.pit - Math.floor((s.pit + 180) / 360) * 360;
   s.yaw = wr(s.yaw);
   var cv = e.getVelocity();
@@ -5822,7 +5889,7 @@ function hul(s) {
 function rhl(e, s, p) {
   var o = [hul(s)],
     q = pst(p);
-  if (s.dv) o.push({ rawtext: [{ text: T % 10 < 5 ? "§c§l" : "§6§l" }, { translate: s.dv == 2 ? "ia.hud.down" : "ia.hud.dive" }] });
+  if (s.dv) o.push({ rawtext: [{ text: T % 10 < 5 ? "§c§l" : "§6§l" }, { translate: s.dv == 2 ? "ia.hud.down" : s.dvs ? "ia.hud.stall" : "ia.hud.dive" }] });
   if (s.u.parachutes > 1.5 && !e.isOnGround) o.push({ rawtext: [{ text: "§a[" }, { translate: "ia.hud.eject" }, { text: "] §7" }, { translate: tch(p) ? "ia.hud.eject.touch" : "ia.hud.eject.key" }] });
   if (wls(p, e, s).length)
     o.push({ rawtext: [{ text: q.fl ? "§c● " : "§8● §7" }, wnm(p, e, s), { text: q.fl ? " §c" : "" }, { translate: q.fl ? "ia.hud.firing" : "ia.hud.ready" }] });
@@ -5980,7 +6047,15 @@ function ptk(p) {
     if (T % 2 == 0) tla(r, s, p, q);
     if (T % 2 == 0 && q.at > 20 && (gc().autoFire || q.lk)) {
       var am = afm(r, s, p, gc().autoFire);
-      if (am.v || am.f) {
+      if (gc().autoFire && hrc(r, s, p)) {
+        var ra = rca(r, s, p);
+        if (ra) {
+          q.rcp = ra;
+          q.rcT = T;
+          am.rc = true;
+        }
+      }
+      if (am.v || am.f || am.rc) {
         q.afu = T + 6;
         q.afm = am;
       }
@@ -5992,7 +6067,7 @@ function ptk(p) {
       AF = null;
     }
     if (T % 2 == 0) {
-      if (ptl(p)) rtl(p, q, s);
+      if (ptl(p) || s.mv || s.hld) rtl(p, q, s);
       else rtx(p, q);
     }
     var r0 = rdr(r)[0];
@@ -6067,7 +6142,7 @@ function atg(n) {
 }
 function rtl(p, q, s) {
   var a = Math.round(cl(wr(s.pc["ia:rx"] || 0), -180, 180) / 3) * 3,
-    b = Math.round(cl(s.pc["ia:rz"] || 0, -90, 90) / 2) * 2,
+    b = Math.round(cl(wr(s.pc["ia:rz"] || 0), -180, 180) / 2) * 2,
     o = { blendOutTime: 0.15, stopExpression: "!q.is_riding" };
   try {
     if (a !== q.tp || T % 40 == 0) {
@@ -6610,17 +6685,91 @@ function sws(e, p, j, n) {
       say(p, { translate: "immersive_aircraft.seat_selected", with: [String(k + 1)] });
   });
 }
+var APB = [
+  ["plains", /^(plains|sunflower_plains)$/, 0],
+  ["forest", /^(forest|forest_hills|flower_forest|birch_forest.*)$/, 0],
+  ["dark_forest", /^roofed_forest/, 0],
+  ["taiga", /^(taiga.*|mega_taiga.*|redwood_taiga.*)$/, 0],
+  ["snowy", /^(cold_taiga.*|ice_plains|ice_mountains|snowy_slopes|grove|cold_beach|frozen_river)$/, 0],
+  ["ice_spikes", /^ice_plains_spikes$/, 0],
+  ["mountains", /^(extreme_hills.*|stony_peaks|jagged_peaks|frozen_peaks|meadow)$/, 0],
+  ["desert", /^desert/, 0],
+  ["badlands", /^mesa/, 0],
+  ["savanna", /^savanna/, 0],
+  ["jungle", /^(jungle.*|bamboo_jungle.*)$/, 0],
+  ["swamp", /^(swampland.*|mangrove_swamp)$/, 0],
+  ["cherry_grove", /^cherry_grove$/, 0],
+  ["mushroom", /^mushroom_island/, 0],
+  ["ocean", /ocean$/, 0],
+  ["beach", /^(beach|stone_beach)$/, 0],
+  ["river", /^river$/, 0],
+  ["pale_garden", /^pale_garden$/, 0],
+  ["nether_wastes", /^(hell|nether_wastes)$/, 1],
+  ["crimson_forest", /^crimson_forest$/, 1],
+  ["warped_forest", /^warped_forest$/, 1],
+  ["soul_sand_valley", /^soul_?sand_valley$/, 1],
+  ["basalt_deltas", /^basalt_deltas$/, 1],
+];
+var APS = [
+  ["village", ["minecraft:bell"], 0, -14, 8],
+  ["desert_pyramid", ["minecraft:blue_terracotta"], 0, -16, 8],
+  ["jungle_temple", ["minecraft:sticky_piston"], 0, -16, 12],
+  ["ocean_monument", ["minecraft:sea_lantern", "minecraft:dark_prismarine"], 0, -32, 2],
+  ["ruined_portal", ["minecraft:crying_obsidian"], 0, -10, 10],
+  ["nether_fortress", ["minecraft:nether_brick_fence"], 1, 30, 118],
+  ["bastion", ["minecraft:gilded_blackstone"], 1, 30, 118],
+  ["end_city", ["minecraft:purpur_block", "minecraft:end_rod"], 2, 40, 170],
+];
+var APBX = null;
+var ABD = /water|lava|leaves|fire|cactus|magma|powder_snow|berry|dripstone|campfire|bamboo$/;
+function dmx(dm) {
+  return dm.id == "minecraft:nether" ? 1 : dm.id == "minecraft:the_end" ? 2 : 0;
+}
+function bid(b) {
+  return String((b && b.id) || b).replace(/^minecraft:/, "").toLowerCase();
+}
+function apb(di) {
+  if (!APBX) {
+    var ids = [];
+    try {
+      ids = BiomeTypes.getAll().map(bid);
+    } catch (x) { }
+    APBX = APB.filter(function (b) {
+      return !ids.length || ids.some(function (i) {
+        return b[1].test(i);
+      });
+    });
+  }
+  return APBX.filter(function (b) {
+    return b[2] == di;
+  });
+}
+function apn(o) {
+  return o.m == "b"
+    ? { translate: "ia.biome." + o.v }
+    : o.m == "s"
+      ? { translate: "ia.structure." + o.v }
+      : { text: o.n || "?" };
+}
 function apo(e, s, p, on) {
   s.ap = on;
   s.apa = false;
   s.apt = undefined;
+  s.aph = undefined;
+  s.apr = undefined;
+  s.aps2 = undefined;
+  s.apk = undefined;
+  s.apv = undefined;
+  s.apn2 = false;
+  s.apb2 = false;
   s.apy = s.yaw;
   s.apw = s.yaw;
-  if (on && !s.apd) {
+  if (on && !s.apj) {
     var x = e.getDynamicProperty("ia:apd");
     if (typeof x == "string")
       try {
-        s.apd = JSON.parse(x);
+        var o = JSON.parse(x);
+        s.apj = o instanceof Array ? { m: "c", d: o, l: false } : o;
       } catch (z) { }
   }
   say(p, { translate: on ? "ia.ap.on" : "ia.ap.off" });
@@ -6629,100 +6778,584 @@ function apo(e, s, p, on) {
 function apf(p, e) {
   var s = gs(e),
     f = new ActionFormData(),
-    a = [];
+    a = [],
+    di = dmx(e.dimension);
   f.title({ translate: "ia.ap.title" });
-  f.button({ translate: "ia.ap.straight" });
-  a.push("s");
   f.button({ translate: "ia.ap.coords" });
   a.push("c");
+  f.button({ translate: "ia.ap.player" });
+  a.push("p");
+  f.button({ translate: "ia.ap.biome" });
+  a.push("b");
+  f.button({ translate: "ia.ap.structure" });
+  a.push("s");
   f.button({ translate: "ia.ap.finder" });
   a.push("f");
+  f.button({ translate: "ia.ap.straight" });
+  a.push("x");
+  if (s.ap) {
+    f.button({ translate: "ia.ap.stop" });
+    a.push("o");
+  }
   shw(f, p, function (r) {
     if (r.canceled || r.selection === undefined || !e.isValid) return;
     var x = a[r.selection];
-    if (x == "s") aps(e, s, p, null);
-    else if (x == "f") {
+    if (x == "o") return apo(e, s, p, false);
+    if (x == "x") return aps(e, s, p, { m: "x" });
+    if (x == "f") {
       var it = hnd(p),
         id = it && it.typeId == "ia:aircraft_finder" ? it.getDynamicProperty("ia:bind") : undefined,
         L0 = typeof id == "string" ? flc(id) : null;
       if (!L0) say(p, { translate: "ia.ap.no_finder" });
-      else aps(e, s, p, [Math.round(L0[0]), Math.round(L0[2])]);
-    } else {
-      var l = e.location,
-        m = new ModalFormData();
-      m.title({ translate: "ia.ap.coords" });
-      m.textField({ translate: "ia.ap.x" }, String(Math.round(l.x)), {
-        defaultValue: String(Math.round(l.x)),
-      });
-      m.textField({ translate: "ia.ap.z" }, String(Math.round(l.z)), {
-        defaultValue: String(Math.round(l.z)),
-      });
-      shw(m, p, function (r2) {
-        if (r2.canceled || !r2.formValues || !e.isValid) return;
-        var nx = parseFloat(r2.formValues[0]),
-          nz = parseFloat(r2.formValues[1]);
-        if (isFinite(nx) && isFinite(nz)) aps(e, s, p, [Math.round(nx), Math.round(nz)]);
-      });
+      else aps(e, s, p, { m: "c", d: [Math.round(L0[0]), Math.round(L0[2])], l: true });
+      return;
     }
+    var m = new ModalFormData(),
+      ls = [];
+    if (x == "c") {
+      var l = e.location;
+      m.title({ translate: "ia.ap.coords" });
+      m.textField({ translate: "ia.ap.x" }, String(Math.round(l.x)), { defaultValue: String(Math.round(l.x)) });
+      m.textField({ translate: "ia.ap.z" }, String(Math.round(l.z)), { defaultValue: String(Math.round(l.z)) });
+    } else if (x == "p") {
+      ls = w.getAllPlayers().filter(function (q) {
+        return q.id != p.id;
+      });
+      if (!ls.length) return say(p, { translate: "ia.ap.no_players" });
+      m.title({ translate: "ia.ap.player" });
+      m.dropdown({ translate: "ia.ap.player.pick" }, ls.map(function (q) {
+        return q.name;
+      }));
+    } else if (x == "b") {
+      ls = apb(di);
+      if (!ls.length) return say(p, { translate: "ia.ap.none_here" });
+      m.title({ translate: "ia.ap.biome" });
+      m.dropdown({ translate: "ia.ap.biome.pick" }, ls.map(function (b) {
+        return { translate: "ia.biome." + b[0] };
+      }));
+    } else {
+      ls = APS.filter(function (t) {
+        return t[2] == di;
+      });
+      if (!ls.length) return say(p, { translate: "ia.ap.none_here" });
+      m.title({ translate: "ia.ap.structure" });
+      m.dropdown({ translate: "ia.ap.structure.pick" }, ls.map(function (t) {
+        return { translate: "ia.structure." + t[0] };
+      }));
+    }
+    m.toggle({ translate: "ia.ap.land" }, { defaultValue: true });
+    shw(m, p, function (r2) {
+      if (r2.canceled || !r2.formValues || !e.isValid) return;
+      var v = r2.formValues,
+        ld = v[v.length - 1] !== false;
+      if (x == "c") {
+        var nx = parseFloat(v[0]),
+          nz = parseFloat(v[1]);
+        if (isFinite(nx) && isFinite(nz)) aps(e, s, p, { m: "c", d: [Math.round(nx), Math.round(nz)], l: ld });
+      } else if (x == "p") {
+        var q = ls[v[0]];
+        if (q) aps(e, s, p, { m: "p", v: q.id, n: q.name, l: ld });
+      } else if (ls[v[0]]) aps(e, s, p, { m: x, v: ls[v[0]][0], l: ld });
+    });
   });
 }
-function aps(e, s, p, d) {
-  s.apd = d;
+function aps(e, s, p, o) {
+  var w0 = s.ap;
+  s.apj = o;
+  if (!w0) apo(e, s, p, true);
   s.apa = false;
-  e.setDynamicProperty("ia:apd", d ? JSON.stringify(d) : undefined);
+  s.aph = undefined;
+  s.apr = undefined;
+  s.aps2 = undefined;
+  s.apq = undefined;
+  s.apk = undefined;
+  s.apv = undefined;
+  s.apn2 = false;
+  s.apb2 = false;
+  e.setDynamicProperty("ia:apd", JSON.stringify(o));
   say(
     p,
-    d
-      ? { translate: "ia.ap.set", with: [String(d[0]), String(d[1])] }
-      : { translate: "ia.ap.cruise" },
+    o.m == "c"
+      ? { translate: "ia.ap.set", with: [String(o.d[0]), String(o.d[1])] }
+      : o.m == "x"
+        ? { translate: "ia.ap.cruise" }
+        : o.m == "p"
+          ? { translate: "ia.ap.follow", with: { rawtext: [apn(o)] } }
+          : { translate: "ia.ap.search", with: { rawtext: [apn(o)] } },
   );
 }
-function apg(e, s, yw) {
-  var l = e.location,
-    dm = e.dimension,
-    nt = dm.id == "minecraft:nether",
-    hr = dm.heightRange,
-    tg = nt ? 90 : 100,
-    d = v3(-Math.sin(rd(yw)), 0, Math.cos(rd(yw))),
-    y0 = nt ? l.y : Math.max(l.y, tg) + 40;
-  for (var k of [0, 12, 28, 48, 72]) {
-    var o = v3(l.x + d.x * k, Math.min(y0, hr.max - 1), l.z + d.z * k);
-    try {
-      var h = dm.getBlockFromRay(o, v3(0, -1, 0), {
-        maxDistance: 320,
+function aht(dm, x, z, nt, y) {
+  try {
+    if (!dm.isChunkLoaded(v3(x, 0, z))) return null;
+    if (nt) {
+      var h = dm.getBlockFromRay(v3(x, Math.min(y + 6, 120), z), v3(0, -1, 0), {
+        maxDistance: 150,
         includeLiquidBlocks: true,
         includePassableBlocks: false,
       });
-      if (h) tg = Math.max(tg, h.block.location.y + 18);
-    } catch (x) { }
+      return h ? h.block.location.y : dm.heightRange.min;
+    }
+    var b = dm.getTopmostBlock({ x: x, z: z });
+    return b ? b.location.y : null;
+  } catch (k) {
+    return null;
   }
+}
+function agd(dm, x, z, nt, y) {
+  var t = aht(dm, x, z, nt, y);
+  if (t === null) return null;
   try {
-    var fh = dm.getBlockFromRay(l, d, {
-      maxDistance: 64,
-      includeLiquidBlocks: false,
+    var h = dm.getBlockFromRay(v3(x, t + 1.5, z), v3(0, -1, 0), {
+      maxDistance: 12,
+      includeLiquidBlocks: true,
       includePassableBlocks: false,
     });
-    if (fh) tg = Math.max(tg, fh.block.location.y + 24);
-  } catch (x) { }
-  return Math.min(tg, nt ? 112 : hr.max - 12);
+    return h ? { y: h.block.location.y, t: h.block.typeId } : null;
+  } catch (k) {
+    return null;
+  }
+}
+function apg(e, s, yw, far, cr0) {
+  var l = e.location,
+    dm = e.dimension,
+    nt = dmx(dm) == 1,
+    hr = dm.heightRange,
+    cr = cr0 || (s.d.cls == "airplane" ? 16 : 10),
+    d = v3(-Math.sin(rd(yw)), 0, Math.cos(rd(yw))),
+    r = v3(d.z, 0, -d.x),
+    top = -1e4,
+    un = false;
+  for (var k of [0, 6, 12, 20, 30, 42, 56, 72, 92, 116, 144]) {
+    if (far !== undefined && k > far + 10) break;
+    for (var j = -1; j <= 1; j++) {
+      var h = aht(dm, l.x + d.x * k + r.x * j * 6, l.z + d.z * k + r.z * j * 6, nt, l.y);
+      if (h === null) un = true;
+      else top = Math.max(top, h);
+    }
+  }
+  var tg = top < -9e3 ? l.y : top + cr;
+  if (un && top > -9e3) tg = Math.max(tg, Math.min(l.y, top + 60));
+  return Math.min(Math.max(tg, hr.min + 10), nt ? 112 : hr.max - 12);
+}
+function apx(e, s, sp) {
+  var l = e.location,
+    dm = e.dimension,
+    D = Math.max(24, sp * 70),
+    o = v3(l.x, l.y + Math.max(0.5, ((s.d.size || [2, 1])[1] || 1) * 0.5), l.z);
+  var fn = function (a) {
+    try {
+      var h = dm.getBlockFromRay(o, v3(-Math.sin(rd(a)), 0, Math.cos(rd(a))), {
+        maxDistance: D,
+        includeLiquidBlocks: false,
+        includePassableBlocks: false,
+      });
+      return h ? { d: ln(ad(h.block.location, sc(o, -1))), p: h.block.location } : null;
+    } catch (x) {
+      return null;
+    }
+  };
+  fn.D = D;
+  return fn;
+}
+function apyw(e, s, yw) {
+  s.apw = yw;
+  s.mx = s.d.cls == "quadrocopter" ? 0 : cl((-wr(yw - s.yaw) - s.px.s * P(s, "yawSpeed") * 8) / 20, -1, 1);
+}
+function appt(s, pt) {
+  s.mz = cl((pt - s.pit - s.pz.s * P(s, "pitchSpeed") * 8) / 20, -1, 1);
+}
+function apk(e, s, g) {
+  var l = e.location,
+    dm = e.dimension,
+    nt = dmx(dm) == 1,
+    b0 = g ? (Math.atan2(-(g.x - l.x), g.z - l.z) * 180) / Math.PI : s.yaw,
+    ba = b0,
+    bl = -1;
+  for (var i = 0; i < 16; i++) {
+    var a = b0 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 22.5,
+      d = v3(-Math.sin(rd(a)), 0, Math.cos(rd(a))),
+      L = 48;
+    for (var hh of [0.6, 2.2]) {
+      try {
+        var hb = dm.getBlockFromRay(v3(l.x, l.y + hh, l.z), d, {
+          maxDistance: 48,
+          includeLiquidBlocks: false,
+          includePassableBlocks: false,
+        });
+        if (hb) L = Math.min(L, ln(ad(hb.block.location, sc(l, -1))));
+      } catch (x) { }
+    }
+    for (var k = 6; k < L; k += 6) {
+      var q = agd(dm, l.x + d.x * k, l.z + d.z * k, nt, l.y);
+      if (q && q.y >= Math.floor(l.y)) {
+        L = k;
+        break;
+      }
+    }
+    if (L >= 44) return a;
+    if (L > bl) {
+      bl = L;
+      ba = a;
+    }
+  }
+  return ba;
+}
+function tko(e, s, pi, g) {
+  var l = e.location,
+    c = s.d.cls,
+    og = e.isOnGround;
+  if (T % 20 == 0) say(pi, { translate: "ia.ap.takeoff" });
+  if (s.apk === undefined) s.apk = (c == "airplane" || c == "gyrodyne") && og ? apk(e, s, g) : s.yaw;
+  var ty = apg(e, s, s.apk, 40);
+  if (c == "airplane") {
+    apyw(e, s, s.apk);
+    s.my = 0;
+    if (og) {
+      var al = Math.abs(wr(s.apk - s.yaw)) < 6;
+      stg(e, s, al ? 1 : 0);
+      s.tx = al ? 1 : 0;
+      s.lu = al ? 1 : 0;
+      appt(s, 0);
+      return false;
+    }
+    stg(e, s, 1);
+    s.tx = 0;
+    s.lu = 0;
+    appt(s, -12);
+    return (s.agl || 99) > 10 && l.y > ty - 8;
+  }
+  apyw(e, s, s.apk);
+  var al2 = !og || Math.abs(wr(s.apk - s.yaw)) < 8;
+  s.my = al2 ? 1 : 0;
+  s.mz = c == "gyrodyne" && s.tg < 1 && al2 ? 1 : 0;
+  return !og && (s.agl || 99) > 8 && l.y > ty - 6;
+}
+function apfl(dm, x, z, nt, y0, rf) {
+  var c = agd(dm, x, z, nt, y0);
+  if (!c || ABD.test(c.t)) return null;
+  var my = c.y;
+  for (var j = 0; j < 8; j++) {
+    var q = agd(dm, x + Math.cos(j * 0.785) * rf, z + Math.sin(j * 0.785) * rf, nt, y0);
+    if (!q || ABD.test(q.t) || Math.abs(q.y - c.y) > 1) return null;
+    my = Math.max(my, q.y);
+  }
+  return { x: Math.floor(x) + 0.5, z: Math.floor(z) + 0.5, y: my };
+}
+function apr(e, s, x, z, nt, y0) {
+  var dm = e.dimension,
+    L = s.k == "bamboo_hopper" ? 64 : 56,
+    l = e.location,
+    b0 = (Math.atan2(-(x - l.x), z - l.z) * 180) / Math.PI,
+    st = agd(dm, x, z, nt, y0);
+  if (!st || ABD.test(st.t)) return null;
+  for (var i = 0; i < 8; i++) {
+    var a = b0 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 45,
+      d = v3(-Math.sin(rd(a)), 0, Math.cos(rd(a))),
+      r = v3(d.z, 0, -d.x),
+      ok = true;
+    for (var k = 0; k <= L && ok; k += 5)
+      for (var j = -1; j <= 1 && ok; j++) {
+        var q = agd(dm, x + d.x * k + r.x * j * 2.5, z + d.z * k + r.z * j * 2.5, nt, y0);
+        if (!q || ABD.test(q.t) || Math.abs(q.y - st.y) > 1) ok = false;
+      }
+    for (var k2 = 10; k2 <= 130 && ok; k2 += 10) {
+      var h = aht(dm, x - d.x * k2, z - d.z * k2, nt, y0);
+      if (h !== null && h > st.y - 0.5 + (k2 + 6) * 0.12) ok = false;
+    }
+    if (ok) return { x: x, z: z, y: st.y, yw: a, L: L };
+  }
+  return null;
+}
+function aplS(e, s, g, mn) {
+  var pl = s.d.cls == "airplane",
+    q = s.aps2;
+  if (!q || q.gx != g.x || q.gz != g.z) {
+    var cs = [];
+    for (var r = mn || 0; r <= (pl ? 64 : 56); r += pl ? 8 : 4) {
+      var n = r ? Math.max(6, Math.round(r / (pl ? 3 : 2))) : 1;
+      for (var i = 0; i < n; i++) cs.push([g.x + Math.cos((i / n) * 6.283) * r, g.z + Math.sin((i / n) * 6.283) * r]);
+    }
+    q = s.aps2 = { gx: g.x, gz: g.z, c: cs, i: 0 };
+  }
+  var dm = e.dimension,
+    nt = dmx(dm) == 1,
+    y0 = e.location.y,
+    rf = Math.ceil(((s.d.size || [2])[0] || 2) / 2) + 1;
+  for (var k = 0; k < (pl ? 3 : 8) && q.i < q.c.length; k++, q.i++) {
+    var x = q.c[q.i][0],
+      z = q.c[q.i][1],
+      R = pl ? apr(e, s, x, z, nt, y0) : apfl(dm, x, z, nt, y0, rf);
+    if (R) return R;
+  }
+  return q.i >= q.c.length ? null : undefined;
+}
+function apdn(e, s, pi) {
+  if (s.d.cls == "airplane") stg(e, s, 0);
+  s.apj = undefined;
+  e.setDynamicProperty("ia:apd", undefined);
+  apo(e, s, pi, false);
+  pi.onScreenDisplay.setTitle({ translate: "ia.ap.landed" }, {
+    fadeInDuration: 5,
+    stayDuration: 40,
+    fadeOutDuration: 10,
+  });
+  e.dimension.playSound("random.levelup", e.location);
+}
+function apLa(e, s, pi, R) {
+  var l = e.location,
+    d = v3(-Math.sin(rd(R.yw)), 0, Math.cos(rd(R.yw))),
+    tx = R.x + d.x * 6,
+    tz = R.z + d.z * 6,
+    rx = l.x - tx,
+    rz = l.z - tz,
+    at = rx * d.x + rz * d.z,
+    xt = rx * d.z - rz * d.x,
+    sp = ln(sv(s)),
+    og = e.isOnGround,
+    gy = R.y + 1,
+    he = Math.abs(wr(R.yw - s.yaw)),
+    gp = gy + 1 + Math.max(0, -at) * 0.12;
+  s.my = 0;
+  s.tx = 0;
+  s.lu = 0;
+  if (og && s.aph != "r") s.aph = "r";
+  if (s.aph == "a") {
+    var yw;
+    if (at > -45) s.apb2 = false;
+    if (at < -150) s.apb2 = true;
+    if (!s.apb2) {
+      var bx = tx - d.x * 175,
+        bz = tz - d.z * 175;
+      yw = (Math.atan2(-(bx - l.x), bz - l.z) * 180) / Math.PI;
+    } else yw = R.yw + cl(xt * 3, -80, 80);
+    if (s.apb2 && at <= -60 && Math.abs(xt) < 8 && he < 15) s.aph = "f";
+    apyw(e, s, yw);
+    var ty = Math.max(s.apb2 ? gp : gy + 22, apg(e, s, yw, 60, 6));
+    stg(e, s, 0.8);
+    appt(s, cl(-(ty - l.y) * 1.2, -18, 14));
+    return;
+  }
+  if (s.aph == "f") {
+    if (og) {
+      s.aph = "r";
+      return;
+    }
+    var h = l.y - gy,
+      hi = l.y - gp;
+    if ((at > R.L * 0.78 && h > 1.5) || Math.abs(xt) > 25 || he > 60) {
+      s.aph = "a";
+      return;
+    }
+    apyw(e, s, R.yw + cl(xt * 2.5, -35, 35));
+    if (h < 4 && at > -14) {
+      stg(e, s, 0);
+      appt(s, h < 1.5 ? -2 : 2);
+    } else {
+      stg(e, s, cl(0.45 + (0.42 - sp) * 1.5 - hi * 0.15, 0, 0.9));
+      appt(s, cl(hi * 1.6, -10, 14));
+    }
+    return;
+  }
+  apyw(e, s, R.yw);
+  stg(e, s, 0);
+  s.my = -1;
+  appt(s, 0);
+  if (og && sp < 0.04) apdn(e, s, pi);
+}
+function apLv(e, s, pi, R) {
+  var l = e.location,
+    c = s.d.cls,
+    dx = R.x - l.x,
+    dz = R.z - l.z,
+    hd = Math.hypot(dx, dz),
+    sp = ln(sv(s)),
+    og = e.isOnGround,
+    gy = R.y + 1,
+    h = l.y - gy,
+    gr = c == "gyrodyne" && s.tg < 1;
+  apyw(e, s, hd > 1.5 ? (Math.atan2(-dx, dz) * 180) / Math.PI : s.yaw);
+  if (s.aph == "a") {
+    var ty = Math.max(gy + 8, apg(e, s, s.apw, Math.min(hd, 100)));
+    s.my = cl((ty - l.y) / 8, -1, 1);
+    var f = hd > 40 ? 0.85 : cl(hd / 45, 0.08, 0.85);
+    if (sp > 0.05 + hd * 0.02) f = -0.3;
+    s.mz = gr ? 1 : f;
+    if (hd < 3 && sp < 0.15) s.aph = "l";
+    return;
+  }
+  if (og) return apdn(e, s, pi);
+  s.mz = gr ? 1 : hd > 1 ? cl(hd / 25, 0.05, 0.25) : 0;
+  var tv = -cl(0.03 + h * 0.025, 0.05, 0.4);
+  s.my = cl((tv - s.vy) * 12, -1, 1);
+}
+function apsB(o, l, dm) {
+  var b = APB.find(function (x) {
+    return x[0] == o.v;
+  });
+  if (!b) return null;
+  for (var r = 0; r <= 128; r += 32)
+    for (var i = 0; i < (r ? 8 : 1); i++) {
+      var a = (i / 8) * 6.283,
+        x = l.x + Math.cos(a) * r,
+        z = l.z + Math.sin(a) * r;
+      try {
+        if (dm.isChunkLoaded(v3(x, 0, z)) && b[1].test(bid(dm.getBiome(v3(x, l.y, z))))) return [Math.round(x), Math.round(z)];
+      } catch (k) { }
+    }
+  return null;
+}
+function apsS(o, l, dm, q) {
+  var t = APS.find(function (x) {
+    return x[0] == o.v;
+  });
+  if (!t) return null;
+  var cx = Math.floor(l.x / 32),
+    cz = Math.floor(l.z / 32),
+    n = 0,
+    nt = dmx(dm) == 1,
+    hr = dm.heightRange;
+  for (var r = 0; r <= 3 && n < 3; r++)
+    for (var ix = -r; ix <= r && n < 3; ix++)
+      for (var iz = -r; iz <= r && n < 3; iz++) {
+        if (Math.max(Math.abs(ix), Math.abs(iz)) != r) continue;
+        var k = cx + ix + "," + (cz + iz);
+        if (q.sc[k]) continue;
+        var x0 = (cx + ix) * 32,
+          z0 = (cz + iz) * 32,
+          ld = true;
+        for (var cc of [[0, 0], [31, 0], [0, 31], [31, 31]]) if (!dm.isChunkLoaded(v3(x0 + cc[0], 0, z0 + cc[1]))) ld = false;
+        if (!ld) continue;
+        q.sc[k] = 1;
+        n++;
+        var y0 = t[3],
+          y1 = t[4];
+        if (t[2] == 0) {
+          var hs = [[16, 16], [2, 2], [29, 2], [2, 29], [29, 29]].map(function (p2) {
+            return aht(dm, x0 + p2[0], z0 + p2[1], nt, l.y);
+          }).filter(function (h2) {
+            return h2 !== null;
+          });
+          if (!hs.length) continue;
+          y0 = Math.min.apply(null, hs) + t[3];
+          y1 = Math.max.apply(null, hs) + t[4];
+        }
+        y0 = Math.max(hr.min, Math.floor(y0));
+        y1 = Math.min(hr.max - 1, Math.ceil(y1));
+        try {
+          if (dm.containsBlock(new BlockVolume(v3(x0, y0, z0), v3(x0 + 31, y1, z0 + 31)), { includeTypes: t[1] }, false)) return [x0 + 16, z0 + 16];
+        } catch (k2) { }
+      }
+  return null;
+}
+function apsw(e, s, pi, o) {
+  var l = e.location,
+    dm = e.dimension,
+    q = s.apq;
+  if (!q) q = s.apq = { i: 0, cx: l.x, cz: l.z, sc: {} };
+  if (q.wx === undefined) {
+    var L = 160 * (Math.floor(q.i / 2) + 1),
+      dv = [[0, -1], [1, 0], [0, 1], [-1, 0]][q.i % 4];
+    q.wx = q.cx + dv[0] * L;
+    q.wz = q.cz + dv[1] * L;
+  }
+  if (Math.hypot(q.wx - l.x, q.wz - l.z) < 30) {
+    q.cx = q.wx;
+    q.cz = q.wz;
+    q.i++;
+    q.wx = undefined;
+    if (q.i > 16) {
+      say(pi, { translate: "ia.ap.notfound", with: { rawtext: [apn(o)] } });
+      s.apj = { m: "c", d: [Math.round(l.x), Math.round(l.z)], l: false };
+      return null;
+    }
+    return apsw(e, s, pi, o);
+  }
+  if (T % 10 == 0) {
+    var hit = o.m == "b" ? apsB(o, l, dm) : apsS(o, l, dm, q);
+    if (hit) {
+      o.f = hit;
+      e.setDynamicProperty("ia:apd", JSON.stringify(o));
+      pi.onScreenDisplay.setTitle({ translate: "ia.ap.found", with: { rawtext: [apn(o)] } }, {
+        fadeInDuration: 5,
+        stayDuration: 40,
+        fadeOutDuration: 10,
+      });
+      e.dimension.playSound("random.orb", l);
+      return { x: hit[0], z: hit[1] };
+    }
+  }
+  if (T % 40 == 0) say(pi, { translate: "ia.ap.search", with: { rawtext: [apn(o)] } });
+  return { x: q.wx, z: q.wz };
 }
 function apc(e, s, pi) {
   var l = e.location,
     c = s.d.cls,
-    yw = s.apy;
+    pl = c == "airplane",
+    dm = e.dimension,
+    og = e.isOnGround,
+    o = s.apj || { m: "x" },
+    sp = ln(sv(s)),
+    g = null,
+    fl = false,
+    ld = o.l !== false && o.m != "x";
   if (s.d.fuelType != "fat" && ut(e, s) == 0) {
     apo(e, s, pi, false);
     say(pi, { translate: "ia.ap.no_fuel" });
     return;
   }
-  if (s.apd) {
-    var dx = s.apd[0] - l.x,
-      dz = s.apd[1] - l.z,
+  if (o.m == "c") g = { x: o.d[0], z: o.d[1] };
+  else if (o.m == "p") {
+    var tp = w.getEntity(o.v);
+    if (tp && tp.isValid && tp.dimension.id == dm.id) {
+      var tl = tp.location,
+        tr = rdo(tp);
+      g = { x: Math.round(tl.x / 8) * 8, z: Math.round(tl.z / 8) * 8, y: tl.y };
+      fl = !(tr ? tr.isOnGround : tp.isOnGround);
+      if (s.apr && Math.hypot(s.apr.x - tl.x, s.apr.z - tl.z) > 40) {
+        s.apr = undefined;
+        s.aps2 = undefined;
+        if (s.aph != "t") s.aph = "c";
+      }
+    } else if (T % 40 == 0) say(pi, { translate: "ia.ap.lost", with: { rawtext: [apn(o)] } });
+  } else if (o.m == "b" || o.m == "s") g = o.f ? { x: o.f[0], z: o.f[1] } : apsw(e, s, pi, o);
+  if (!s.aph || (og && s.aph == "c" && sp < 0.05)) {
+    s.aph = og ? "t" : "c";
+    s.apk = undefined;
+  }
+  if (s.aph == "t") {
+    if (tko(e, s, pi, g)) s.aph = "c";
+    return;
+  }
+  if (s.apr && s.aph != "c") {
+    if (T % 20 == 0) say(pi, { translate: "ia.ap.landing" });
+    if (pl) apLa(e, s, pi, s.apr);
+    else apLv(e, s, pi, s.apr);
+    return;
+  }
+  var yw = s.apy,
+    cr = pl ? 16 : 10,
+    nt = dmx(dm) == 1,
+    cl2 = false;
+  if (g) {
+    var dx = g.x - l.x,
+      dz = g.z - l.z,
       dd = Math.sqrt(dx * dx + dz * dz);
+    cl2 = ld && !fl && !s.apn2 && (o.m == "c" || o.m == "p" || !!o.f);
     yw = (Math.atan2(-dx, dz) * 180) / Math.PI;
+    if (cl2 && dd < (pl ? 260 : 80) && dm.isChunkLoaded(v3(g.x, 0, g.z))) {
+      var R = aplS(e, s, g, o.m == "p" ? 8 : 0);
+      if (R) {
+        s.apr = R;
+        s.aph = "a";
+        s.aps2 = undefined;
+      } else if (R === null) {
+        s.apn2 = true;
+        say(pi, { translate: "ia.ap.nosite" });
+      }
+    }
     if (dd < 48) {
       yw += 75;
-      if (!s.apa) {
+      if (!s.apa && !cl2) {
         s.apa = true;
         pi.onScreenDisplay.setTitle({ translate: "ia.ap.arrived" }, {
           fadeInDuration: 5,
@@ -6731,26 +7364,206 @@ function apc(e, s, pi) {
         });
         e.dimension.playSound("random.levelup", l);
       }
-    } else if (T % 20 == 0)
-      say(pi, { translate: "ia.ap.dist", with: [String(Math.round(dd))] });
-  } else if (T % 40 == 0) say(pi, { translate: "ia.ap.cruise" });
-  s.apw = yw;
+    } else if (T % 20 == 0 && o.m != "b" && o.m != "s") say(pi, { translate: "ia.ap.dist", with: [String(Math.round(dd))] });
+    else if (T % 20 == 0 && o.f) say(pi, { translate: "ia.ap.dist", with: [String(Math.round(dd))] });
+  } else if (T % 40 == 0 && o.m == "x") say(pi, { translate: "ia.ap.cruise" });
+  if (s.apv && T < s.apv.t) yw = s.apv.y;
   if (s.apt === undefined || T % 10 == 0) s.apt = apg(e, s, yw);
+  if (!nt && (!g || !cl2 || Math.hypot(g.x - l.x, g.z - l.z) > 300)) s.apt = Math.max(s.apt, Math.min(100, dm.heightRange.max - 12));
+  if (fl && g) s.apt = Math.max(s.apt, g.y + 8);
+  var sl = false;
+  if (T % 4 == 0 || s.apob > T) {
+    var ox = apx(e, s, Math.max(sp, 0.3)),
+      hb = ox(yw);
+    if (hb) {
+      var th = aht(dm, hb.p.x + 0.5, hb.p.z + 0.5, nt, l.y);
+      th = th === null ? l.y + 30 : th;
+      s.apt = Math.max(s.apt, Math.min(th + cr, nt ? 112 : dm.heightRange.max - 12));
+      var nd = th + cr - l.y;
+      if (pl ? nd > (hb.d / Math.max(sp, 0.3)) * 0.3 : nd > 3) {
+        sl = true;
+        s.apob = T + 8;
+        if (pl || nd > 24)
+          for (var rl of [40, -40, 80, -80, 120, -120, 160]) {
+            if (!ox(yw + rl)) {
+              s.apv = { y: yw + rl, t: T + 60 };
+              yw += rl;
+              break;
+            }
+          }
+      }
+    }
+  }
   var dy = s.apt - l.y;
-  s.mx = cl((-wr(yw - s.yaw) - s.px.s * P(s, "yawSpeed") * 8) / 20, -1, 1);
-  if (c == "airplane") {
-    stg(e, s, e.isOnGround ? 1 : 0.85);
+  apyw(e, s, yw);
+  if (pl) {
+    stg(e, s, 0.85);
     s.my = 0;
     s.tx = 0;
-    s.lu = e.isOnGround ? 1 : 0;
-    s.mz = cl(
-      (cl(-dy * 1.2, -18, 14) - s.pit - s.pz.s * P(s, "pitchSpeed") * 8) / 20,
-      -1,
-      1,
-    );
+    s.lu = 0;
+    appt(s, cl(-dy * 1.2, -18, 14));
   } else {
     s.my = cl(dy / 8, -1, 1);
-    s.mz = c == "gyrodyne" && s.tg < 1 ? 1 : 0.85;
+    s.mz = c == "gyrodyne" && s.tg < 1 ? 1 : sl || dy > 6 ? 0.15 : 0.85;
+  }
+}
+
+var MVS = {
+  aileron_roll: { n: 5, s: [["b", 20, 0, 18, 0]] },
+  slow_roll: { n: 5, s: [["b", 60, 0, 6, 0]] },
+  barrel_roll: { n: 10, s: [["b", 36, 4.472, 8.944, 0]] },
+  loop: { n: 8, u: 24, s: [["b", 60, 6, 0, 0]] },
+  immelmann: { n: 5, u: 24, s: [["b", 30, 6, 0, 0], ["b", 10, 0, 18, 0]] },
+  split_s: { n: 36, s: [["b", 10, 0, 18, 0], ["b", 30, 6, 0, 0]] },
+  cuban_eight: { n: 28, u: 24, s: [["b", 37, 6.081, 0, 0], ["b", 10, 0, 18, 0], ["b", 10, 0, 0, 0], ["b", 45, 6, 0, 0], ["b", 10, 0, 18, 0], ["b", 10, 0, 0, 0], ["b", 8, 5.625, 0, 0]] },
+  hammerhead: { n: 30, u: 40, s: [["b", 15, 6, 0, 0], ["b", 20, 0, 0, 0], ["b", 18, 0, 0, 10, "p"], ["b", 20, 0, 0, 0], ["b", 15, 6, 0, 0]] },
+  wingover: { n: 14, u: 20, s: [["w", 20, 3, 0, 35, 0, 60], ["w", 20, 3, 35, -25, 60, 80], ["w", 20, 3, -25, 0, 80, 0]] },
+  chandelle: { n: 5, u: 24, s: [["w", 30, 3, 0, 30, 0, 45], ["w", 30, 3, 30, 25, 45, 0], ["w", 10, 0, 25, 5, 0, 0]] },
+  knife_edge: { n: 5, h: 90 },
+  inverted: { n: 5, h: 180 },
+  vertical_climb: { n: 5, u: 45, s: [["b", 15, 6, 0, 0], ["b", 30, 0, 0, 0], ["b", 15, -6, 0, 0]] },
+  vertical_descent: { n: 85, s: [["b", 15, -6, 0, 0], ["b", 30, 0, 0, 0], ["b", 15, 6, 0, 0]] },
+  snap_roll: { n: 5, s: [["b", 12, 2, 30, 4]] },
+  victory_roll: { n: 5, s: [["b", 40, 0, 18, 0]] },
+  spin: { n: 70, s: [["w", 12, 0, 0, -50, 0, 30], ["w", 40, 18, -50, -55, 30, 30, "s"], ["w", 12, 0, -55, -30, 30, 0], ["w", 15, 0, -30, 0, 0, 0]] },
+  tail_slide: { n: 40, u: 40, s: [["b", 15, 6, 0, 0], ["b", 25, 0, 0, 0, "d"], ["b", 15, 0, 0, 0, "r"], ["b", 18, -10, 0, 0, "p"], ["b", 15, 0, 0, 0], ["b", 15, 6, 0, 0]] },
+};
+function eul(O, s, q, cn) {
+  var f = mv(O, v3(0, 0, 1)),
+    u = mv(O, v3(0, 1, 0)),
+    p = Math.asin(cl(-f.y, -1, 1)),
+    a = Math.abs(Math.cos(p)) > 1e-4 ? Math.atan2(f.x, f.z) : rd(-q.y),
+    ur = mv(mY(-a), u),
+    r = Math.atan2(-ur.x, ur.y * Math.cos(p) + ur.z * Math.sin(p)),
+    k = 180 / Math.PI,
+    y1 = -a * k,
+    p1 = p * k,
+    r1 = r * k,
+    d1 = Math.abs(wr(y1 - q.y)) + Math.abs(wr(p1 - q.p)) + Math.abs(wr(r1 - q.r)),
+    d2 = Math.abs(wr(y1 + 180 - q.y)) + Math.abs(wr(180 - p1 - q.p)) + Math.abs(wr(r1 + 180 - q.r));
+  if (d2 < d1 && !cn) {
+    s.yaw = wr(y1 + 180);
+    s.pit = wr(180 - p1);
+    s.rol = wr(r1 + 180);
+  } else {
+    s.yaw = wr(y1);
+    s.pit = p1;
+    s.rol = wr(r1);
+  }
+  q.y = s.yaw;
+  q.p = s.pit;
+  q.r = s.rol;
+}
+function mvo(p) {
+  var r = rdo(p),
+    e = isA(r) ? r : null,
+    s = e && gs(e);
+  return e && s.d.cls == "airplane" && rdr(e)[0] && rdr(e)[0].id == p.id && !e.isOnGround ? e : null;
+}
+function mvm(p) {
+  var e = mvo(p);
+  if (!e) return say(p, { translate: "ia.mv.pilot" });
+  var s = gs(e),
+    f = new ActionFormData(),
+    a = [];
+  f.title({ translate: "ia.mv.title" });
+  f.body({ translate: "ia.mv.body" });
+  if (s.mvl && MVS[s.mvl] && !MVS[s.mvl].h) {
+    f.button({ translate: "ia.mv.again", with: { rawtext: [{ translate: "ia.mv." + s.mvl }] } });
+    a.push(s.mvl);
+  }
+  for (var k in MVS) {
+    f.button(MVS[k].h ? { rawtext: [{ translate: "ia.mv." + k }, { text: s.hld == MVS[k].h ? " §2[ON]" : "" }] } : { translate: "ia.mv." + k });
+    a.push(k);
+  }
+  shw(f, p, function (r) {
+    if (r.canceled || r.selection === undefined) return;
+    mvb(p, a[r.selection]);
+  });
+}
+function mvc(e, n, u) {
+  var l = e.location,
+    dm = e.dimension;
+  try {
+    var h = dm.getBlockFromRay(l, v3(0, -1, 0), { maxDistance: n, includeLiquidBlocks: true, includePassableBlocks: false });
+    if (h) return n;
+    if (u) {
+      var h2 = dm.getBlockFromRay(v3(l.x, l.y + 2, l.z), v3(0, 1, 0), { maxDistance: u, includeLiquidBlocks: false, includePassableBlocks: false });
+      if (h2 || l.y + u > dm.heightRange.max - 2) return -u;
+    }
+  } catch (x) { }
+  return 0;
+}
+function mvb(p, k) {
+  var e = mvo(p),
+    M = MVS[k];
+  if (!e || !M) return say(p, { translate: "ia.mv.pilot" });
+  var s = gs(e);
+  if (s.ap) return say(p, { translate: "ia.mv.autopilot" });
+  if (s.dv || s.mv) return;
+  if (ln(sv(s)) < 0.45) return say(p, { translate: "ia.mv.slow" });
+  var c = mvc(e, M.n, M.u);
+  if (c > 0) return say(p, { translate: "ia.mv.low", with: [String(c)] });
+  if (c < 0) return say(p, { translate: "ia.mv.high", with: [String(-c)] });
+  var g = M.s;
+  if (M.h) {
+    var to = s.hld == M.h ? 0 : M.h,
+      dr = to - (s.hld || 0),
+      n = Math.max(1, Math.round(Math.abs(dr) / 18));
+    g = [["b", n, 0, dr / n, 0]];
+    s.hld = 0;
+    s.mvh = to;
+  } else {
+    s.mvl = k;
+    s.mvh = s.hld || 0;
+  }
+  s.rol = s.hld || s.rol;
+  s.mv = { k: k, s: g, i: 0, t: 0, O: rmx(s), v: Math.max(0.6, ln(sv(s))), yw: s.yaw, e: { y: s.yaw, p: s.pit, r: s.rol } };
+  say(p, { rawtext: [{ text: "§b§l" }, { translate: "ia.mv." + k }] });
+}
+function mve(e, s, ok) {
+  var m = s.mv;
+  s.mv = null;
+  eul(m.O, s, m.e, true);
+  s.hld = ok ? s.mvh || 0 : 0;
+  if (!ok) {
+    s.rol = 0;
+    for (var r of rdr(e)) if (isP(r)) say(r, { translate: "ia.mv.stopped" });
+  }
+  s.aly = e.location.y;
+  s.prol = s.rol;
+}
+function mvt(e, s, rs) {
+  var m = s.mv,
+    g = m.s[m.i];
+  if (!g) return mve(e, s, true);
+  if (e.isOnGround || s.dv || !rs.length || !isP(rs[0])) return mve(e, s, false);
+  if (g[0] == "b") m.O = mm(m.O, mm(mm(mX(rd(-g[2])), mY(rd(g[4] || 0))), mZ(rd(g[3]))));
+  else {
+    var u = (m.t + 1) / g[1],
+      sm = u * u * (3 - 2 * u);
+    m.yw += g[2];
+    m.O = mm(mm(mY(rd(-m.yw)), mX(rd(-(g[3] + (g[4] - g[3]) * sm)))), mZ(rd(g[5] + (g[6] - g[5]) * sm)));
+  }
+  var f = mv(m.O, v3(0, 0, 1)),
+    fl = g[0] == "b" ? g[5] : g[7];
+  m.v = cl(m.v - 0.03 * f.y + 0.004 * s.tg - 0.002, 0.3, 1.6);
+  if (fl == "d") m.v = Math.max(0.1, m.v * 0.9);
+  var vl2 = fl == "p" ? sc(f, 0.05) : fl == "r" ? sc(f, -0.25) : fl == "s" ? ad(v3(0, -0.55, 0), sc(f, 0.15)) : sc(f, m.v),
+    lv = ln(vl2),
+    l = e.location;
+  try {
+    var h = e.dimension.getBlockFromRay(v3(l.x, l.y + 0.5, l.z), nm(vl2), { maxDistance: lv * 5 + 2, includeLiquidBlocks: true, includePassableBlocks: false });
+    if (h) return mve(e, s, false);
+  } catch (x) { }
+  s.vx = vl2.x;
+  s.vy = vl2.y;
+  s.vz = vl2.z;
+  eul(m.O, s, m.e);
+  if (g[0] == "b") m.yw = s.yaw;
+  if (++m.t >= g[1]) {
+    m.i++;
+    m.t = 0;
   }
 }
 function slm(p, e) {
@@ -6850,7 +7663,7 @@ function slm(p, e) {
 }
 var CTT = [
   ["ride", "textures/ia/items/parachute_system", ["board", "leave", "!para"]],
-  ["plane", "textures/ia/items/biplane", ["throttle", "steer", "turn"]],
+  ["plane", "textures/ia/items/biplane", ["throttle", "steer", "turn", "!aero"]],
   ["rotor", "textures/ia/items/gyrodyne", ["fly", "!climb", "!gyro"]],
   ["guns", "textures/ia/items/rotary_cannon", ["fire", "!lock", "!pick"]],
   ["care", "textures/ia/items/engine", ["add", "inv", "menu", "!boost"]],
@@ -7522,6 +8335,10 @@ function smn(p) {
     f.button({ rawtext: [{ translate: "ia.set.weapons" }, { text: ": §2" }, wnm(p, e, gs(e))] });
     a.push("w");
   }
+  if (mvo(p)) {
+    f.button({ rawtext: [{ text: "§9§l" }, { translate: "ia.mv.title" }] });
+    a.push("mv");
+  }
   f.button({ translate: "ia.set.mine" });
   a.push("m");
   f.button({ translate: "ia.panel.controls" });
@@ -7537,6 +8354,7 @@ function smn(p) {
     var x = a[rr.selection];
     if (x == "ej") ejc(p);
     else if (x == "w") wpk(p, e);
+    else if (x == "mv") mvm(p);
     else if (x == "m") sme(p);
     else if (x == "c") ctl(p, smn);
     else if (x == "cf") cfg(p);
