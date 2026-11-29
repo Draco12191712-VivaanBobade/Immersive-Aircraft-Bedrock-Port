@@ -40,11 +40,11 @@ Immersive Aircraft: Bedrock Port (Official) brings all seven vanilla-style aircr
 
 ## Requirements and installation
 
-- **Minecraft Bedrock 1.26.60 or newer.** The autopilot's biome search uses Script API 2.11.0, which arrived in 1.26.60. On older versions the pack's scripts don't load.
-- Works on Windows, mobile, consoles and Realms. No experiments are needed.
+- **Minecraft Bedrock 1.26.60 or newer.** The autopilots biome search uses Script API 2.11.0 which only came out in 1.26.60, so on older versions the scripts wont load at all.
+- Works on Windows, mobile, consoles & Realms. No experiments needed!
 - **Install:** open the `.mcaddon` file. Minecraft imports a behavior pack and a resource pack.
 - **Turn it on for a world:** in the world's settings, activate **Immersive Aircraft** under both *Behavior Packs* and *Resource Packs*.
-- **Updating:** if the new file has the same version number as the copy you already have, Minecraft keeps the old copy. Delete both Immersive Aircraft packs in *Settings → Storage* first, then import the new file.
+- **Updating:** if the new file has the same version number as the one you already have, Minecraft just keeps the old copy (annoying, I know). Delete both Immersive Aircraft packs in *Settings → Storage* first, then import the new file.
 - **Languages:** everything is translated into all 29 languages Minecraft offers, including the pack name, settings and in-game guide.
 
 ## Quick start
@@ -55,7 +55,7 @@ Immersive Aircraft: Bedrock Port (Official) brings all seven vanilla-style aircr
 4. **Get in.** Use the aircraft.
 5. **Fly.** See [Controls](#controls) and [Flying](#flying). The in-game guide (Aircraft Settings item → *Controls*) shows the controls for the device you're playing on.
 
-You also get an **Aircraft Settings** item the first time you join a world. Keep it: it holds your settings, weapon picker, aerobatics and eject button.
+You'll also get an **Aircraft Settings** item the first time you join a world. Dont throw it away, it has your settings, the weapon picker, aerobatics and the eject button in it!
 
 ## Aircraft
 
@@ -91,7 +91,7 @@ This ship has 3 seats and only needs one boiler. It has 16 cargo slots, 2 weapon
 
 ## Controls
 
-The same actions work on every device. In the game, open the Aircraft Settings item → *Controls* for a guide matched to your device.
+The same stuff works on every device. In game, open the Aircraft Settings item → *Controls* for a guide that matches whatever device your playing on.
 
 | Action | Keyboard & mouse | Touch | Controller |
 | --- | --- | --- | --- |
@@ -119,7 +119,7 @@ You can switch firing between *hold* and *tap to start / tap to stop* in Aircraf
 
 ### Planes (Biplane, Bamboo Hopper)
 
-- The stick sets the **throttle**. The plane needs airspeed to lift off, so give the Biplane a long runway. A take-off assist and a small ledge hop help on short fields.
+- The stick sets the **throttle**. Planes need airspeed to lift off, so give the Biplane a long runway (trust me on this one). A take-off assist and a small ledge hop help on short fields.
 - With *Steer by looking* on (the default), the nose follows where you look. Switch it off to steer with the stick only and look around freely.
 - **Cutting the engine to 0% in the air** (at least 6 blocks up) stalls the plane: "ENGINE CUT - DIVING! Throttle up to recover." The nose drops into a steep dive until you throttle up. Idling near the ground to land never stalls.
 - **Running out of fuel** in the air sends a plane into a straight dive that explodes on impact ("OUT OF FUEL - DIVING!").
@@ -142,7 +142,7 @@ You can switch firing between *hold* and *tap to start / tap to stop* in Aircraf
 
 ## Fuel, repair and wear
 
-- **Fuel:** any furnace fuel works in the boiler, plus blaze powder. Load it by sneaking and using the aircraft while holding it, or put it in the boiler slot of the aircraft's inventory. The engine spins up gradually, sputters when fuel runs low and stops when it's out.
+- **Fuel:** basically any furnace fuel works in the boiler, plus blaze powder. Load it by sneaking and using the aircraft while holding it, or put it in the boiler slot of the aircraft's inventory. The engine spins up gradually, sputters when fuel runs low and stops when it's out.
 - **Gyrodyne:** no fuel. It uses the pilot's food.
 - **Boost:** put firework rockets in the booster slot (Biplane, Bamboo Hopper, Warship), then use a firework rocket while flying.
 - **Repair:** use a damaged aircraft. Each use repairs a little and costs a little hunger. World settings can make repairs cost an iron nugget and a plank, require sneaking, or repair aircraft on their own over time.
@@ -152,7 +152,7 @@ You can switch firing between *hold* and *tap to start / tap to stop* in Aircraf
 
 **Installing:** use the aircraft while holding the weapon, or put it in a weapon slot of the aircraft's inventory. Where it sits on the aircraft depends on the aircraft's mount for that weapon type.
 
-**Ammunition** goes in the aircraft's cargo slots.
+**Ammo** goes in the aircrafts cargo slots.
 
 **Firing:** see [Controls](#controls). Every weapon in the pilot's slots fires together. In multi-seat aircraft, each gunner controls only their own weapon. To choose which weapons fire, open the Aircraft Settings item → *Weapons to fire* while riding (it's also in the aircraft panel).
 
@@ -195,7 +195,7 @@ Your own bombs and rockets never hurt you, your crew or your aircraft. Whether w
 
 ## Upgrades
 
-Install upgrades the same way as weapons, into the upgrade slots. Each upgrade fits once per aircraft, and different upgrades stack. An aircraft remembers its upgrades and weapons when you pick it up or break it, unless *Drop upgrades when broken* is on.
+Install upgrades the same way as weapons, into the upgrade slots. Each upgrade only fits once per aircraft but different upgrades stack. An aircraft remembers its upgrades and weapons when you pick it up or break it, unless *Drop upgrades when broken* is on.
 
 | Upgrade | Effect |
 | --- | --- |
@@ -230,7 +230,7 @@ The aircraft panel's *Upgrade summary* shows the combined effect of everything i
 
 ## Autopilot
 
-The autopilot takes off, climbs to a safe height, flies to a destination around hills, trees and builds, and lands.
+The autopilot basically flies for you. It takes off, climbs to a safe height, flies around hills, trees & builds to get to your destination, and then lands by itself.
 
 ### Setting it up
 
@@ -248,7 +248,7 @@ The autopilot takes off, climbs to a safe height, flies to a destination around 
 - **Find a biome:** pick one from the list. The autopilot looks up the nearest one from the world seed, the same way `/locate biome` does, so it knows where it is even if nobody has explored it. "Found: …" appears almost at once, and it flies there and aims well inside the biome, not at its edge.
   - Overworld: Plains, Forest, Dark Forest, Taiga, Snowy Lands, Ice Spikes, Mountains, Desert, Badlands, Savanna, Jungle, Swamp, Cherry Grove, Mushroom Fields, Ocean, Beach, River, Pale Garden.
   - Nether: Nether Wastes, Crimson Forest, Warped Forest, Soul Sand Valley, Basalt Deltas.
-- **Find a structure:** pick one from the list. Bedrock gives add-ons no way to locate structures, so the autopilot searches every loaded chunk around you (out to 512 blocks, nearest first) for each structure's signature block. Anything you can see is found within about a second. If none is in range, it flies a widening search pattern until one turns up, then lands right beside it. To head for one far away, run `/locate structure …` yourself and use *Fly to coordinates*.
+- **Find a structure:** pick one from the list. Bedrock dosen't give add-ons any way to locate structures (I tried!), so the autopilot searches every loaded chunk around you (out to 512 blocks, nearest first) for each structure's signature block. Anything you can see is found within about a second. If none is in range, it flies a widening search pattern until one turns up, then lands right beside it. To head for one far away, run `/locate structure …` yourself and use *Fly to coordinates*.
   - Overworld: Village (its bell), Desert Pyramid, Jungle Temple, Ocean Monument, Ruined Portal.
   - Nether: Nether Fortress, Bastion Remnant.
   - End: End City.
@@ -274,7 +274,7 @@ The autopilot takes off, climbs to a safe height, flies to a destination around 
 
 ## Aerobatics
 
-Fly a plane (Biplane or Bamboo Hopper) high, with plenty of air below. Open the Aircraft Settings item → **Aerobatics** and pick a move. The plane flies the move by itself and gives the controls back level at the end. *Again: …* repeats the last move.
+Fly a plane (Biplane or Bamboo Hopper) high, with plenty of air below. Open the Aircraft Settings item → **Aerobatics** and pick a move. The plane flies the move by itself and gives you the controls back when its done. *Again: …* repeats the last move.
 
 | Move | Ends heading | Air needed below (above) |
 | --- | --- | --- |
@@ -325,7 +325,7 @@ When an aircraft is shot down in the air, one of these happens:
 - **It explodes in mid-air** (about 3 in 10), raining wreckage.
 - **It goes down burning.**
   - "You have been shot down! Bail out!" appears, and the kill is announced.
-  - It falls like a capsule re-entering the atmosphere: the hull glows hot orange, and white-yellow plasma streams off its underside, trailing into orange, red and smoke. The faster it falls, the brighter it glows.
+  - It falls like a space capsule re-entering the atmosphere, which looks pretty awesome: the hull glows hot orange, and white-yellow plasma streams off its underside, trailing into orange, red and smoke. The faster it falls, the brighter it glows.
   - Burning chunks break off on the way down, and it explodes on impact.
   - Running out of fuel or cutting the throttle never causes this glow.
 - **It breaks apart in mid-air** (some of the burning ones):
@@ -337,8 +337,8 @@ When an aircraft is shot down in the air, one of these happens:
 **Wreckage:** a crash leaves big pieces of that aircraft (hull halves, wings, balloon halves, the gondola) and smaller chunks.
 
 - **Metal** parts are bent and twisted. They glow red-hot at first and cool to dull grey over about 20 seconds.
-- **Wood and paint** burn with flames for about 35 seconds, then smoulder, charring from ember-red to black.
-- **Cleanup:** wreckage disappears by itself after about two minutes.
+- **Wood and paint** burn with flames for about 35 seconds, then smolder, charring from ember-red to black.
+- **Cleanup:** wreckage disappears by itself after about 2 minutes so it dosent lag your world.
 
 **Crash settings:** *Explode on crash*, *Crash explosions break blocks*, *Crash explosions start fires*, *Crash explosion size*, *Crash damage to the pilot* and *Crashes never kill the pilot*. *Nosedives* turns off the burning dives; shot-down aircraft then blow up at once.
 
@@ -356,9 +356,9 @@ When an aircraft is shot down in the air, one of these happens:
   - **Which aircraft:** the Biplane, the Airship and the Cargo Airship have a banner slot.
   - **Putting one on:** use the aircraft while holding a banner (no sneaking). On the Biplane it shows on top of the upper wing and under the lower wing; on the airships, on the balloon.
   - **Swapping:** using a different banner swaps it in and gives you the old one back.
-  - **Patterns:** banners show their base colour; Bedrock doesn't let add-ons read banner patterns.
-- **Sail colour:** the Airship, Cargo Airship and Warship have a dye slot. Use the aircraft while holding a dye to colour its sails. A different dye swaps in.
-- **Balloon / hull colour:** dye the aircraft *item* in a cauldron of dyed water, like leather armour, then place it.
+  - **Patterns:** banners only show their base color, sadly Bedrock doesnt let add-ons read banner patterns.
+- **Sail color:** the Airship, Cargo Airship and Warship have a dye slot. Use the aircraft while holding a dye to color its sails. A different dye swaps in.
+- **Balloon / hull color:** dye the aircraft *item* in a cauldron of dyed water, like leather armor, then place it.
 - **Aircraft without a mount:** using a banner or dye on one tells you which aircraft take it. Sneaking with a banner loads it as fuel instead.
 
 ## The Aircraft Settings item
@@ -401,7 +401,7 @@ From outside, sneak and hit an aircraft (it never damages it). From inside, use 
 
 ### World settings
 
-Change them before the world starts in *Settings → Behavior Packs → Immersive Aircraft → gear icon*. While playing, operators can change them through the Aircraft Settings item → *World settings (operators)*, where every option is translated. Changes apply at once.
+You can change them before the world starts in *Settings → Behavior Packs → Immersive Aircraft → gear icon*. While playing, operators can change them through the Aircraft Settings item → *World settings (operators)*, where every option is translated. Changes apply right away.
 
 **Flight**
 
@@ -504,11 +504,11 @@ All textures in this add-on have MERS & normal maps. With *Vibrant Visuals* on, 
 
 ## Troubleshooting
 
-- **Something from an older version still shows up** (old messages, fixed bugs): Minecraft is running the old copy. Delete both Immersive Aircraft packs in *Settings → Storage* and import the new file. One way to check is the repair message: it should read "51% repaired!", not "51%% repaired!".
+- **Seeing stuff from an older version** (old messages, bugs I already fixed): Minecraft is running the old copy. Delete both Immersive Aircraft packs in *Settings → Storage* and import the new file. One way to check is the repair message: it should read "51% repaired!", not "51%% repaired!".
 - **The add-on does nothing at all:** make sure both packs are active in the world, and that Minecraft is 1.26.60 or newer.
 - **Camera or controls stuck after flying:** run `/ia:recover`.
 - **Players look odd in other add-ons while flying:** leave *Tilt with the aircraft* off (it's off by default).
-- **Reporting a bug:** turn on *Settings → Creator → Content Log GUI* and include any red lines.
+- **Reporting a bug:** turn on *Settings → Creator → Content Log GUI* and send me any red lines, it helps alot.
 
 ## Differences from Java Mod
 
