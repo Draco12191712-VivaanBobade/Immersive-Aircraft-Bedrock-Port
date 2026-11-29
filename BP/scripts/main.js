@@ -7429,6 +7429,40 @@ function apsc(o, l, dm, q) {
   }
   return null;
 }
+function apsd(o, l, dm, q) {
+  if (q.sd == 2 || typeof dm.calculateClosestBiomeFromSeed != "function") {
+    q.sd = 2;
+    return null;
+  }
+  if (!q.sl) {
+    var b = APB.find(function (x) {
+      return x[0] == o.v;
+    }),
+      ids = [];
+    try {
+      ids = BiomeTypes.getAll()
+        .map(function (t) {
+          return t.id;
+        })
+        .filter(function (i) {
+          return b && b[1].test(bid(i));
+        });
+    } catch (x) { }
+    q.sl = ids;
+    q.si = 0;
+    q.sb = null;
+  }
+  if (q.si < q.sl.length) {
+    try {
+      var r = dm.calculateClosestBiomeFromSeed(v3(l.x, l.y, l.z), q.sl[q.si]);
+      if (r && (!q.sb || Math.hypot(r.x - l.x, r.z - l.z) < Math.hypot(q.sb[0] - l.x, q.sb[1] - l.z))) q.sb = [Math.round(r.x), Math.round(r.z)];
+    } catch (x) { }
+    q.si++;
+    if (q.si < q.sl.length) return undefined;
+  }
+  q.sd = 2;
+  return q.sb;
+}
 function apsi(o, h, l, dm) {
   var b = APB.find(function (x) {
     return x[0] == o.v;
@@ -7476,7 +7510,8 @@ function apsw(e, s, pi, o) {
     return apsw(e, s, pi, o);
   }
   {
-    var hit = apsc(o, l, dm, q);
+    var sd = o.m == "b" ? apsd(o, l, dm, q) : null,
+      hit = sd || (sd === undefined ? null : apsc(o, l, dm, q));
     if (hit && o.m == "b") {
       var h2 = apsi(o, hit, l, dm);
       if (h2 != hit) o.fi = 1;

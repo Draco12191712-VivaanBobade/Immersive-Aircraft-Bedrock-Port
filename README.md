@@ -10,6 +10,53 @@ Immersive Aircraft: Bedrock Port (Official) brings all seven vanilla-style aircr
 
 ---
 
+## Contents
+
+- [Requirements and installation](#requirements-and-installation)
+- [Quick start](#quick-start)
+- [Aircraft](#aircraft)
+- [Controls](#controls)
+- [Flying](#flying)
+- [Fuel, repair and wear](#fuel-repair-and-wear)
+- [Weapons](#weapons)
+- [Upgrades](#upgrades)
+- [Autopilot](#autopilot)
+- [Aircraft Finder](#aircraft-finder)
+- [Aerobatics](#aerobatics)
+- [Parachute System](#parachute-system)
+- [Aerial battles, ownership and locking](#aerial-battles-ownership-and-locking)
+- [Getting shot down, crashes and wreckage](#getting-shot-down-crashes-and-wreckage)
+- [Cargo](#cargo)
+- [Banners and dyes](#banners-and-dyes)
+- [The Aircraft Settings item](#the-aircraft-settings-item)
+- [The aircraft panel](#the-aircraft-panel)
+- [HUD and instruments](#hud-and-instruments)
+- [Settings](#settings)
+- [Commands and scoreboards](#commands-and-scoreboards)
+- [*Vibrant Visuals*](#vibrant-visuals)
+- [Troubleshooting](#troubleshooting)
+- [Differences from Java Mod](#differences-from-java-mod)
+- [Credits, Links, & Licensing](#credits-links--licensing)
+
+## Requirements and installation
+
+- **Minecraft Bedrock 1.26.60 or newer.** The autopilot's biome search uses Script API 2.11.0, which arrived in 1.26.60. On older versions the pack's scripts don't load.
+- Works on Windows, mobile, consoles and Realms. No experiments are needed.
+- **Install:** open the `.mcaddon` file. Minecraft imports a behavior pack and a resource pack.
+- **Turn it on for a world:** in the world's settings, activate **Immersive Aircraft** under both *Behavior Packs* and *Resource Packs*.
+- **Updating:** if the new file has the same version number as the copy you already have, Minecraft keeps the old copy. Delete both Immersive Aircraft packs in *Settings → Storage* first, then import the new file.
+- **Languages:** everything is translated into all 29 languages Minecraft offers, including the pack name, settings and in-game guide.
+
+## Quick start
+
+1. **Get an aircraft.** Craft one (check the recipe book), or take one from the Creative inventory: *Equipment → Aircraft*. Weapons, upgrades and parts have their own groups.
+2. **Place it.** Use the aircraft item on the ground.
+3. **Fuel it.** Sneak and use the aircraft while holding furnace fuel (coal, charcoal, wood, blaze powder and so on). The Gyrodyne needs no fuel: it runs on your food.
+4. **Get in.** Use the aircraft.
+5. **Fly.** See [Controls](#controls) and [Flying](#flying). The in-game guide (Aircraft Settings item → *Controls*) shows the controls for the device you're playing on.
+
+You also get an **Aircraft Settings** item the first time you join a world. Keep it: it holds your settings, weapon picker, aerobatics and eject button.
+
 ## Aircraft
 
 Several aircraft have been ported, and each has its own **unique** features!
@@ -42,9 +89,113 @@ This beast is the only thing you need for war. And that too, the best thing! It 
 
 This ship has 3 seats and only needs one boiler. It has 16 cargo slots, 2 weapon slots, and 4 upgrade slots. It's a seaplane made of, well, you guessed it, bamboo. It can float and take off from water. It also has a booster slot!
 
+## Controls
+
+The same actions work on every device. In the game, open the Aircraft Settings item → *Controls* for a guide matched to your device.
+
+| Action | Keyboard & mouse | Touch | Controller |
+| --- | --- | --- | --- |
+| Place an aircraft | Right-click the ground with the item | Tap the ground with the item | Use on the ground |
+| Get in | Right-click the aircraft | Tap the aircraft | Use on the aircraft |
+| Get out | Shift | Dismount button | Sneak |
+| Planes: throttle up / down | W / S (S also brakes on the ground) | Joystick up / down | Left stick up / down |
+| Planes: pitch and turn | Mouse: the nose follows where you look | Drag the screen | Right stick |
+| Planes: turn with the stick | A / D | Joystick left / right | Left stick left / right |
+| Helicopters and airships: fly | W A S D | Joystick | Left stick |
+| Helicopters and airships: climb / descend | Look up / down | Look up / down | Look up / down |
+| Gyrodyne: spin up the rotor | Hold W before take-off | Hold the joystick forward | Hold the left stick forward |
+| Fire | Hold Space (left-click for a short burst) | Tap with any item in hand to start firing, tap again to stop | Hold Jump (Attack for a short burst) |
+| Lock on | Aim at a target for about a second | Same | Same |
+| Boost | Use a firework rocket while flying | Same | Same |
+| Add an upgrade, weapon, banner or dye | Right-click the aircraft holding it | Tap the aircraft holding it | Use on the aircraft holding it |
+| Load fuel or fireworks | Shift + right-click holding them | Sneak, then tap the aircraft holding them | Sneak + Use holding them |
+| Open the aircraft's inventory | Shift + right-click it | Sneak, then the Open button | Sneak + Use |
+| Aircraft panel | Shift + left-click it | Sneak and hit it | Sneak + Attack |
+| Repair | Right-click a damaged aircraft | Tap a damaged aircraft | Use on a damaged aircraft |
+
+You can switch firing between *hold* and *tap to start / tap to stop* in Aircraft Settings → *My settings*. Touch defaults to tap.
+
+## Flying
+
+### Planes (Biplane, Bamboo Hopper)
+
+- The stick sets the **throttle**. The plane needs airspeed to lift off, so give the Biplane a long runway. A take-off assist and a small ledge hop help on short fields.
+- With *Steer by looking* on (the default), the nose follows where you look. Switch it off to steer with the stick only and look around freely.
+- **Cutting the engine to 0% in the air** (at least 6 blocks up) stalls the plane: "ENGINE CUT - DIVING! Throttle up to recover." The nose drops into a steep dive until you throttle up. Idling near the ground to land never stalls.
+- **Running out of fuel** in the air sends a plane into a straight dive that explodes on impact ("OUT OF FUEL - DIVING!").
+- Both dives can be turned off with the **Nosedives** world setting; planes then glide down instead.
+
+### Helicopters and airships (Gyrodyne, Quadrocopter, Airship, Cargo Airship, Warship)
+
+- The stick flies forward, back and turns. Look up to climb and down to descend. In free-look mode, they climb or descend only when you look far up or down.
+- **Gyrodyne:** hold forward until the rotor reaches 100% ("…% Power, keep pushing!"), then it lifts off.
+- **Airship cruise throttle** (Airship, Cargo Airship, Warship; on by default): pushing forward raises a throttle that stays set, from 0% to 100%. Pulling back lowers it to 0%. Keep holding back at 0% to reverse slowly.
+
+### Everywhere
+
+- **Wind** pushes aircraft around, more in rain and thunderstorms. Gyroscopes cancel it.
+- **Riding along:** other players can sit in the extra seats. Mobs board like they do boats (turn that off with *Mobs can board aircraft*).
+- **Hitting things hard** damages the hull, and a very hard crash wrecks the aircraft with a small explosion. Damaged aircraft smoke.
+- **Flight camera:** your field of view widens with speed and when you boost, with light turbulence at high speed. Turn it off for yourself in Aircraft Settings → *My settings*, or for everyone in the world settings.
+- **Tilting with the aircraft:** you can lean with the aircraft as it climbs, dives and banks. It's off by default because it can clash with other add-ons that animate players. Turn it on in Aircraft Settings → *My settings*.
+- **Steam trails** stream from the wingtips at speed (world setting *Steam trails*).
+
+## Fuel, repair and wear
+
+- **Fuel:** any furnace fuel works in the boiler, plus blaze powder. Load it by sneaking and using the aircraft while holding it, or put it in the boiler slot of the aircraft's inventory. The engine spins up gradually, sputters when fuel runs low and stops when it's out.
+- **Gyrodyne:** no fuel. It uses the pilot's food.
+- **Boost:** put firework rockets in the booster slot (Biplane, Bamboo Hopper, Warship), then use a firework rocket while flying.
+- **Repair:** use a damaged aircraft. Each use repairs a little and costs a little hunger. World settings can make repairs cost an iron nugget and a plank, require sneaking, or repair aircraft on their own over time.
+- **Wear** (off by default): with *Wear while flying* above 0, aircraft lose durability as they fly and eventually break down in the air.
+
+## Weapons
+
+**Installing:** use the aircraft while holding the weapon, or put it in a weapon slot of the aircraft's inventory. Where it sits on the aircraft depends on the aircraft's mount for that weapon type.
+
+**Ammunition** goes in the aircraft's cargo slots.
+
+**Firing:** see [Controls](#controls). Every weapon in the pilot's slots fires together. In multi-seat aircraft, each gunner controls only their own weapon. To choose which weapons fire, open the Aircraft Settings item → *Weapons to fire* while riding (it's also in the aircraft panel).
+
+**Lock-on:** keep a target in your sights for about a second ("Locking on…"). Guns then fire on their own and lead the target, and missiles chase it.
+
+**Auto-fire** (world setting, on by default): guns, cannons, rockets and missiles fire on their own at monsters in your sights. Turrets fire at what you look at, and forward guns at what's ahead. Bombs and dispensers always need a click. The **rotary cannon** also turns by itself toward hostile mobs and, with *Aerial battles* on, other players' aircraft.
+
+**Mounts:** *Turret* weapons aim where their gunner looks. *Forward* weapons fire straight ahead. *Drop* weapons release underneath.
+
+| Weapon | Mount | Ammo (shots per item) | What it does |
+| --- | --- | --- | --- |
+| Rotary Cannon | Turret | Gunpowder (10) | Fast-firing cannon, 5 damage per hit (world setting). Aims itself at monsters |
+| Heavy Crossbow | Forward | Arrows (2) | Heavy, fast bolts |
+| Bomb Bay | Drop | TNT (5) | Small TNT bombs, heavy damage, no block damage |
+| Telescope | Turret | None | Click to zoom in, click again to zoom out |
+| Autopilot Module | Weapon slot | None | See [Autopilot](#autopilot) |
+| Light Machine Gun | Turret | Gunpowder (24) | Fast and light |
+| Medium Machine Gun | Turret | Gunpowder (18) | Harder hits, a little slower |
+| Heavy Machine Gun | Turret | Gunpowder (12) | Slow and punchy |
+| Light Autocannon | Turret | Iron nugget (3) | Rapid cannon shells |
+| Medium Autocannon | Turret | Iron nugget (2) | Heavier shells, slower fire |
+| Heavy Autocannon | Turret | Iron nugget (1) | The heaviest rapid shells |
+| Light Cannon | Forward | Iron ingot (3) | Small blast that barely scratches blocks |
+| Medium Cannon | Forward | Iron ingot (2) | Bigger blast that breaks some blocks |
+| Heavy Cannon | Forward | Iron ingot (1) | Huge blast that tears through blocks |
+| Light Rocket Pod | Forward | Firework rocket (4) | Volleys of small rockets, no block damage |
+| Medium Rocket Pod | Forward | Firework rocket (3) | Bigger rockets, no block damage |
+| Heavy Rocket Pod | Forward | Firework rocket (1) | Heavy rockets that break blocks |
+| Heavy Bomb | Drop | TNT (1) | A big bomb with a big blast that breaks blocks |
+| Cluster Bomb | Drop | TNT (1) | Splits into seven small bombs over a wide area |
+| Guided Bomb | Drop | TNT (1) | Steers toward wherever the gunner who dropped it is looking |
+| Torpedo | Drop | TNT (1) | Drop it on water: it runs straight ahead and explodes on what it hits |
+| Depth Charge | Drop | TNT (1) | Sinks in water and explodes deep down |
+| Heat-Seeking Missile | Forward | Firework rocket (1) | Locks onto the nearest target ahead. Flares fool it |
+| Radar-Guided Missile | Forward | Firework rocket (1) | Locks onto whatever its gunner is looking at. Ignores flares |
+| Flare Dispenser | Drop | Fire charge (4) | Bright flares that pull heat-seeking missiles away |
+| Smoke Dispenser | Drop | Coal (4) | Lays a thick smoke screen behind the aircraft |
+
+Your own bombs and rockets never hurt you, your crew or your aircraft. Whether weapons break blocks is controlled by two world settings: *Weapons break blocks* and *Cannons, heavy rockets and heavy bombs break blocks*.
+
 ## Upgrades
 
-You can install upgrades in an aircraft's upgrade slots. Different upgrades stack (each one fits once per aircraft), and each aircraft "remembers" its upgrades if you break it & pick it up again. Here's a helpful table!:
+Install upgrades the same way as weapons, into the upgrade slots. Each upgrade fits once per aircraft, and different upgrades stack. An aircraft remembers its upgrades and weapons when you pick it up or break it, unless *Drop upgrades when broken* is on.
 
 | Upgrade | Effect |
 | --- | --- |
@@ -53,80 +204,311 @@ You can install upgrades in an aircraft's upgrade slots. Different upgrades stac
 | Steel Boiler | +20% engine speed, +50% fuel use |
 | Nether Engine | +30% engine speed, +30% fuel use |
 | Eco Engine | −20% engine speed, −75% fuel use |
+| Supercharger | +30% engine speed, +30% acceleration, +50% fuel use |
 | Industrial Gears | −20% fuel use |
 | Improved Landing Gear | +75% acceleration |
 | Hull Reinforcement | +100% durability |
+| Armor Plating | +50% durability, −15% engine speed, +25% fuel use |
+| Reinforced Airframe | +25% durability, −30% wind, slightly slower acceleration, turning and climbing |
 | Gyroscope | No wind drift, +3% stabilizer |
-| Advanced Gyroscope | Gyroscope effects plus a dial readout (airspeed, altitude, vertical speed, heading, warning lights) |
+| Advanced Gyroscope | Gyroscope effects plus a dial readout (airspeed, altitude, vertical speed, heading, warnings) |
 | Electronic Gyroscope | Gyroscope effects plus a full flight HUD (airspeed, altitude, heading, attitude, warnings) |
+| Armor-Piercing Rounds | +30% weapon damage, and hits players and armored mobs even harder |
+| High-Explosive Rounds | Bullets and shells burst on impact (−15% damage) |
+| Incendiary Rounds | Hits set targets on fire |
+| Extended-Range Barrels | +50% projectile speed and range |
+| High-Capacity Magazines | +50% shots per ammo item |
+| Precision Sights | −70% bullet spread |
+| Rapid Reload | +30% fire rate |
+| Bomb Bay Module | Twice the bombs from every TNT, dropped twice as fast |
+| External Cargo Hooks | Hook a mob or item hanging below the aircraft (see [Cargo](#cargo)). −15% speed while carrying |
+| Gunner Control Stations | Passengers get their own light machine gun (the pilot can't use them). Uses gunpowder from the cargo |
+| Passenger Parachute System | Anyone who leaves the aircraft in the air floats down under a parachute |
+| Searchlight | Lights up the ground below the aircraft at night |
 
-## Weapons
+The aircraft panel's *Upgrade summary* shows the combined effect of everything installed.
 
-| Weapon | Mount | Ammo | What it does |
-| --- | --- | --- | --- |
-| Rotary Cannon | Rotating, aims where you look | Gunpowder (10 shots each) | 5 rounds per second, 5 damage per hit |
-| Heavy Crossbow | Fixed, facing forward | Arrows (2 shots each) | Heavy, fast bolts |
-| Bomb Bay | Underneath | TNT (5 bombs each) | Drops small TNT bombs that explode on a fuse |
-| Telescope | Rotating | None | Click to zoom in, click again to zoom out |
+## Autopilot
 
-Click to fire, or tap anywhere on mobile. It works whatever you're holding, and tapping your own aircraft fires instead of damaging it. Ammo goes in the cargo slots. On warships each attacker can control only their weapon. The weapons do not break blocks normally, but you can change that with **Weapons break blocks** in the world settings.
+The autopilot takes off, climbs to a safe height, flies to a destination around hills, trees and builds, and lands.
 
-## Crafting
+### Setting it up
 
-Check the recipe book in game. (Fun fact: the Bamboo Hopper takes two whole Biplanes to craft!)
+1. Craft the **Autopilot Module** and install it in a **weapon slot**. Every aircraft except the Cargo Airship (which has no weapon slot) can take it.
+2. Sit in the pilot seat holding an **Aircraft Finder** (bound or not) and use it. The [aircraft panel](#the-aircraft-panel) opens: choose **Autopilot destination**.
+3. Pick a destination (below). Choosing one turns the autopilot on straight away.
+4. Leave **Land when you get there** on to land on arrival. With it off, the aircraft shows "Destination reached" and circles high above the spot.
 
-## Controls
+**Turning it off:** fire the module again (it's a weapon, so firing toggles it), choose *Turn the autopilot off* in the menu, or, in a plane, pull the stick fully back. It also turns off by itself when the fuel runs out ("Autopilot off: out of fuel").
 
-These work the same on keyboard, controller and touch. You fly with the movement stick & where you look.
+### Destinations
 
-| Action | How |
+- **Fly to coordinates:** type X and Z.
+- **Fly to a player:** pick any player online in the same dimension. If they're on the ground it lands 8+ blocks away from them; if they're flying it follows them.
+- **Find a biome:** pick one from the list. The autopilot looks up the nearest one from the world seed, the same way `/locate biome` does, so it knows where it is even if nobody has explored it. "Found: …" appears almost at once, and it flies there and aims well inside the biome, not at its edge.
+  - Overworld: Plains, Forest, Dark Forest, Taiga, Snowy Lands, Ice Spikes, Mountains, Desert, Badlands, Savanna, Jungle, Swamp, Cherry Grove, Mushroom Fields, Ocean, Beach, River, Pale Garden.
+  - Nether: Nether Wastes, Crimson Forest, Warped Forest, Soul Sand Valley, Basalt Deltas.
+- **Find a structure:** pick one from the list. Bedrock gives add-ons no way to locate structures, so the autopilot searches every loaded chunk around you (out to 512 blocks, nearest first) for each structure's signature block. Anything you can see is found within about a second. If none is in range, it flies a widening search pattern until one turns up, then lands right beside it. To head for one far away, run `/locate structure …` yourself and use *Fly to coordinates*.
+  - Overworld: Village (its bell), Desert Pyramid, Jungle Temple, Ocean Monument, Ruined Portal.
+  - Nether: Nether Fortress, Bastion Remnant.
+  - End: End City.
+- **Fly to my Aircraft Finder's target:** hold an Aircraft Finder bound to another aircraft. It flies there and lands.
+- **Fly straight ahead:** holds your heading at a safe height.
+
+### What it does on the way
+
+- **Take-off:** "Autopilot: taking off". Planes first turn to a clear heading if something blocks the way, then roll and lift off. Rotorcraft and airships climb straight up; the Gyrodyne spins up its rotor first.
+- **Cruising:** it climbs to at least y 100 on long trips and always stays well above the hills, trees and builds ahead, flying over or around anything tall. "Autopilot: N blocks to go" counts down.
+- **Landing:** "Autopilot: landing".
+  - Planes pick a flat runway near the destination, line up and touch down, usually 30–60 blocks from the exact spot.
+  - Everything else hovers over a flat spot and comes straight down within a few blocks.
+  - "Landed" means it's done and the autopilot is off.
+  - If there's nowhere safe to land (dense forest, water, cliffs), you get "No safe place to land here. Circling; take the controls to land."
+
+## Aircraft Finder
+
+- **Bind it:** use the Aircraft Finder on an aircraft ("Aircraft Finder bound to …").
+- **Find that aircraft:** hold the finder. The action bar shows the distance and direction, and a marker appears on the locator bar.
+- **Flight menu:** use the finder while you're riding to open the aircraft panel. It's the only way to reach the panel from inside, because sneaking gets you out.
+- **Autopilot:** while you hold a bound finder, the autopilot can fly to its target.
+
+## Aerobatics
+
+Fly a plane (Biplane or Bamboo Hopper) high, with plenty of air below. Open the Aircraft Settings item → **Aerobatics** and pick a move. The plane flies the move by itself and gives the controls back level at the end. *Again: …* repeats the last move.
+
+| Move | Ends heading | Air needed below (above) |
+| --- | --- | --- |
+| Aileron roll | Same | 5 |
+| Slow roll | Same | 5 |
+| Barrel roll | Same, drifts sideways | 10 |
+| Loop-the-loop | Same | 8 (24 above) |
+| Immelmann | Reversed, higher | 5 (24 above) |
+| Split-S | Reversed, about 27 lower | 36 |
+| Cuban eight | Same | 28 (24 above) |
+| Hammerhead | Reversed | 30 (40 above) |
+| Wingover | Reversed | 14 (20 above) |
+| Chandelle | Reversed, higher | 5 (24 above) |
+| Vertical climb | Same | 5 (45 above) |
+| Vertical descent | Same, about 74 lower | 85 |
+| Snap roll | Same | 5 |
+| Victory roll (double roll) | Same | 5 |
+| Spin | Same, about 51 lower | 70 |
+| Tail slide | Same | 40 (40 above) |
+| Knife-edge (on/off) | Holds a 90° bank while you steer; pick it again to roll level | – |
+| Inverted flight (on/off) | Flies upside down while you steer; pick it again to roll back | – |
+
+- **Refusals:** a move won't start if you're too low ("Climb higher first…"), there's no room above, you're too slow, or the autopilot is on.
+- **Stopping early:** if something gets in the way mid-move, it stops and hands you the controls.
+- **Who can:** only the pilot of a plane in the air.
+
+## Parachute System
+
+Install the **Passenger Parachute System** upgrade.
+
+- **When it's ready:** while you're in the air the HUD shows **EJECT READY**.
+- **Bailing out:** get out in the air (or press **EJECT (parachute)** in the Aircraft Settings item or the aircraft panel). A parachute opens ("Parachute open").
+- **Steering down:** you float down slowly; steer where you look by pushing forward. You can't let go mid-air.
+- **Landing:** you let go when you reach ground or water.
+- **Without the upgrade,** getting out in the air means a normal fall.
+
+## Aerial battles, ownership and locking
+
+- **Aerial battles** (world setting, on by default): weapons hit other players and their aircraft. Shooting one down posts "*you* shot down *them*" to everyone, and the `ia_kills` scoreboard counts it. With it off, weapons never hit other players' aircraft.
+- **Owner:** whoever places an aircraft owns it. The aircraft panel shows the owner.
+- **Lock:** the owner (or an operator; anyone, if it has no owner) can **Lock** an aircraft from the aircraft panel. Then nobody else can board, open, change or pick it up, and they see "Locked by …". **Unlock** lets anyone use it again.
+- **Pick up:** **Pick up aircraft** in the aircraft panel turns it back into its item. Cargo and upgrades come with it, and placing it again restores them. It refuses while anyone is inside, while it's in the air or moving, and while it's damaged.
+
+## Getting shot down, crashes and wreckage
+
+When an aircraft is shot down in the air, one of these happens:
+
+- **It explodes in mid-air** (about 3 in 10), raining wreckage.
+- **It goes down burning.**
+  - "You have been shot down! Bail out!" appears, and the kill is announced.
+  - It falls like a capsule re-entering the atmosphere: the hull glows hot orange, and white-yellow plasma streams off its underside, trailing into orange, red and smoke. The faster it falls, the brighter it glows.
+  - Burning chunks break off on the way down, and it explodes on impact.
+  - Running out of fuel or cutting the throttle never causes this glow.
+- **It breaks apart in mid-air** (some of the burning ones):
+  - "Your aircraft is breaking apart!" appears.
+  - You're thrown clear; your parachute opens if you have the Parachute System.
+  - Every big piece tumbles down on its own, then clangs and blasts a small crater where it lands.
+  - The world setting *Shot-down aircraft break apart in mid-air* sets the chance, from 0% (never) to 100% (always), default 40%. It only happens high enough up.
+
+**Wreckage:** a crash leaves big pieces of that aircraft (hull halves, wings, balloon halves, the gondola) and smaller chunks.
+
+- **Metal** parts are bent and twisted. They glow red-hot at first and cool to dull grey over about 20 seconds.
+- **Wood and paint** burn with flames for about 35 seconds, then smoulder, charring from ember-red to black.
+- **Cleanup:** wreckage disappears by itself after about two minutes.
+
+**Crash settings:** *Explode on crash*, *Crash explosions break blocks*, *Crash explosions start fires*, *Crash explosion size*, *Crash damage to the pilot* and *Crashes never kill the pilot*. *Nosedives* turns off the burning dives; shot-down aircraft then blow up at once.
+
+## Cargo
+
+- **The aircraft's inventory** opens in the Java mod's layout. Sneak next to the aircraft and use it (the Open button on touch). It holds cargo plus the boiler, booster, weapon, upgrade, banner and dye slots.
+- **Manage slots** (aircraft panel) shows the slot layout, can take all cargo out, or puts the item you're holding into cargo.
+- **Two cargo banks:** aircraft whose cargo is too big for one screen show **Switch cargo bank** in the aircraft panel.
+- **External Cargo Hooks** (upgrade): fly over a mob or a dropped item, use an Aircraft Finder to open the aircraft panel and choose **Hook what is below**. It hangs below the aircraft until you choose **Release the hooked cargo**. The aircraft is 15% slower while carrying.
+- **Breaking an aircraft:** with *Drop cargo when broken* on, the cargo spills onto the ground.
+
+## Banners and dyes
+
+- **Banners**
+  - **Which aircraft:** the Biplane, the Airship and the Cargo Airship have a banner slot.
+  - **Putting one on:** use the aircraft while holding a banner (no sneaking). On the Biplane it shows on top of the upper wing and under the lower wing; on the airships, on the balloon.
+  - **Swapping:** using a different banner swaps it in and gives you the old one back.
+  - **Patterns:** banners show their base colour; Bedrock doesn't let add-ons read banner patterns.
+- **Sail colour:** the Airship, Cargo Airship and Warship have a dye slot. Use the aircraft while holding a dye to colour its sails. A different dye swaps in.
+- **Balloon / hull colour:** dye the aircraft *item* in a cauldron of dyed water, like leather armour, then place it.
+- **Aircraft without a mount:** using a banner or dye on one tells you which aircraft take it. Sneaking with a banner loads it as fuel instead.
+
+## The Aircraft Settings item
+
+You get one the first time you join a world. More come from the Creative inventory (*Equipment → Aircraft*) or `/give @s ia:aircraft_settings`. Use it anywhere:
+
+- **My settings** (only affects you):
+  - **Firing:** *Hold to fire* or *Tap to start firing, tap again to stop*.
+  - **Steer by looking:** off = stick only, free look.
+  - **Flight camera effects:** speed FOV and shake.
+  - **Lock third person while flying.**
+  - **Tilt with the aircraft:** off by default; can clash with other add-ons that animate players.
+- **Weapons to fire:** while riding, choose one weapon or all of them.
+- **Aerobatics:** for the pilot of a plane in the air. See [Aerobatics](#aerobatics).
+- **EJECT (parachute):** while airborne with the Parachute System.
+- **Controls:** the in-game guide, with the controls for the device you're using.
+- **World settings (operators):** every world setting, translated, as a form.
+
+## The aircraft panel
+
+From outside, sneak and hit an aircraft (it never damages it). From inside, use an Aircraft Finder; sneaking would get you out, and hitting your own aircraft fires its weapons. It shows the aircraft's condition, fuel or pilot food, ammunition, upgrade summary and owner, plus buttons for what you can do right now:
+
+- **Manage slots**, **Switch cargo bank**, **Kick out passengers**
+- **Lock** / **Unlock**, **Pick up aircraft**
+- **Change seat** or **Board a seat**, **Dismount** (or **EJECT** with the Parachute System)
+- **Boost** (with firework rockets in the booster slot)
+- **Weapons to fire**, **Autopilot destination** (with the Autopilot Module), **Hook what is below** / **Release the hooked cargo** (with External Cargo Hooks)
+- **Steering** (follow where you look / stick only), **Flight camera effects**, **Lock third person while flying**
+- **Controls**, and **World settings** for operators
+
+## HUD and instruments
+
+- **Engine gauge:** above the hotbar (world setting *Engine gauge above the hotbar*).
+- **Hull gauge:** a bar and percentage on the action bar while you ride. The vehicle hearts are hidden.
+- **Gyroscope readouts:** the Advanced Gyroscope adds dial readouts and the Electronic Gyroscope a full flight HUD, shown as action-bar text.
+- **Telescope:** click to zoom in (with a scope overlay), click again to zoom out.
+- **Warnings:** "ENGINE CUT - DIVING!", "OUT OF FUEL - DIVING!", "You have been shot down! Bail out!", "EJECT READY", and lock-on messages.
+
+## Settings
+
+### World settings
+
+Change them before the world starts in *Settings → Behavior Packs → Immersive Aircraft → gear icon*. While playing, operators can change them through the Aircraft Settings item → *World settings (operators)*, where every option is translated. Changes apply at once.
+
+**Flight**
+
+| Setting | Default |
 | --- | --- |
-| Place an aircraft | Use the aircraft item on the ground |
-| Board | Interact with the aircraft |
-| Open the inventory | Press your inventory key while seated, or sneak next to the aircraft + Interact (the Open button on mobile) |
-| Install an upgrade, weapon, banner or dye | Interact with the aircraft while holding it |
-| Load fuel or firework rockets | Sneak + Interact while holding them |
-| Airplanes: throttle | Stick forward raises it, back lowers it (and brakes on the ground) |
-| Airplanes: pitch & turn | The nose follows where you look |
-| Helicopters and airships | Stick forward, back & turn. Look up to climb, down to descend |
-| Gyrodyne | Hold forward to spin the rotor up |
-| Free look | Switch steering to stick only in the aircraft panel |
-| Fire | Attack (click, or tap anywhere on mobile) |
-| Telescope | Click to zoom in, click again to zoom out |
-| Boost | Use a firework rocket while flying (it burns rockets from the booster slot) |
-| Dismount | Sneak (or the dismount button on mobile) |
-| Aircraft panel | Sneak + hit the aircraft |
-| Repair | Interact with a damaged aircraft (costs a little hunger) |
+| Speed multiplier | 1.6 (0.5–3.0) |
+| Plane lift assist | 1.8 (1.0–3.0) |
+| Fuel consumption | 1.0 (0.0–5.0) |
+| Burn fuel in Creative | Off |
+| Accept vanilla fuel (coal, wood...) | On |
+| Airship cruise throttle (the stick sets the speed) | On |
+| Nosedives: out of fuel or shot down, planes dive straight down and explode on impact | On |
+| Wind in clear weather | 1.0 (0.0–5.0) |
+| Wind in rain | 3.0 (0.0–10.0) |
+| Wind in thunderstorms | 3.0 (0.0–10.0) |
 
-## How to Play
+**Damage, crashes and weapons**
 
-Any furnace fuel works in the boiler along with blaze powder. The engine spins up gradually, and sputters and dies when fuel is low or out.
+| Setting | Default |
+| --- | --- |
+| Collision damage | On |
+| Collision damage multiplier | 40.0 (0.0–100.0) |
+| Aircraft durability | 30 (1–100) |
+| Explode on crash | On |
+| Crash explosions break blocks | On |
+| Crash explosions start fires | On |
+| Crash explosion size | 2.0 (0.0–10.0) |
+| Shot-down aircraft break apart in mid-air (% chance, 0 = never) | 40 (0–100) |
+| Crash damage to the pilot | 2.0 (0.0–20.0) |
+| Crashes never kill the pilot | Off |
+| Weapons break blocks | On |
+| Cannons, heavy rockets and heavy bombs break blocks | On |
+| Auto-fire at monsters in your sights | On |
+| Aerial battles: weapons hit other players and their aircraft | On |
+| Rotary cannon damage | 5.0 (0.0–20.0) |
+| Heavy crossbow bolt speed | 3.0 (0.5–6.0) |
 
-The planes need airspeed to generate lift, and will stall & glide. Airships and rotorcraft hover. Wind can get stronger in rain & thunder unless a gyroscope is installed.
+**Repair**
 
-Hitting the ground hard damages the hull of the craft. And a very hard crash wrecks the craft, also creating a small explosion. Damaged aircraft smoke. Interact with them to patch them up.
+| Setting | Default |
+| --- | --- |
+| Repair per click | 0.025 (0.0–0.2) |
+| Hunger per repair click | 0.5 (0.0–2.0) |
+| Only repair while sneaking | Off |
+| Auto-repair every N ticks (0 = off) | 0 (0–1200) |
+| Wear while flying (% per minute, 0 = off) | 0.0 (0.0–20.0) |
+| Repairs cost an iron nugget and a plank | Off |
 
-A broken aircraft drops as an item that still has its upgrades & weapons. The tooltip in the inventory shows how many items it's carrying. Cargo isn't held. It gets strewn all over the ground.
+**Drops**
 
-You can customize your aircraft by dyeing it. You dye them by dipping them in cauldrons with dyed water, like you do with leather armor. You can tint their sails via the dye slot. And then fly your banner!
+| Setting | Default |
+| --- | --- |
+| Drop the aircraft item when broken | On |
+| Drop cargo when broken | On |
+| Drop upgrades when broken | Off |
+| Drop items when not broken by a player | On |
 
-Other players can ride in extra seats, and mobs automatically board just like in boats (kick them out from the aircraft panel). Distance flown, time in air, fuel burned, damage taken, and crashes are all tracked on scoreboards.
+**Players**
 
-## Flight Camera
+| Setting | Default |
+| --- | --- |
+| Steer by looking (off = stick only, free look) | On |
+| Flight camera: speed FOV and turbulence | On |
+| Flight camera base FOV | 70 (30–110) |
+| Lock third person while flying | Off |
+| Steam trails | On |
+| Engine gauge above the hotbar | On |
+| Mobs can board aircraft | On |
 
-New in the **Flight Camera Update (1.2.0)**! You now tilt **with** the aircraft when it climbs, dives, or banks. Your FOV widens as you speed up, kicks out when you boost, and there's some light turbulence at high speed. You can also switch to free look (stick-only steering) to look around while you fly! Turn the effects off for yourself in the aircraft panel, or for the whole world in the world settings.
+Minecraft can't translate option names on that pack settings screen yet, so it shows the English names (with a translated note). The in-game form is fully translated.
 
-## Settings and the Aircraft Panel
+### Resource pack settings
 
-**World settings** live in Settings > Behavior Packs > Immersive Aircraft > the gear icon. Speed, lift, fuel, wind, crashes, weapons, repair, drops, and the flight camera, all per world. No commands needed!
+In *Settings → Resource Packs → Immersive Aircraft → gear icon* (each option has a translated description):
 
-**Sneak + hit** an aircraft to open its panel (don't worry, it never damages the aircraft). Condition, fuel, ammo, upgrade summary stuff. Slot manager, boost, steering mode, flight camera effects, the 3rd-person camera toggle, kicking out passengers, and a controls page as well.
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Shiny metal (MERS maps) | On | Iron and copper parts reflect light like polished metal in *Vibrant Visuals* |
+| Surface detail | Normal maps | *Normal maps* give wood, metal and canvas depth. *Heightmaps (experimental)* work on aircraft and 3D items only. *None (flat)* turns it off |
+| 3D items in hand | Off | Hold small 3D models of the aircraft, weapons and parts instead of flat icons |
 
-**/ia:dev** is for operators with cheats on. It has every option from the original mod's config, plus buttons to give one of every aircraft or every upgrade & weapon.
+## Commands and scoreboards
+
+- **`/ia:recover`** (anyone, no cheats needed): resets your camera and controls if something gets stuck after flying.
+- **`/ia:dev`** (operators, with cheats on): opens the developer menu, which has every option from the original mod's config plus buttons to give one of every aircraft, or every upgrade, weapon and the Aircraft Settings item.
+- **Scoreboards:** the pack keeps these per player. Show one with `/scoreboard objectives setdisplay sidebar <name>`:
+
+| Scoreboard | Counts |
+| --- | --- |
+| `ia_distance` | Distance flown |
+| `ia_time` | Time in the air |
+| `ia_fuel` | Fuel burned |
+| `ia_damage` | Damage taken |
+| `ia_crashes` | Crashes |
+| `ia_kills` | Aircraft shot down |
 
 ## *Vibrant Visuals*
 
-All textures in this add-on have MERS & normal maps. With *Vibrant Visuals* on, metal parts (copper, steel, engines, and gauges) shine, everything else (wood, canvas, bamboo, and glass) stays matte, surfaces have real depth, and the Cargo Airship's furnace glows!
+All textures in this add-on have MERS & normal maps. With *Vibrant Visuals* on, metal parts (copper, steel, engines, and gauges) shine, everything else (wood, canvas, bamboo, and glass) stays matte, surfaces have real depth, and the Cargo Airship's furnace glows! Switch the shine and the surface detail in the [resource pack settings](#resource-pack-settings).
+
+## Troubleshooting
+
+- **Something from an older version still shows up** (old messages, fixed bugs): Minecraft is running the old copy. Delete both Immersive Aircraft packs in *Settings → Storage* and import the new file. One way to check is the repair message: it should read "51% repaired!", not "51%% repaired!".
+- **The add-on does nothing at all:** make sure both packs are active in the world, and that Minecraft is 1.26.60 or newer.
+- **Camera or controls stuck after flying:** run `/ia:recover`.
+- **Players look odd in other add-ons while flying:** leave *Tilt with the aircraft* off (it's off by default).
+- **Reporting a bug:** turn on *Settings → Creator → Content Log GUI* and include any red lines.
 
 ## Differences from Java Mod
 
