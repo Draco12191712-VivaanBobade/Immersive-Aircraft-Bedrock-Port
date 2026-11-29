@@ -14,6 +14,7 @@ out/
 *.tmp
 *.bak
 *.swp
+*.brproject
 .env
 .env.*
 .cache/
