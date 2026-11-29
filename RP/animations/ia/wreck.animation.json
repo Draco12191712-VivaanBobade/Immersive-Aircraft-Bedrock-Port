@@ -653,42 +653,882 @@
         }
       }
     },
-    "animation.ia.wreck.burn": {
+    "animation.ia.wreck.burn0": {
       "loop": true,
       "animation_length": 0.1,
       "particle_effects": {
         "0.0": [
           {
             "effect": "fire",
-            "locator": "f0"
+            "locator": "f0_0"
           },
           {
             "effect": "fire",
-            "locator": "f1"
+            "locator": "f0_1"
           },
           {
             "effect": "fire",
-            "locator": "f2"
+            "locator": "f0_2"
           },
           {
             "effect": "fire",
-            "locator": "f3"
+            "locator": "f0_3"
           }
         ]
       }
     },
-    "animation.ia.wreck.smoulder": {
+    "animation.ia.wreck.smoulder0": {
       "loop": true,
       "animation_length": 0.1,
       "particle_effects": {
         "0.0": [
           {
             "effect": "fire",
-            "locator": "f0"
+            "locator": "f0_0"
           },
           {
             "effect": "fire",
-            "locator": "f1"
+            "locator": "f0_1"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.burn1": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f1_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f1_1"
+          },
+          {
+            "effect": "fire",
+            "locator": "f1_2"
+          },
+          {
+            "effect": "fire",
+            "locator": "f1_3"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.smoulder1": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f1_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f1_1"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.burn2": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f2_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f2_1"
+          },
+          {
+            "effect": "fire",
+            "locator": "f2_2"
+          },
+          {
+            "effect": "fire",
+            "locator": "f2_3"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.smoulder2": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f2_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f2_1"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.burn3": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f3_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f3_1"
+          },
+          {
+            "effect": "fire",
+            "locator": "f3_2"
+          },
+          {
+            "effect": "fire",
+            "locator": "f3_3"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.smoulder3": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f3_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f3_1"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.burn4": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f4_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f4_1"
+          },
+          {
+            "effect": "fire",
+            "locator": "f4_2"
+          },
+          {
+            "effect": "fire",
+            "locator": "f4_3"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.smoulder4": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f4_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f4_1"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.burn5": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f5_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f5_1"
+          },
+          {
+            "effect": "fire",
+            "locator": "f5_2"
+          },
+          {
+            "effect": "fire",
+            "locator": "f5_3"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.smoulder5": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f5_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f5_1"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.burn6": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f6_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f6_1"
+          },
+          {
+            "effect": "fire",
+            "locator": "f6_2"
+          },
+          {
+            "effect": "fire",
+            "locator": "f6_3"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.smoulder6": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f6_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f6_1"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.burn7": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f7_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f7_1"
+          },
+          {
+            "effect": "fire",
+            "locator": "f7_2"
+          },
+          {
+            "effect": "fire",
+            "locator": "f7_3"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.smoulder7": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f7_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f7_1"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.burn8": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f8_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f8_1"
+          },
+          {
+            "effect": "fire",
+            "locator": "f8_2"
+          },
+          {
+            "effect": "fire",
+            "locator": "f8_3"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.smoulder8": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f8_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f8_1"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.burn9": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f9_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f9_1"
+          },
+          {
+            "effect": "fire",
+            "locator": "f9_2"
+          },
+          {
+            "effect": "fire",
+            "locator": "f9_3"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.smoulder9": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f9_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f9_1"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.burn10": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f10_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f10_1"
+          },
+          {
+            "effect": "fire",
+            "locator": "f10_2"
+          },
+          {
+            "effect": "fire",
+            "locator": "f10_3"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.smoulder10": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f10_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f10_1"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.burn11": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f11_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f11_1"
+          },
+          {
+            "effect": "fire",
+            "locator": "f11_2"
+          },
+          {
+            "effect": "fire",
+            "locator": "f11_3"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.smoulder11": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f11_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f11_1"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.burn12": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f12_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f12_1"
+          },
+          {
+            "effect": "fire",
+            "locator": "f12_2"
+          },
+          {
+            "effect": "fire",
+            "locator": "f12_3"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.smoulder12": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f12_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f12_1"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.burn13": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f13_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f13_1"
+          },
+          {
+            "effect": "fire",
+            "locator": "f13_2"
+          },
+          {
+            "effect": "fire",
+            "locator": "f13_3"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.smoulder13": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f13_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f13_1"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.burn14": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f14_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f14_1"
+          },
+          {
+            "effect": "fire",
+            "locator": "f14_2"
+          },
+          {
+            "effect": "fire",
+            "locator": "f14_3"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.smoulder14": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f14_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f14_1"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.burn15": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f15_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f15_1"
+          },
+          {
+            "effect": "fire",
+            "locator": "f15_2"
+          },
+          {
+            "effect": "fire",
+            "locator": "f15_3"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.smoulder15": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f15_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f15_1"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.burn16": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f16_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f16_1"
+          },
+          {
+            "effect": "fire",
+            "locator": "f16_2"
+          },
+          {
+            "effect": "fire",
+            "locator": "f16_3"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.smoulder16": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f16_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f16_1"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.burn17": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f17_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f17_1"
+          },
+          {
+            "effect": "fire",
+            "locator": "f17_2"
+          },
+          {
+            "effect": "fire",
+            "locator": "f17_3"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.smoulder17": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f17_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f17_1"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.burn18": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f18_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f18_1"
+          },
+          {
+            "effect": "fire",
+            "locator": "f18_2"
+          },
+          {
+            "effect": "fire",
+            "locator": "f18_3"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.smoulder18": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f18_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f18_1"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.burn19": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f19_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f19_1"
+          },
+          {
+            "effect": "fire",
+            "locator": "f19_2"
+          },
+          {
+            "effect": "fire",
+            "locator": "f19_3"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.smoulder19": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f19_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f19_1"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.burn20": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f20_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f20_1"
+          },
+          {
+            "effect": "fire",
+            "locator": "f20_2"
+          },
+          {
+            "effect": "fire",
+            "locator": "f20_3"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.smoulder20": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f20_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f20_1"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.burn21": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f21_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f21_1"
+          },
+          {
+            "effect": "fire",
+            "locator": "f21_2"
+          },
+          {
+            "effect": "fire",
+            "locator": "f21_3"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.smoulder21": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f21_0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f21_1"
           }
         ]
       }

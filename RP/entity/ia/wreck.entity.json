@@ -103,8 +103,50 @@
         "tilt": "animation.ia.wreck.tilt",
         "tumble": "animation.ia.wreck.tumble",
         "twist": "animation.ia.wreck.twist",
-        "burn": "animation.ia.wreck.burn",
-        "smoulder": "animation.ia.wreck.smoulder"
+        "burn0": "animation.ia.wreck.burn0",
+        "smoulder0": "animation.ia.wreck.smoulder0",
+        "burn1": "animation.ia.wreck.burn1",
+        "smoulder1": "animation.ia.wreck.smoulder1",
+        "burn2": "animation.ia.wreck.burn2",
+        "smoulder2": "animation.ia.wreck.smoulder2",
+        "burn3": "animation.ia.wreck.burn3",
+        "smoulder3": "animation.ia.wreck.smoulder3",
+        "burn4": "animation.ia.wreck.burn4",
+        "smoulder4": "animation.ia.wreck.smoulder4",
+        "burn5": "animation.ia.wreck.burn5",
+        "smoulder5": "animation.ia.wreck.smoulder5",
+        "burn6": "animation.ia.wreck.burn6",
+        "smoulder6": "animation.ia.wreck.smoulder6",
+        "burn7": "animation.ia.wreck.burn7",
+        "smoulder7": "animation.ia.wreck.smoulder7",
+        "burn8": "animation.ia.wreck.burn8",
+        "smoulder8": "animation.ia.wreck.smoulder8",
+        "burn9": "animation.ia.wreck.burn9",
+        "smoulder9": "animation.ia.wreck.smoulder9",
+        "burn10": "animation.ia.wreck.burn10",
+        "smoulder10": "animation.ia.wreck.smoulder10",
+        "burn11": "animation.ia.wreck.burn11",
+        "smoulder11": "animation.ia.wreck.smoulder11",
+        "burn12": "animation.ia.wreck.burn12",
+        "smoulder12": "animation.ia.wreck.smoulder12",
+        "burn13": "animation.ia.wreck.burn13",
+        "smoulder13": "animation.ia.wreck.smoulder13",
+        "burn14": "animation.ia.wreck.burn14",
+        "smoulder14": "animation.ia.wreck.smoulder14",
+        "burn15": "animation.ia.wreck.burn15",
+        "smoulder15": "animation.ia.wreck.smoulder15",
+        "burn16": "animation.ia.wreck.burn16",
+        "smoulder16": "animation.ia.wreck.smoulder16",
+        "burn17": "animation.ia.wreck.burn17",
+        "smoulder17": "animation.ia.wreck.smoulder17",
+        "burn18": "animation.ia.wreck.burn18",
+        "smoulder18": "animation.ia.wreck.smoulder18",
+        "burn19": "animation.ia.wreck.burn19",
+        "smoulder19": "animation.ia.wreck.smoulder19",
+        "burn20": "animation.ia.wreck.burn20",
+        "smoulder20": "animation.ia.wreck.smoulder20",
+        "burn21": "animation.ia.wreck.burn21",
+        "smoulder21": "animation.ia.wreck.smoulder21"
       },
       "scripts": {
         "pre_animation": [
@@ -122,10 +164,136 @@
           },
           "twist",
           {
-            "burn": "q.life_time < 35 && !q.is_in_water"
+            "burn0": "q.property('ia:wk') == 0 && q.life_time < 35 && !q.is_in_water"
           },
           {
-            "smoulder": "q.life_time >= 35 && q.life_time < 60 && !q.is_in_water"
+            "burn1": "q.property('ia:wk') == 1 && q.life_time < 35 && !q.is_in_water"
+          },
+          {
+            "burn2": "q.property('ia:wk') == 2 && q.life_time < 35 && !q.is_in_water"
+          },
+          {
+            "burn3": "q.property('ia:wk') == 3 && q.life_time < 35 && !q.is_in_water"
+          },
+          {
+            "burn4": "q.property('ia:wk') == 4 && q.life_time < 35 && !q.is_in_water"
+          },
+          {
+            "burn5": "q.property('ia:wk') == 5 && q.life_time < 35 && !q.is_in_water"
+          },
+          {
+            "burn6": "q.property('ia:wk') == 6 && q.life_time < 35 && !q.is_in_water"
+          },
+          {
+            "burn7": "q.property('ia:wk') == 7 && q.life_time < 35 && !q.is_in_water"
+          },
+          {
+            "burn8": "q.property('ia:wk') == 8 && q.life_time < 35 && !q.is_in_water"
+          },
+          {
+            "burn9": "q.property('ia:wk') == 9 && q.life_time < 35 && !q.is_in_water"
+          },
+          {
+            "burn10": "q.property('ia:wk') == 10 && q.life_time < 35 && !q.is_in_water"
+          },
+          {
+            "burn11": "q.property('ia:wk') == 11 && q.life_time < 35 && !q.is_in_water"
+          },
+          {
+            "burn12": "q.property('ia:wk') == 12 && q.life_time < 35 && !q.is_in_water"
+          },
+          {
+            "burn13": "q.property('ia:wk') == 13 && q.life_time < 35 && !q.is_in_water"
+          },
+          {
+            "burn14": "q.property('ia:wk') == 14 && q.life_time < 35 && !q.is_in_water"
+          },
+          {
+            "burn15": "q.property('ia:wk') == 15 && q.life_time < 35 && !q.is_in_water"
+          },
+          {
+            "burn16": "q.property('ia:wk') == 16 && q.life_time < 35 && !q.is_in_water"
+          },
+          {
+            "burn17": "q.property('ia:wk') == 17 && q.life_time < 35 && !q.is_in_water"
+          },
+          {
+            "burn18": "q.property('ia:wk') == 18 && q.life_time < 35 && !q.is_in_water"
+          },
+          {
+            "burn19": "q.property('ia:wk') == 19 && q.life_time < 35 && !q.is_in_water"
+          },
+          {
+            "burn20": "q.property('ia:wk') == 20 && q.life_time < 35 && !q.is_in_water"
+          },
+          {
+            "burn21": "q.property('ia:wk') == 21 && q.life_time < 35 && !q.is_in_water"
+          },
+          {
+            "smoulder0": "q.property('ia:wk') == 0 && q.life_time >= 35 && q.life_time < 60 && !q.is_in_water"
+          },
+          {
+            "smoulder1": "q.property('ia:wk') == 1 && q.life_time >= 35 && q.life_time < 60 && !q.is_in_water"
+          },
+          {
+            "smoulder2": "q.property('ia:wk') == 2 && q.life_time >= 35 && q.life_time < 60 && !q.is_in_water"
+          },
+          {
+            "smoulder3": "q.property('ia:wk') == 3 && q.life_time >= 35 && q.life_time < 60 && !q.is_in_water"
+          },
+          {
+            "smoulder4": "q.property('ia:wk') == 4 && q.life_time >= 35 && q.life_time < 60 && !q.is_in_water"
+          },
+          {
+            "smoulder5": "q.property('ia:wk') == 5 && q.life_time >= 35 && q.life_time < 60 && !q.is_in_water"
+          },
+          {
+            "smoulder6": "q.property('ia:wk') == 6 && q.life_time >= 35 && q.life_time < 60 && !q.is_in_water"
+          },
+          {
+            "smoulder7": "q.property('ia:wk') == 7 && q.life_time >= 35 && q.life_time < 60 && !q.is_in_water"
+          },
+          {
+            "smoulder8": "q.property('ia:wk') == 8 && q.life_time >= 35 && q.life_time < 60 && !q.is_in_water"
+          },
+          {
+            "smoulder9": "q.property('ia:wk') == 9 && q.life_time >= 35 && q.life_time < 60 && !q.is_in_water"
+          },
+          {
+            "smoulder10": "q.property('ia:wk') == 10 && q.life_time >= 35 && q.life_time < 60 && !q.is_in_water"
+          },
+          {
+            "smoulder11": "q.property('ia:wk') == 11 && q.life_time >= 35 && q.life_time < 60 && !q.is_in_water"
+          },
+          {
+            "smoulder12": "q.property('ia:wk') == 12 && q.life_time >= 35 && q.life_time < 60 && !q.is_in_water"
+          },
+          {
+            "smoulder13": "q.property('ia:wk') == 13 && q.life_time >= 35 && q.life_time < 60 && !q.is_in_water"
+          },
+          {
+            "smoulder14": "q.property('ia:wk') == 14 && q.life_time >= 35 && q.life_time < 60 && !q.is_in_water"
+          },
+          {
+            "smoulder15": "q.property('ia:wk') == 15 && q.life_time >= 35 && q.life_time < 60 && !q.is_in_water"
+          },
+          {
+            "smoulder16": "q.property('ia:wk') == 16 && q.life_time >= 35 && q.life_time < 60 && !q.is_in_water"
+          },
+          {
+            "smoulder17": "q.property('ia:wk') == 17 && q.life_time >= 35 && q.life_time < 60 && !q.is_in_water"
+          },
+          {
+            "smoulder18": "q.property('ia:wk') == 18 && q.life_time >= 35 && q.life_time < 60 && !q.is_in_water"
+          },
+          {
+            "smoulder19": "q.property('ia:wk') == 19 && q.life_time >= 35 && q.life_time < 60 && !q.is_in_water"
+          },
+          {
+            "smoulder20": "q.property('ia:wk') == 20 && q.life_time >= 35 && q.life_time < 60 && !q.is_in_water"
+          },
+          {
+            "smoulder21": "q.property('ia:wk') == 21 && q.life_time >= 35 && q.life_time < 60 && !q.is_in_water"
           }
         ]
       },
