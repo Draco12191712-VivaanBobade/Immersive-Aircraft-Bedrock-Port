@@ -54,3 +54,4 @@ option.immersive_aircraft.windThunderWeather=Extra vietor pri búrke.
 option.immersive_aircraft.allowPvp=Vzdušné súboje: zbrane zasahujú ostatných hráčov a ich lietadlá.
 option.immersive_aircraft.nosedives=Strmhlavé pády: bez paliva alebo zostrelené lietadlá padajú kolmo dole a pri dopade vybuchnú (vyp.: kĺžu sa dole, alebo po zostrelení hneď vybuchnú). Stiahnutie motora na nulu vo vzduchu tiež pošle lietadlo strmhlav dole; pridaj plyn a vyrovnaj.
 ia.settings.note=Minecraft zatiaľ nevie preložiť názvy možností nižšie. Každú možnosť môžeš zmeniť vo svojom jazyku aj v hre: predmet „Nastavenia lietadiel" → „Nastavenia sveta (operátori)".
+option.immersive_aircraft.breakupChance=Šanca v percentách, že sa zostrelené lietadlo pri páde rozpadne vo vzduchu (0 = nikdy).

@@ -629,3 +629,4 @@ ia.ctl.l.menu.kbm=§e§lShift + vasen napsautus§r  ilma-aluksen valikko: lukits
 ia.ctl.l.menu.touch=§e§lHiivi ja lyö sitä§r  ilma-aluksen valikko: lukitse, poimi, istuimet, lasti
 ia.ctl.l.menu.pad=§e§lHiivi + Hyökkää§r  ilma-aluksen valikko: lukitse, poimi, istuimet, lasti
 ia.ctl.l.boost=§e§lIlotulitusraketti§r  käytä sitä lennon aikana vauhdin lisäämiseen
+option.immersive_aircraft.breakupChance=Todennäköisyys prosentteina, että alas ammuttu ilma-alus hajoaa ilmassa pudotessaan (0 = ei koskaan).

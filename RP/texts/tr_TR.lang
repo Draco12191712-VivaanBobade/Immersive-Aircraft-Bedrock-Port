@@ -629,3 +629,4 @@ ia.ctl.l.menu.kbm=§e§lShift + sol tık§r  hava aracı menüsü: kilitle, topl
 ia.ctl.l.menu.touch=§e§lEğil ve ona vur§r  hava aracı menüsü: kilitle, topla, koltuklar, yük
 ia.ctl.l.menu.pad=§e§lEğil + Saldır§r  hava aracı menüsü: kilitle, topla, koltuklar, yük
 ia.ctl.l.boost=§e§lHavai fişek roketi§r  hızlanmak için uçarken bir tane kullan
+option.immersive_aircraft.breakupChance=Düşürülen bir hava aracının düşerken havada parçalanma olasılığı, yüzde olarak (0 = asla).

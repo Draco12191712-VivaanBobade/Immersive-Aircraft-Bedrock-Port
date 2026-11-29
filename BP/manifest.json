@@ -196,6 +196,15 @@
     },
     {
       "type": "slider",
+      "text": "Shot-down aircraft break apart in mid-air (% chance, 0 = never)",
+      "name": "ia:breakupChance",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40
+    },
+    {
+      "type": "slider",
       "text": "Crash damage to the pilot",
       "name": "ia:crashDamage",
       "min": 0.0,

@@ -629,3 +629,4 @@ ia.ctl.l.menu.kbm=§e§lShift + klik kiri§r  menu pesawat: kunci, ambil, kursi,
 ia.ctl.l.menu.touch=§e§lMenyelinap dan pukul§r  menu pesawat: kunci, ambil, kursi, muatan
 ia.ctl.l.menu.pad=§e§lMenyelinap + Serang§r  menu pesawat: kunci, ambil, kursi, muatan
 ia.ctl.l.boost=§e§lRoket kembang api§r  gunakan satu saat terbang untuk mempercepat
+option.immersive_aircraft.breakupChance=Peluang dalam persen pesawat yang ditembak jatuh hancur di udara saat jatuh (0 = tidak pernah).

@@ -629,3 +629,4 @@ ia.ctl.l.menu.kbm=§e§lShift + vänsterklick§r  flygfarkostens meny: lås, plo
 ia.ctl.l.menu.touch=§e§lSmyg och slå på den§r  flygfarkostens meny: lås, plocka upp, platser, last
 ia.ctl.l.menu.pad=§e§lSmyg + Attackera§r  flygfarkostens meny: lås, plocka upp, platser, last
 ia.ctl.l.boost=§e§lFyrverkeriraket§r  använd en under flygning för att öka farten
+option.immersive_aircraft.breakupChance=Chans i procent att en nedskjuten farkost bryts sönder i luften när den faller (0 = aldrig).

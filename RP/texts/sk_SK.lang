@@ -629,3 +629,4 @@ ia.ctl.l.menu.kbm=§e§lShift + ľavé tlačidlo§r  menu lietadla: zamknúť, z
 ia.ctl.l.menu.touch=§e§lZakrádanie a úder§r  menu lietadla: zamknúť, zobrať, sedadlá, náklad
 ia.ctl.l.menu.pad=§e§lZakrádanie + Útok§r  menu lietadla: zamknúť, zobrať, sedadlá, náklad
 ia.ctl.l.boost=§e§lOhňostrojová raketa§r  použi ju za letu na zrýchlenie
+option.immersive_aircraft.breakupChance=Šanca v percentách, že sa zostrelené lietadlo pri páde rozpadne vo vzduchu (0 = nikdy).

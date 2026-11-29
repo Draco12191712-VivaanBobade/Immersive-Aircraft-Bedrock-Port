@@ -54,3 +54,4 @@ option.immersive_aircraft.windThunderWeather=Extra wind bij onweer.
 option.immersive_aircraft.allowPvp=Luchtgevechten: wapens raken andere spelers en hun luchtvaartuigen.
 option.immersive_aircraft.nosedives=Duikvluchten: zonder brandstof of neergeschoten duiken vliegtuigen recht naar beneden en ontploffen bij de inslag (uit: ze glijden naar beneden, of ontploffen meteen als ze worden neergeschoten). De motor in de lucht op nul zetten stuurt het vliegtuig ook in een duikvlucht; geef gas om te herstellen.
 ia.settings.note=Minecraft kan de namen van de opties hieronder nog niet vertalen. Je kunt elke optie ook in het spel in je eigen taal wijzigen: voorwerp "Luchtvaartuiginstellingen" → "Wereldinstellingen (operators)".
+option.immersive_aircraft.breakupChance=Kans in procenten dat een neergeschoten vliegtuig tijdens de val in de lucht uit elkaar valt (0 = nooit).

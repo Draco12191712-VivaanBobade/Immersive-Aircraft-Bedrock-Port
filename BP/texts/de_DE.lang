@@ -54,3 +54,4 @@ option.immersive_aircraft.windThunderWeather=Extra Wind bei Gewitter.
 option.immersive_aircraft.allowPvp=Luftkämpfe: Waffen treffen andere Spieler und ihre Fluggeräte.
 option.immersive_aircraft.nosedives=Sturzflüge: Ohne Treibstoff oder abgeschossen stürzen Flugzeuge senkrecht ab und explodieren beim Aufprall (aus: Sie gleiten nach unten oder explodieren beim Abschuss sofort). Wird der Motor in der Luft auf null gedrosselt, geht das Flugzeug ebenfalls in den Sturzflug; gib Gas, um abzufangen.
 ia.settings.note=Minecraft kann die Namen der Optionen unten noch nicht übersetzen. Im Spiel kannst du jede Option auch in deiner Sprache ändern: Gegenstand „Fluggerät-Einstellungen" → „Welteinstellungen (Operatoren)".
+option.immersive_aircraft.breakupChance=Wahrscheinlichkeit in Prozent, dass ein abgeschossenes Fluggerät im Fallen in der Luft auseinanderbricht (0 = nie).

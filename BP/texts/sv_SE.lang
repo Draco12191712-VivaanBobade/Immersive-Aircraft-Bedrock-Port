@@ -54,3 +54,4 @@ option.immersive_aircraft.windThunderWeather=Vindpåverkan vid åskväder
 option.immersive_aircraft.allowPvp=Luftstrider: vapen träffar andra spelare och deras flygfarkoster.
 option.immersive_aircraft.nosedives=Störtdykningar: utan bränsle eller nedskjutna dyker flygplan rakt ner och exploderar vid nedslaget (av: de glider ner, eller exploderar direkt när de skjuts ner). Att dra ner motorn till noll i luften får också planet att störtdyka; ge gas för att räta upp.
 ia.settings.note=Minecraft kan inte översätta namnen på alternativen nedan än. Du kan också ändra varje alternativ på ditt språk i spelet: föremålet "Flygfarkostinställningar" → "Världsinställningar (operatörer)".
+option.immersive_aircraft.breakupChance=Chans i procent att en nedskjuten farkost bryts sönder i luften när den faller (0 = aldrig).

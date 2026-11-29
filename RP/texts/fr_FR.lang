@@ -629,3 +629,4 @@ ia.ctl.l.menu.kbm=§e§lMaj + clic gauche§r  menu de l'aéronef : verrouiller, 
 ia.ctl.l.menu.touch=§e§lS'accroupir et le frapper§r  menu de l'aéronef : verrouiller, ramasser, places, cargaison
 ia.ctl.l.menu.pad=§e§lS'accroupir + Attaquer§r  menu de l'aéronef : verrouiller, ramasser, places, cargaison
 ia.ctl.l.boost=§e§lFusée de feu d'artifice§r  utilisez-en une en vol pour accélérer
+option.immersive_aircraft.breakupChance=Probabilité en pourcentage qu'un aéronef abattu se disloque en plein vol pendant sa chute (0 = jamais).

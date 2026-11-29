@@ -54,3 +54,4 @@ option.immersive_aircraft.windThunderWeather=Vindpåvirkning under tordenvejr
 option.immersive_aircraft.allowPvp=Luftkampe: våben rammer andre spillere og deres luftfartøjer.
 option.immersive_aircraft.nosedives=Styrtdyk: uden brændstof eller skudt ned styrtdykker fly lodret og eksploderer ved nedslaget (fra: de glider ned, eller eksploderer med det samme, når de skydes ned). Skrues motoren ned til nul i luften, styrtdykker flyet også; giv gas for at rette op.
 ia.settings.note=Minecraft kan endnu ikke oversætte navnene på indstillingerne nedenfor. Du kan også ændre alle indstillinger på dit sprog i spillet: genstanden "Luftfartøjsindstillinger" → "Verdensindstillinger (operatører)".
+option.immersive_aircraft.breakupChance=Chance i procent for at et nedskudt fartøj går i stykker i luften, mens det falder (0 = aldrig).

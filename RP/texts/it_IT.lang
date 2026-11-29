@@ -629,3 +629,4 @@ ia.ctl.l.menu.kbm=§e§lMaiusc + clic sinistro§r  menu del velivolo: blocca, ra
 ia.ctl.l.menu.touch=§e§lAccovacciati e colpiscilo§r  menu del velivolo: blocca, raccogli, posti, carico
 ia.ctl.l.menu.pad=§e§lAccovacciati + Attacca§r  menu del velivolo: blocca, raccogli, posti, carico
 ia.ctl.l.boost=§e§lRazzo pirotecnico§r  usane uno in volo per accelerare
+option.immersive_aircraft.breakupChance=Probabilità in percentuale che un velivolo abbattuto si disintegri in volo mentre precipita (0 = mai).

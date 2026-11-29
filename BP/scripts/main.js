@@ -2287,6 +2287,7 @@ var CFD = {
   autoFire: true,
   allowPvp: true,
   nosedives: true,
+  breakupChance: 40,
   fuelList: {
     "minecraft:blaze_powder": 1200,
   },
@@ -2477,6 +2478,7 @@ var CN = [
   "rotaryCannonDamage",
   "heavyCrossBowVelocity",
   "wearPerMinute",
+  "breakupChance",
 ];
 var CJ = [
   "fuelList",
@@ -2530,6 +2532,7 @@ var OPT = [
   "lookSteering",
   "flightCameraEffects",
   "flightFov",
+  "breakupChance",
 ];
 
 function gps() {
@@ -4504,7 +4507,7 @@ function dwn(e, s, pi) {
   try {
     gr = e.dimension.getBlockFromRay(l, v3(0, -1, 0), { maxDistance: 40, includeLiquidBlocks: true });
   } catch (x) { }
-  s.bku = (!gr || l.y - gr.block.location.y > 14) && Math.random() < 0.45 ? 12 + Math.floor(Math.random() * 28) : 0;
+  s.bku = (!gr || l.y - gr.block.location.y > 14) && Math.random() * 100 < cl(+gc().breakupChance || 0, 0, 100) ? 12 + Math.floor(Math.random() * 28) : 0;
   spt(e.dimension, "minecraft:large_explosion", l);
   e.dimension.playSound("random.explode", l, { volume: 2, pitch: 1.3 });
   for (var r of rdr(e)) if (isP(r)) say(r, { rawtext: [{ text: "§c§l" }, { translate: "ia.hud.shotdown" }] });

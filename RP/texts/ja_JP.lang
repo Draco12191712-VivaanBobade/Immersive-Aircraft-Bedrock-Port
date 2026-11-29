@@ -629,3 +629,4 @@ ia.ctl.l.menu.kbm=§e§lShift＋左クリック§r  乗り物メニュー：ロ�
 ia.ctl.l.menu.touch=§e§lスニークして叩く§r  乗り物メニュー：ロック、回収、座席、貨物
 ia.ctl.l.menu.pad=§e§lスニーク＋攻撃§r  乗り物メニュー：ロック、回収、座席、貨物
 ia.ctl.l.boost=§e§lロケット花火§r  飛行中に使うと加速
+option.immersive_aircraft.breakupChance=撃墜された機体が落下中に空中分解する確率（パーセント、0 = しない）。

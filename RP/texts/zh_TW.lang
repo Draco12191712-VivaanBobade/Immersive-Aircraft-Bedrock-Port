@@ -629,3 +629,4 @@ ia.ctl.l.menu.kbm=§e§lShift + 左鍵§r  載具選單：鎖定、收起、座�
 ia.ctl.l.menu.touch=§e§l潛行並攻擊它§r  載具選單：鎖定、收起、座位、貨物
 ia.ctl.l.menu.pad=§e§l潛行 + 攻擊§r  載具選單：鎖定、收起、座位、貨物
 ia.ctl.l.boost=§e§l煙火火箭§r  飛行時使用來加速
+option.immersive_aircraft.breakupChance=被擊落的飛行器在墜落中空中解體的機率（百分比，0 = 從不）。

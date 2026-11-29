@@ -629,3 +629,4 @@ ia.ctl.l.menu.kbm=§e§lShift + Linksklick§r  Fluggerät-Menü: sperren, aufheb
 ia.ctl.l.menu.touch=§e§lSchleichen und schlagen§r  Fluggerät-Menü: sperren, aufheben, Sitze, Fracht
 ia.ctl.l.menu.pad=§e§lSchleichen + Angreifen§r  Fluggerät-Menü: sperren, aufheben, Sitze, Fracht
 ia.ctl.l.boost=§e§lFeuerwerksrakete§r  im Flug benutzen für einen Schub
+option.immersive_aircraft.breakupChance=Wahrscheinlichkeit in Prozent, dass ein abgeschossenes Fluggerät im Fallen in der Luft auseinanderbricht (0 = nie).

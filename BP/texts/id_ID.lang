@@ -54,3 +54,4 @@ option.immersive_aircraft.windThunderWeather=Angin ekstra saat guntur.
 option.immersive_aircraft.allowPvp=Pertempuran udara: senjata mengenai pemain lain dan pesawat mereka.
 option.immersive_aircraft.nosedives=Menukik: kehabisan bahan bakar atau tertembak jatuh, pesawat menukik lurus ke bawah dan meledak saat menghantam (mati: pesawat meluncur turun, atau langsung meledak saat ditembak jatuh). Menurunkan mesin ke nol di udara juga membuat pesawat menukik; tambah gas untuk memulihkan.
 ia.settings.note=Minecraft belum bisa menerjemahkan nama opsi di bawah. Kamu juga bisa mengubah setiap opsi dalam bahasamu di dalam game: item "Pengaturan Pesawat" → "Pengaturan dunia (operator)".
+option.immersive_aircraft.breakupChance=Peluang dalam persen pesawat yang ditembak jatuh hancur di udara saat jatuh (0 = tidak pernah).

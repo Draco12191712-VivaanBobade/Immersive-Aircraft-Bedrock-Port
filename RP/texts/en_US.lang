@@ -629,3 +629,4 @@ ia.ctl.l.menu.kbm=§e§lShift + left-click§r  aircraft menu: lock, pick up, sea
 ia.ctl.l.menu.touch=§e§lSneak and hit it§r  aircraft menu: lock, pick up, seats, cargo
 ia.ctl.l.menu.pad=§e§lSneak + Attack§r  aircraft menu: lock, pick up, seats, cargo
 ia.ctl.l.boost=§e§lFirework rocket§r  use one while flying to boost
+option.immersive_aircraft.breakupChance=Chance in percent that a shot-down aircraft breaks apart in mid-air as it falls (0 = never).

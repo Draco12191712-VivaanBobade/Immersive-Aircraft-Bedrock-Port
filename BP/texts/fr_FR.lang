@@ -54,3 +54,4 @@ option.immersive_aircraft.windThunderWeather=Vent supplémentaire au tonnerre.
 option.immersive_aircraft.allowPvp=Combats aériens : les armes touchent les autres joueurs et leurs aéronefs.
 option.immersive_aircraft.nosedives=Piqués : à court de carburant ou abattus, les avions piquent à la verticale et explosent à l'impact (désactivé : ils planent vers le sol, ou explosent aussitôt s'ils sont abattus). Couper le moteur à zéro en vol fait aussi piquer l'avion ; remettez les gaz pour redresser.
 ia.settings.note=Minecraft ne peut pas encore traduire le nom des options ci-dessous. Vous pouvez aussi modifier chaque option dans votre langue en jeu : objet « Réglages d'aéronef » → « Réglages du monde (opérateurs) ».
+option.immersive_aircraft.breakupChance=Probabilité en pourcentage qu'un aéronef abattu se disloque en plein vol pendant sa chute (0 = jamais).

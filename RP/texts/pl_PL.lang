@@ -629,3 +629,4 @@ ia.ctl.l.menu.kbm=§e§lShift + lewy przycisk§r  menu statku: blokada, podniesi
 ia.ctl.l.menu.touch=§e§lSkradanie i uderzenie§r  menu statku: blokada, podniesienie, miejsca, ładunek
 ia.ctl.l.menu.pad=§e§lSkradanie + Atak§r  menu statku: blokada, podniesienie, miejsca, ładunek
 ia.ctl.l.boost=§e§lFajerwerk§r  użyj go w locie, aby przyspieszyć
+option.immersive_aircraft.breakupChance=Szansa w procentach, że zestrzelony statek powietrzny rozpadnie się w powietrzu podczas spadania (0 = nigdy).

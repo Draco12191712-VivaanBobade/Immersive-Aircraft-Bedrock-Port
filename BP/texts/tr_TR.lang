@@ -54,3 +54,4 @@ option.immersive_aircraft.windThunderWeather=Fırtınada ekstra rüzgar.
 option.immersive_aircraft.allowPvp=Hava savaşları: silahlar diğer oyunculara ve hava araçlarına isabet eder.
 option.immersive_aircraft.nosedives=Pike dalışlar: yakıtı bittiğinde veya vurulduğunda uçaklar dimdik aşağı dalar ve çarpınca patlar (kapalı: süzülerek iner ya da vurulunca hemen patlar). Havadayken motoru sıfıra indirmek de uçağı dalışa sokar; toparlanmak için gaz ver.
 ia.settings.note=Minecraft aşağıdaki seçeneklerin adlarını henüz çeviremiyor. Her seçeneği oyun içinde kendi dilinde de değiştirebilirsin: "Hava Aracı Ayarları" eşyası → "Dünya ayarları (operatörler)".
+option.immersive_aircraft.breakupChance=Düşürülen bir hava aracının düşerken havada parçalanma olasılığı, yüzde olarak (0 = asla).

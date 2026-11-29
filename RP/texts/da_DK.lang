@@ -629,3 +629,4 @@ ia.ctl.l.menu.kbm=§e§lShift + venstreklik§r  luftfartøjets menu: lås, saml 
 ia.ctl.l.menu.touch=§e§lSnig og slå på det§r  luftfartøjets menu: lås, saml op, pladser, last
 ia.ctl.l.menu.pad=§e§lSnig + Angrib§r  luftfartøjets menu: lås, saml op, pladser, last
 ia.ctl.l.boost=§e§lFyrværkeriraket§r  brug en under flyvning for at øge farten
+option.immersive_aircraft.breakupChance=Chance i procent for at et nedskudt fartøj går i stykker i luften, mens det falder (0 = aldrig).

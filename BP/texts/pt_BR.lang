@@ -54,3 +54,4 @@ option.immersive_aircraft.windThunderWeather=Vento extra ao trovão.
 option.immersive_aircraft.allowPvp=Batalhas aéreas: as armas atingem outros jogadores e suas aeronaves.
 option.immersive_aircraft.nosedives=Mergulhos: sem combustível ou abatidos, os aviões mergulham na vertical e explodem no impacto (desligado: eles planam até o chão, ou explodem na hora quando abatidos). Cortar o motor a zero no ar também faz o avião mergulhar; acelere para se recuperar.
 ia.settings.note=O Minecraft ainda não consegue traduzir os nomes das opções abaixo. Você também pode mudar cada opção no seu idioma dentro do jogo: item "Configurações de aeronave" → "Configurações do mundo (operadores)".
+option.immersive_aircraft.breakupChance=Chance em porcentagem de uma aeronave abatida se despedaçar no ar enquanto cai (0 = nunca).

@@ -629,3 +629,4 @@ ia.ctl.l.menu.kbm=§e§lMayús + clic izquierdo§r  menú de la aeronave: bloque
 ia.ctl.l.menu.touch=§e§lAgacharse y golpearla§r  menú de la aeronave: bloquear, recoger, asientos, carga
 ia.ctl.l.menu.pad=§e§lAgacharse + Atacar§r  menú de la aeronave: bloquear, recoger, asientos, carga
 ia.ctl.l.boost=§e§lCohete de fuegos artificiales§r  usa uno en vuelo para acelerar
+option.immersive_aircraft.breakupChance=Probabilidad en porcentaje de que una aeronave derribada se desintegre en el aire mientras cae (0 = nunca).

@@ -54,3 +54,4 @@ option.immersive_aircraft.windThunderWeather=Viento extra en los truenos.
 option.immersive_aircraft.allowPvp=Combates aéreos: las armas alcanzan a otros jugadores y a sus aeronaves.
 option.immersive_aircraft.nosedives=Picados: sin combustible o derribados, los aviones caen en picado en vertical y explotan al impactar (desactivado: planean hacia abajo, o explotan al instante si los derriban). Bajar el motor a cero en el aire también hace caer el avión en picado; acelera para recuperarte.
 ia.settings.note=Minecraft aún no puede traducir los nombres de las opciones de abajo. También puedes cambiar cada opción en tu idioma dentro del juego: objeto «Ajustes de aeronave» → «Ajustes del mundo (operadores)».
+option.immersive_aircraft.breakupChance=Probabilidad en porcentaje de que una aeronave derribada se desintegre en el aire mientras cae (0 = nunca).

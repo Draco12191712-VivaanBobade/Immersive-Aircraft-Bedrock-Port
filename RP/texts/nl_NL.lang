@@ -629,3 +629,4 @@ ia.ctl.l.menu.kbm=§e§lShift + linksklik§r  menu van het luchtvaartuig: vergre
 ia.ctl.l.menu.touch=§e§lSluipen en erop slaan§r  menu van het luchtvaartuig: vergrendelen, oppakken, stoelen, lading
 ia.ctl.l.menu.pad=§e§lSluipen + Aanvallen§r  menu van het luchtvaartuig: vergrendelen, oppakken, stoelen, lading
 ia.ctl.l.boost=§e§lVuurwerkraket§r  gebruik er een tijdens het vliegen voor een boost
+option.immersive_aircraft.breakupChance=Kans in procenten dat een neergeschoten vliegtuig tijdens de val in de lucht uit elkaar valt (0 = nooit).

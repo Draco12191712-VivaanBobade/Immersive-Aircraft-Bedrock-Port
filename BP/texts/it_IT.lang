@@ -54,3 +54,4 @@ option.immersive_aircraft.windThunderWeather=Vento extra al tuono.
 option.immersive_aircraft.allowPvp=Battaglie aeree: le armi colpiscono gli altri giocatori e i loro velivoli.
 option.immersive_aircraft.nosedives=Picchiate: senza carburante o abbattuti, gli aerei scendono in picchiata verticale ed esplodono all'impatto (disattivato: planano verso il basso, o esplodono subito se abbattuti). Portare il motore a zero in volo manda l'aereo in picchiata; dai gas per riprenderti.
 ia.settings.note=Minecraft non può ancora tradurre i nomi delle opzioni qui sotto. Puoi anche modificare ogni opzione nella tua lingua nel gioco: oggetto "Impostazioni dei velivoli" → "Impostazioni del mondo (operatori)".
+option.immersive_aircraft.breakupChance=Probabilità in percentuale che un velivolo abbattuto si disintegri in volo mentre precipita (0 = mai).

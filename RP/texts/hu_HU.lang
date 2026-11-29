@@ -629,3 +629,4 @@ ia.ctl.l.menu.kbm=§e§lShift + bal kattintás§r  a légi jármű menüje: zár
 ia.ctl.l.menu.touch=§e§lLopakodás és ütés§r  a légi jármű menüje: zárás, felvétel, ülések, rakomány
 ia.ctl.l.menu.pad=§e§lLopakodás + Támadás§r  a légi jármű menüje: zárás, felvétel, ülések, rakomány
 ia.ctl.l.boost=§e§lTűzijáték-rakéta§r  repülés közben használva gyorsít
+option.immersive_aircraft.breakupChance=Az esély százalékban, hogy egy lelőtt légijármű zuhanás közben a levegőben darabokra hullik (0 = soha).

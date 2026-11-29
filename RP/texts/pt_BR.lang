@@ -629,3 +629,4 @@ ia.ctl.l.menu.kbm=§e§lShift + clique esquerdo§r  menu da aeronave: travar, pe
 ia.ctl.l.menu.touch=§e§lAgachar e bater nela§r  menu da aeronave: travar, pegar, assentos, carga
 ia.ctl.l.menu.pad=§e§lAgachar + Atacar§r  menu da aeronave: travar, pegar, assentos, carga
 ia.ctl.l.boost=§e§lFoguete de fogos de artifício§r  use um em voo para acelerar
+option.immersive_aircraft.breakupChance=Chance em porcentagem de uma aeronave abatida se despedaçar no ar enquanto cai (0 = nunca).

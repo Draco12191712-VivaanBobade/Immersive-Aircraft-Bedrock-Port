@@ -629,3 +629,4 @@ ia.ctl.l.menu.kbm=§e§lShift + 좌클릭§r  항공기 메뉴: 잠금, 회수, 
 ia.ctl.l.menu.touch=§e§l웅크려서 때리기§r  항공기 메뉴: 잠금, 회수, 좌석, 화물
 ia.ctl.l.menu.pad=§e§l웅크리기 + 공격§r  항공기 메뉴: 잠금, 회수, 좌석, 화물
 ia.ctl.l.boost=§e§l폭죽 로켓§r  비행 중에 사용하면 가속
+option.immersive_aircraft.breakupChance=격추된 항공기가 추락 중 공중 분해될 확률(퍼센트, 0 = 안 함).
