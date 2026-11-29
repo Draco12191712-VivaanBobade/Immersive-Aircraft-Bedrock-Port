@@ -2,7 +2,7 @@
   "format_version": "1.10.0",
   "minecraft:attachable": {
     "description": {
-      "identifier": "ia:biplane",
+      "identifier": "ia:biplane_item",
       "materials": {
         "default": "entity_alphatest"
       },

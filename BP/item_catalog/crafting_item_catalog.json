@@ -7,17 +7,17 @@
         "groups": [
           {
             "group_identifier": {
-              "icon": "ia:biplane",
+              "icon": "ia:biplane_item",
               "name": "ia:itemGroup.name.aircraft"
             },
             "items": [
-              "ia:airship",
-              "ia:cargo_airship",
-              "ia:warship",
-              "ia:biplane",
-              "ia:gyrodyne",
-              "ia:quadrocopter",
-              "ia:bamboo_hopper",
+              "ia:airship_item",
+              "ia:cargo_airship_item",
+              "ia:warship_item",
+              "ia:biplane_item",
+              "ia:gyrodyne_item",
+              "ia:quadrocopter_item",
+              "ia:bamboo_hopper_item",
               "ia:aircraft_finder",
               "ia:aircraft_settings"
             ]

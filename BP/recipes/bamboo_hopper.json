@@ -23,7 +23,7 @@
         "item": "ia:engine"
       },
       "P": {
-        "item": "ia:biplane"
+        "item": "ia:biplane_item"
       }
     },
     "unlock": [
@@ -32,7 +32,7 @@
       }
     ],
     "result": {
-      "item": "ia:bamboo_hopper",
+      "item": "ia:bamboo_hopper_item",
       "count": 1
     }
   }

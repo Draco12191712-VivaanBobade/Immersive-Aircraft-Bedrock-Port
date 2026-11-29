@@ -2,7 +2,7 @@
   "format_version": "1.10.0",
   "minecraft:attachable": {
     "description": {
-      "identifier": "ia:cargo_airship",
+      "identifier": "ia:cargo_airship_item",
       "materials": {
         "default": "entity_alphatest"
       },

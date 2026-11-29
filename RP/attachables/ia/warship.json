@@ -2,7 +2,7 @@
   "format_version": "1.10.0",
   "minecraft:attachable": {
     "description": {
-      "identifier": "ia:warship",
+      "identifier": "ia:warship_item",
       "materials": {
         "default": "entity_alphatest"
       },

@@ -2,7 +2,7 @@
   "format_version": "1.10.0",
   "minecraft:attachable": {
     "description": {
-      "identifier": "ia:bamboo_hopper",
+      "identifier": "ia:bamboo_hopper_item",
       "materials": {
         "default": "entity_alphatest"
       },

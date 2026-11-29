@@ -13,7 +13,7 @@
     ],
     "key": {
       "A": {
-        "item": "ia:airship"
+        "item": "ia:airship_item"
       },
       "C": {
         "item": "minecraft:chest"
@@ -28,7 +28,7 @@
       }
     ],
     "result": {
-      "item": "ia:cargo_airship",
+      "item": "ia:cargo_airship_item",
       "count": 1
     }
   }

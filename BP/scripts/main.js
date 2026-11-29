@@ -2711,6 +2711,29 @@ function isP(x) {
 function isA(e) {
   return !!e && e.typeId.startsWith("ia:") && !!AC[e.typeId.slice(3)];
 }
+function aik(id) {
+  if (!id || id.slice(0, 3) != "ia:") return;
+  var k = id.slice(3);
+  if (k.slice(-5) == "_item") k = k.slice(0, -5);
+  return AC[k] ? k : void 0;
+}
+function aii(k) {
+  return "ia:" + k + "_item";
+}
+function lgi(c, i, x) {
+  var k = x.typeId.slice(3);
+  if (!AC[k]) return x;
+  var y = new IS(aii(k), x.amount);
+  if (x.nameTag) y.nameTag = x.nameTag;
+  try {
+    for (var d of x.getDynamicPropertyIds()) y.setDynamicProperty(d, x.getDynamicProperty(d));
+  } catch (z) { }
+  var a = x.getComponent("minecraft:dyeable"),
+    b = y.getComponent("minecraft:dyeable");
+  if (a && b && a.color) b.color = a.color;
+  c.setItem(i, y);
+  return c.getItem(i) || y;
+}
 function pcr(e) {
   var p = rdr(e)[0];
   return isP(p) && p.getGameMode() == GameMode.Creative;
@@ -4886,7 +4909,7 @@ function dro(e, s) {
   stz(e, s, mki(e, s));
 }
 function mki(e, s) {
-  var it = new IS("ia:" + s.k, 1);
+  var it = new IS(aii(s.k), 1);
   var nm = e.getDynamicProperty("ia:name");
   if (typeof nm == "string" && nm) it.nameTag = nm;
   if (s.dye >= 0) {
@@ -7784,9 +7807,7 @@ function dvm(p) {
     else if (x == "ga" || x == "gu") {
       var ids =
         x == "ga"
-          ? Object.keys(AC).map(function (k) {
-            return "ia:" + k;
-          })
+          ? Object.keys(AC).map(aii)
           : Object.keys(UPG).concat(Object.keys(WPI), ["ia:aircraft_settings"]);
       for (var id of ids) {
         var lf = pc.addItem(new IS(id, 1));
@@ -7798,7 +7819,7 @@ function dvm(p) {
 
 function lor(it, n) {
   var id = it.typeId,
-    k = id.slice(3),
+    k = aik(id) || id.slice(3),
     o = [];
   if (AC[k]) {
     o.push({
@@ -7897,14 +7918,14 @@ function rla(p) {
   var c = p.getComponent("minecraft:inventory").container;
   for (var i = 0; i < c.size; i++) {
     var x = c.getItem(i);
-    if (x && x.typeId.startsWith("ia:") && !ukey(x)) rlo(p, c, i, x);
+    if (x && x.typeId.startsWith("ia:") && !ukey(x)) rlo(p, c, i, AC[x.typeId.slice(3)] ? lgi(c, i, x) : x);
   }
 }
 function nn(it) {
   return it.maxAmount == 1 ? it.getDynamicProperty("ia:n") || 0 : 0;
 }
 function plc(p, pos, it) {
-  var k = it.typeId.slice(3),
+  var k = aik(it.typeId),
     d = AC[k],
     dm = p.dimension;
   var bl = frb(dm, pos, d.size[0], d.size[1]);
@@ -7933,7 +7954,7 @@ function plc(p, pos, it) {
       return;
     }
   }
-  var e = dm.spawnEntity(it.typeId, pos),
+  var e = dm.spawnEntity("ia:" + k, pos),
     yw = p.getRotation().y;
   e.setRotation({ x: 0, y: yw });
   var s = gs(e);
@@ -8091,7 +8112,7 @@ w.beforeEvents.itemUse.subscribe(function (ev) {
     });
     return;
   }
-  if (it.typeId.startsWith("ia:") && AC[it.typeId.slice(3)]) {
+  if (aik(it.typeId)) {
     ev.cancel = true;
     var q = pst(p);
     if (q.lp == T) return;
@@ -8407,7 +8428,7 @@ w.beforeEvents.playerInteractWithBlock.subscribe(function (ev) {
     wus(p, true);
     return;
   }
-  if (!it || !it.typeId.startsWith("ia:") || !AC[it.typeId.slice(3)]) return;
+  if (!it || !aik(it.typeId)) return;
   ev.cancel = true;
   if (!ev.isFirstEvent) return;
   var q = pst(p);
@@ -8634,6 +8655,7 @@ w.afterEvents.playerInventoryItemChange.subscribe(function (ev) {
   }
   var x = c.getItem(ev.slot);
   if (!x || x.typeId != it.typeId) return;
+  if (AC[x.typeId.slice(3)]) x = lgi(c, ev.slot, x);
   rlo(ev.player, c, ev.slot, x);
 });
 sy.beforeEvents.startup.subscribe(function (ev) {
