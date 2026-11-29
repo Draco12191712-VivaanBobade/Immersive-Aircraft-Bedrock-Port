@@ -30,7 +30,7 @@
       },
       "scripts": {
         "pre_animation": [
-          "v.ia_k = 0.9375;",
+          "v.ia_k = 1.40625;",
           "v.ia_cy = q.camera_rotation(1);",
           "v.ia_d = math.clamp(math.mod(v.ia_cy - (v.ia_py ?? v.ia_cy) + 540, 360) - 180, -25, 25);",
           "v.ia_py = v.ia_cy;",

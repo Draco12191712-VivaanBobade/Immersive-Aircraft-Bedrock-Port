@@ -86,10 +86,107 @@
         "Array.ia_wk_tex[q.property('ia:wt') * 6 + ((q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0))))]"
       ],
       "overlay_color": {
-        "r": 0.06,
-        "g": 0.045,
+        "r": "0.06 + 0.4 * v.emb",
+        "g": "0.045 + 0.12 * v.emb",
         "b": 0.035,
-        "a": 0.5
+        "a": "v.chr"
+      },
+      "is_hurt_color": {
+        "r": 0.0,
+        "g": 0.0,
+        "b": 0.0,
+        "a": 0.0
+      }
+    },
+    "controller.render.ia.wreck.metal": {
+      "arrays": {
+        "geometries": {
+          "Array.ia_wk_geo": [
+            "Geometry.m0",
+            "Geometry.m1",
+            "Geometry.m2",
+            "Geometry.m3",
+            "Geometry.m4",
+            "Geometry.m5",
+            "Geometry.m6",
+            "Geometry.m7",
+            "Geometry.m8",
+            "Geometry.m9",
+            "Geometry.m10",
+            "Geometry.m11",
+            "Geometry.m12",
+            "Geometry.m13",
+            "Geometry.m14",
+            "Geometry.m15",
+            "Geometry.m16",
+            "Geometry.m17",
+            "Geometry.m18",
+            "Geometry.m19",
+            "Geometry.m20",
+            "Geometry.m21"
+          ]
+        },
+        "textures": {
+          "Array.ia_wk_tex": [
+            "Texture.t0",
+            "Texture.t0_vm",
+            "Texture.t0_vn",
+            "Texture.t0_v0",
+            "Texture.t0_vmh",
+            "Texture.t0_vh",
+            "Texture.t1",
+            "Texture.t1_vm",
+            "Texture.t1_vn",
+            "Texture.t1_v0",
+            "Texture.t1_vmh",
+            "Texture.t1_vh",
+            "Texture.t2",
+            "Texture.t2_vm",
+            "Texture.t2_vn",
+            "Texture.t2_v0",
+            "Texture.t2_vmh",
+            "Texture.t2_vh",
+            "Texture.t3",
+            "Texture.t3_vm",
+            "Texture.t3_vn",
+            "Texture.t3_v0",
+            "Texture.t3_vmh",
+            "Texture.t3_vh",
+            "Texture.t4",
+            "Texture.t4_vm",
+            "Texture.t4_vn",
+            "Texture.t4_v0",
+            "Texture.t4_vmh",
+            "Texture.t4_vh",
+            "Texture.t5",
+            "Texture.t5_vm",
+            "Texture.t5_vn",
+            "Texture.t5_v0",
+            "Texture.t5_vmh",
+            "Texture.t5_vh",
+            "Texture.t6",
+            "Texture.t6_vm",
+            "Texture.t6_vn",
+            "Texture.t6_v0",
+            "Texture.t6_vmh",
+            "Texture.t6_vh"
+          ]
+        }
+      },
+      "geometry": "Array.ia_wk_geo[q.property('ia:wk')]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.ia_wk_tex[q.property('ia:wt') * 6 + ((q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0))))]"
+      ],
+      "overlay_color": {
+        "r": "0.11 + 0.85 * v.hot",
+        "g": "0.1 + 0.3 * v.hot",
+        "b": 0.1,
+        "a": "0.3 + 0.38 * v.hot"
       },
       "is_hurt_color": {
         "r": 0.0,

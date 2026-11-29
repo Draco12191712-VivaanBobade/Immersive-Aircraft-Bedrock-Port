@@ -7,6 +7,7 @@
         "default": "entity_alphatest"
       },
       "textures": {
+        "banner": "textures/entity/banner/banner_base",
         "tex0": "textures/ia/entity/biplane",
         "wpn_autocannon": "textures/ia/entity/autocannon",
         "wpn_bb": "textures/ia/entity/bomb_bay",
@@ -87,6 +88,7 @@
         "wpn_ts_vh": "textures/ia/entity/telescope_vh"
       },
       "geometry": {
+        "banner_0": "geometry.ia.biplane.banner_0",
         "main_0": "geometry.ia.biplane.main_0",
         "wpn_autocannon_0": "geometry.ia.biplane.wpn_autocannon_0",
         "wpn_bb_0": "geometry.ia.biplane.wpn_bb_0",
@@ -176,6 +178,7 @@
         ]
       },
       "render_controllers": [
+        "controller.render.ia.biplane.banner_0",
         "controller.render.ia.biplane.main_0",
         "controller.render.ia.biplane.wpn_autocannon_0",
         "controller.render.ia.biplane.wpn_bb_0",

@@ -4499,10 +4499,68 @@ function dwn(e, s, pi) {
   try {
     e.setOnFire(60, true);
   } catch (x) { }
-  var l = e.location;
+  var l = e.location,
+    gr = null;
+  try {
+    gr = e.dimension.getBlockFromRay(l, v3(0, -1, 0), { maxDistance: 40, includeLiquidBlocks: true });
+  } catch (x) { }
+  s.bku = (!gr || l.y - gr.block.location.y > 14) && Math.random() < 0.45 ? 12 + Math.floor(Math.random() * 28) : 0;
   spt(e.dimension, "minecraft:large_explosion", l);
   e.dimension.playSound("random.explode", l, { volume: 2, pitch: 1.3 });
   for (var r of rdr(e)) if (isP(r)) say(r, { rawtext: [{ text: "§c§l" }, { translate: "ia.hud.shotdown" }] });
+}
+function rnt(e, s) {
+  var v = sv(s),
+    sp = ln(v);
+  if (sp < 0.05) return;
+  var I = cl((sp - 0.45) / 1.6, 0, 1),
+    dm = e.dimension,
+    l = e.location,
+    sz = s.d.size[0] * 0.45,
+    n = 1 + Math.floor(I * 5),
+    fx = v.x / sp,
+    fz = v.z / sp,
+    m = new MolangVariableMap();
+  m.setVector3("variable.dir", v3(-fx, -v.y / sp, -fz));
+  m.setFloat("variable.heat", I);
+  for (var i = 0; i < n; i++) {
+    var a = Math.random() * 6.283,
+      r = Math.sqrt(Math.random()) * sz;
+    spt(dm, "ia:reentry", v3(l.x + Math.cos(a) * r + fx * sz * 0.6, l.y + 0.1 + Math.random() * 0.3, l.z + Math.sin(a) * r + fz * sz * 0.6), m);
+  }
+  if (I > 0.3 && s.dvt % 3 == 0) spt(dm, "minecraft:lava_particle", v3(l.x + (Math.random() - 0.5) * sz, l.y + 0.2, l.z + (Math.random() - 0.5) * sz));
+  if (s.dvt % 10 == 0) dm.playSound("fire.fire", l, { volume: 1 + I * 2, pitch: 0.6 + I * 0.3 });
+}
+function bkp(e, s) {
+  var dm = e.dimension,
+    l = e.location,
+    v = sv(s),
+    k = e.typeId.slice(3),
+    c = gc(),
+    rs = rdr(e);
+  s.bku = 0;
+  s.hp = 0;
+  spt(dm, "minecraft:huge_explosion_emitter", l);
+  dm.playSound("random.explode", l, { volume: 4, pitch: 0.8 });
+  dm.playSound("random.anvil_land", l, { volume: 2, pitch: 0.5 });
+  smk(dm, l, 140, 2);
+  for (var r of rs) if (isP(r)) say(r, { rawtext: [{ text: "§c§l" }, { translate: "ia.hud.breakup" }] });
+  if (isP(rs[0])) sco("ia_crashes", rs[0], 1);
+  for (var j of WKP[k] || []) {
+    var b = Math.random() * 6.283,
+      sb = 0.15 + Math.random() * 0.3;
+    wkp(e, s, v3(l.x + Math.cos(b) * 1.2, l.y + 0.5 + Math.random(), l.z + Math.sin(b) * 1.2), v3(v.x * 0.85 + Math.cos(b) * sb, v.y * 0.6 + 0.1 + Math.random() * 0.25, v.z * 0.85 + Math.sin(b) * sb), j, 1.5);
+  }
+  for (var i = 0; i < 5; i++) {
+    var a = Math.random() * 6.283,
+      q = 0.2 + Math.random() * 0.4;
+    dbs(dm, v3(l.x, l.y + 1, l.z), v3(Math.cos(a) * q + v.x * 0.6, 0.2 + Math.random() * 0.4, Math.sin(a) * q + v.z * 0.6), i, 0);
+  }
+  if (w.gameRules.doEntityDrops && c.enableDropsForNonPlayer) {
+    din(e, s);
+    dro(e, s);
+  }
+  rmv(e, s);
 }
 function dvp(e, s) {
   if (s.dvs) {
@@ -4527,6 +4585,10 @@ function brn(e, s) {
     l = e.location,
     sz = s.d.size[0] * 0.6,
     n = s.dv == 2 ? 1 + Math.min(6, Math.floor(s.dvt / 12)) : 0;
+  if (s.dv == 2) {
+    rnt(e, s);
+    if (s.bku && s.dvt >= s.bku) return bkp(e, s);
+  }
   for (var i = 0; i < n; i++)
     spt(dm, "minecraft:basic_flame_particle", v3(l.x + (Math.random() - 0.5) * sz, l.y + 0.3 + Math.random() * s.d.size[1], l.z + (Math.random() - 0.5) * sz));
   if (s.dvt % (s.dv == 2 ? 2 : 4) == 0) spt(dm, "minecraft:campfire_tall_smoke_particle", v3(l.x, l.y + s.d.size[1], l.z));
@@ -4574,12 +4636,12 @@ function smk(dm, l, t, n) {
 var WKA = ["biplane", "gyrodyne", "quadrocopter", "bamboo_hopper", "airship", "cargo_airship", "warship"];
 var WKP = { biplane: [0, 1, 2], gyrodyne: [3, 4], quadrocopter: [5, 6, 7], bamboo_hopper: [8, 9, 10], airship: [11, 12, 13, 14], cargo_airship: [15, 16, 17, 18], warship: [19, 20, 21] };
 var WKS = { biplane: 2, gyrodyne: 3, quadrocopter: 7, bamboo_hopper: 10, airship: 11, cargo_airship: 15, warship: 21 };
-function wkp(e, s, l, v, j) {
+function wkp(e, s, l, v, j, cr) {
   var k = e.typeId.slice(3);
   s.wsh = s.wsh || [];
   if (s.wsh.indexOf(j) >= 0) return;
   s.wsh.push(j);
-  dbs(e.dimension, l, v, 0, 0, [j, WKA.indexOf(k)]);
+  dbs(e.dimension, l, v, 0, cr || 0, [j, WKA.indexOf(k)]);
 }
 function dbs(dm, l, v, k, cr, pk) {
   while (DB.length >= 60) {
@@ -4619,13 +4681,17 @@ function tdb() {
     if (!b.ld) {
       if (b.t % 2 == 0) {
         spt(dm, "minecraft:basic_flame_particle", l);
-        spt(dm, "minecraft:campfire_smoke_particle", l);
+        spt(dm, x.typeId == "ia:wreck" ? "minecraft:campfire_tall_smoke_particle" : "minecraft:campfire_smoke_particle", l);
       }
       if (b.t > 3 && (x.isOnGround || x.isInWater)) {
         b.ld = true;
         var c = gc();
         if (b.cr) {
-          cex(dm, l, b.cr, { breaksBlocks: !!c.enableCrashBlockDestruction && w.gameRules.mobGriefing, causesFire: false });
+          cex(dm, l, b.cr, { breaksBlocks: !!c.enableCrashBlockDestruction && w.gameRules.mobGriefing, causesFire: !!c.enableCrashFire && x.typeId == "ia:wreck" });
+        }
+        if (x.typeId == "ia:wreck") {
+          dm.playSound("random.anvil_land", l, { volume: 1.2, pitch: 0.55 + Math.random() * 0.3 });
+          for (var k2 = 0; k2 < 6; k2++) spt(dm, "minecraft:lava_particle", v3(l.x + (Math.random() - 0.5) * 2, l.y + 0.3, l.z + (Math.random() - 0.5) * 2));
         }
         spt(dm, "minecraft:large_explosion", l);
         smk(dm, l, 80, 1);
@@ -5356,9 +5422,22 @@ function cani(e, s, it, nf) {
         return true;
     }
   }
+  var cs = csm(it);
+  if (cs) {
+    var q2 = (s.d.slots[cs] || [])[0];
+    if (q2 === undefined) return true;
+    var o3 = cn.getItem(q2);
+    if (o3 && csk(o3) != csk(it)) return true;
+  }
   return false;
 }
-function ins(e, s, p) {
+function csm(it) {
+  return ibn(it) ? "banner" : dyc(it) !== undefined ? "dye" : null;
+}
+function csk(it) {
+  return ibn(it) ? "b" + bnc(it) : "d" + dyc(it);
+}
+function ins(e, s, p, nf) {
   var pc = p.getComponent("minecraft:inventory").container,
     sl = p.selectedSlotIndex,
     it = pc.getItem(sl),
@@ -5368,6 +5447,7 @@ function ins(e, s, p) {
     sn = usn(cn, s, -1);
   for (var ty in s.d.slots) {
     if (ty == "inventory") continue;
+    if (nf && (ty == "boiler" || ty == "booster")) continue;
     if (!okk(ty, it, s, sn)) continue;
     var mx = ty == "boiler" || ty == "booster" ? 64 : 1;
     for (var p2 of s.d.slots[ty]) {
@@ -5408,6 +5488,40 @@ function ins(e, s, p) {
       }
     }
   }
+  var cs = csm(it);
+  if (!cs) return;
+  var q2 = (s.d.slots[cs] || [])[0];
+  if (q2 === undefined) {
+    say(p, {
+      rawtext: [
+        { text: "§e" },
+        {
+          translate: cs == "banner" ? "ia.msg.no_banner" : "ia.msg.no_dye",
+          with: {
+            rawtext: (cs == "banner" ? ["biplane", "airship", "cargo_airship"] : ["airship", "cargo_airship", "warship"]).map(function (k) {
+              return { translate: "item.ia:" + k };
+            }),
+          },
+        },
+      ],
+    });
+    return;
+  }
+  var o3 = cn.getItem(q2);
+  if (!o3 || csk(o3) == csk(it)) return;
+  var y3 = it.clone();
+  y3.amount = 1;
+  cn.setItem(q2, y3);
+  if (!cr) {
+    if (it.amount > 1) {
+      it.amount -= 1;
+      pc.setItem(sl, it);
+    } else pc.setItem(sl);
+  }
+  var lf = pc.addItem(o3);
+  if (lf) p.dimension.spawnItem(lf, p.location);
+  e.dimension.playSound("random.click", e.location, { volume: 0.6, pitch: 1.4 });
+  say(p, { rawtext: [{ text: "§a" }, { translate: "immersive_aircraft.slot." + cs }] });
 }
 
 function flh(e) {
@@ -5665,11 +5779,12 @@ function tpl(e, s, rs) {
   } else {
     s.my = lk ? lki(pi) : lkd(pi);
     if ((s.d.cls == "airship" || s.d.cls == "warship") && gc().airshipCruise) {
-      var o2 = s.ct || 0;
-      if (Math.abs(fy) > 0.2) s.ct = cl(o2 + fy * 0.02, -0.3, 1);
+      var o2 = (s.ct = Math.max(0, s.ct || 0));
+      if (Math.abs(fy) > 0.2) s.ct = cl(o2 + fy * 0.02, 0, 1);
       if (Math.abs(s.ct) < 0.015 && Math.abs(o2) >= 0.015) s.ct = 0;
-      s.mz = s.ct || 0;
-      if (s.ct != o2 && T % 4 == 0)
+      s.crv = !s.ct && fy < -0.2 ? (s.crv || 0) + 1 : 0;
+      s.mz = s.ct || (s.crv > 10 ? fy * 0.3 : 0);
+      if (s.ct != o2 && (T % 4 == 0 || !s.ct || s.ct == 1))
         say(pi, {
           translate: "ia.msg.throttle",
           with: [Math.round(s.ct * 100) + "%"],
@@ -7211,64 +7326,128 @@ function apLv(e, s, pi, R) {
   var tv = -cl(0.03 + h * 0.025, 0.05, 0.4);
   s.my = cl((tv - s.vy) * 12, -1, 1);
 }
-function apsB(o, l, dm) {
-  var b = APB.find(function (x) {
-    return x[0] == o.v;
-  });
-  if (!b) return null;
-  for (var r = 0; r <= 128; r += 32)
-    for (var i = 0; i < (r ? 8 : 1); i++) {
-      var a = (i / 8) * 6.283,
-        x = l.x + Math.cos(a) * r,
-        z = l.z + Math.sin(a) * r;
-      try {
-        if (dm.isChunkLoaded(v3(x, 0, z)) && b[1].test(bid(dm.getBiome(v3(x, l.y, z))))) return [Math.round(x), Math.round(z)];
-      } catch (k) { }
+function apsB(b, dm, x, z, l, nt) {
+  var y = l.y;
+  if (!nt) {
+    var tb = dm.getTopmostBlock({ x: x, z: z });
+    if (tb) y = tb.location.y + 1;
+  }
+  return b[1].test(bid(dm.getBiome(v3(x, y, z)))) ? [x, z] : null;
+}
+function apsS(t, dm, x0, z0, l, nt) {
+  var y0 = t[3],
+    y1 = t[4],
+    hr = dm.heightRange;
+  if (t[2] == 0) {
+    var hs = [[8, 8], [1, 1], [14, 1], [1, 14], [14, 14]].map(function (p2) {
+      return aht(dm, x0 + p2[0], z0 + p2[1], nt, l.y);
+    }).filter(function (h2) {
+      return h2 !== null;
+    });
+    if (!hs.length) return null;
+    y0 = Math.min.apply(null, hs) + t[3];
+    y1 = Math.max.apply(null, hs) + t[4];
+  }
+  y0 = Math.max(hr.min, Math.floor(y0));
+  y1 = Math.min(hr.max - 1, Math.ceil(y1));
+  var hv = function (x, z, n) {
+    return dm.containsBlock(new BlockVolume(v3(x, y0, z), v3(x + n - 1, y1, z + n - 1)), { includeTypes: t[1] }, false);
+  };
+  if (!hv(x0, z0, 16)) return null;
+  var a = [x0, z0, 16];
+  while (a[2] > 1) {
+    var h = a[2] / 2,
+      nx = null;
+    for (var c of [[0, 0], [h, 0], [0, h], [h, h]])
+      if (hv(a[0] + c[0], a[1] + c[1], h)) {
+        nx = [a[0] + c[0], a[1] + c[1], h];
+        break;
+      }
+    if (!nx) break;
+    a = nx;
+  }
+  return [a[0] + 0.5, a[1] + 0.5];
+}
+function apsc(o, l, dm, q) {
+  var B = o.m == "b",
+    tb = B
+      ? APB.find(function (x) {
+        return x[0] == o.v;
+      })
+      : APS.find(function (x) {
+        return x[0] == o.v;
+      });
+  if (!tb) return null;
+  var G = B ? 8 : 16,
+    R = B ? 64 : 32,
+    nt = dmx(dm) == 1,
+    st = Date.now();
+  if (q.ox === undefined || Math.hypot(l.x - q.ox, l.z - q.oz) > 48) {
+    q.ox = l.x;
+    q.oz = l.z;
+    q.r = 0;
+  }
+  var cx = Math.floor(q.ox / G),
+    cz = Math.floor(q.oz / G);
+  for (; q.r <= R; q.r++) {
+    var r = q.r,
+      any = false,
+      lft = false;
+    for (var ix = -r; ix <= r; ix++)
+      for (var iz = -r; iz <= r; iz += ix == -r || ix == r ? 1 : 2 * r || 1) {
+        var gx = cx + ix,
+          gz = cz + iz,
+          k = gx + "," + gz;
+        if (q.sc[k]) {
+          any = true;
+          continue;
+        }
+        if (Date.now() - st > 3) return null;
+        var x = gx * G + G / 2,
+          z = gz * G + G / 2,
+          h = null;
+        try {
+          if (!dm.isChunkLoaded(v3(x, 0, z))) {
+            lft = true;
+            continue;
+          }
+          any = true;
+          h = B ? apsB(tb, dm, x, z, l, nt) : apsS(tb, dm, gx * G, gz * G, l, nt);
+          q.sc[k] = 1;
+        } catch (y) {
+          lft = true;
+        }
+        if (h) return h;
+      }
+    if (!any && lft && r > 2) {
+      q.r = R + 1;
+      return null;
     }
+  }
   return null;
 }
-function apsS(o, l, dm, q) {
-  var t = APS.find(function (x) {
+function apsi(o, h, l, dm) {
+  var b = APB.find(function (x) {
     return x[0] == o.v;
-  });
-  if (!t) return null;
-  var cx = Math.floor(l.x / 32),
-    cz = Math.floor(l.z / 32),
-    n = 0,
+  }),
     nt = dmx(dm) == 1,
-    hr = dm.heightRange;
-  for (var r = 0; r <= 3 && n < 3; r++)
-    for (var ix = -r; ix <= r && n < 3; ix++)
-      for (var iz = -r; iz <= r && n < 3; iz++) {
-        if (Math.max(Math.abs(ix), Math.abs(iz)) != r) continue;
-        var k = cx + ix + "," + (cz + iz);
-        if (q.sc[k]) continue;
-        var x0 = (cx + ix) * 32,
-          z0 = (cz + iz) * 32,
-          ld = true;
-        for (var cc of [[0, 0], [31, 0], [0, 31], [31, 31]]) if (!dm.isChunkLoaded(v3(x0 + cc[0], 0, z0 + cc[1]))) ld = false;
-        if (!ld) continue;
-        q.sc[k] = 1;
-        n++;
-        var y0 = t[3],
-          y1 = t[4];
-        if (t[2] == 0) {
-          var hs = [[16, 16], [2, 2], [29, 2], [2, 29], [29, 29]].map(function (p2) {
-            return aht(dm, x0 + p2[0], z0 + p2[1], nt, l.y);
-          }).filter(function (h2) {
-            return h2 !== null;
-          });
-          if (!hs.length) continue;
-          y0 = Math.min.apply(null, hs) + t[3];
-          y1 = Math.max.apply(null, hs) + t[4];
-        }
-        y0 = Math.max(hr.min, Math.floor(y0));
-        y1 = Math.min(hr.max - 1, Math.ceil(y1));
-        try {
-          if (dm.containsBlock(new BlockVolume(v3(x0, y0, z0), v3(x0 + 31, y1, z0 + 31)), { includeTypes: t[1] }, false)) return [x0 + 16, z0 + 16];
-        } catch (k2) { }
+    a0 = Math.atan2(h[1] - l.z, h[0] - l.x),
+    ok = function (x, z) {
+      try {
+        return dm.isChunkLoaded(v3(x, 0, z)) && !!apsB(b, dm, x, z, l, nt);
+      } catch (y) {
+        return false;
       }
-  return null;
+    };
+  if (!b) return h;
+  for (var rd of [0, 24, 40, 56])
+    for (var i = 0; i < (rd ? 8 : 1); i++) {
+      var a = a0 + ((i % 2 ? 1 : -1) * Math.ceil(i / 2) * Math.PI) / 4,
+        x = h[0] + Math.cos(a) * rd,
+        z = h[1] + Math.sin(a) * rd;
+      if (ok(x, z) && ok(x + 16, z) && ok(x - 16, z) && ok(x, z + 16) && ok(x, z - 16)) return [Math.round(x), Math.round(z)];
+    }
+  return h;
 }
 function apsw(e, s, pi, o) {
   var l = e.location,
@@ -7276,7 +7455,7 @@ function apsw(e, s, pi, o) {
     q = s.apq;
   if (!q) q = s.apq = { i: 0, cx: l.x, cz: l.z, sc: {} };
   if (q.wx === undefined) {
-    var L = 160 * (Math.floor(q.i / 2) + 1),
+    var L = 288 * (Math.floor(q.i / 2) + 1),
       dv = [[0, -1], [1, 0], [0, 1], [-1, 0]][q.i % 4];
     q.wx = q.cx + dv[0] * L;
     q.wz = q.cz + dv[1] * L;
@@ -7293,8 +7472,13 @@ function apsw(e, s, pi, o) {
     }
     return apsw(e, s, pi, o);
   }
-  if (T % 10 == 0) {
-    var hit = o.m == "b" ? apsB(o, l, dm) : apsS(o, l, dm, q);
+  {
+    var hit = apsc(o, l, dm, q);
+    if (hit && o.m == "b") {
+      var h2 = apsi(o, hit, l, dm);
+      if (h2 != hit) o.fi = 1;
+      hit = h2;
+    }
     if (hit) {
       o.f = hit;
       e.setDynamicProperty("ia:apd", JSON.stringify(o));
@@ -7340,7 +7524,19 @@ function apc(e, s, pi) {
         if (s.aph != "t") s.aph = "c";
       }
     } else if (T % 40 == 0) say(pi, { translate: "ia.ap.lost", with: { rawtext: [apn(o)] } });
-  } else if (o.m == "b" || o.m == "s") g = o.f ? { x: o.f[0], z: o.f[1] } : apsw(e, s, pi, o);
+  } else if (o.m == "b" || o.m == "s") {
+    if (o.m == "b" && o.f && !o.fi && T % 20 == 0 && Math.hypot(o.f[0] - l.x, o.f[1] - l.z) < 140) {
+      var f2 = apsi(o, o.f, l, dm);
+      if (f2 != o.f) {
+        o.f = f2;
+        o.fi = 1;
+        e.setDynamicProperty("ia:apd", JSON.stringify(o));
+        s.apr = undefined;
+        s.aps2 = undefined;
+      }
+    }
+    g = o.f ? { x: o.f[0], z: o.f[1] } : apsw(e, s, pi, o);
+  }
   if (!s.aph || (og && s.aph == "c" && sp < 0.05)) {
     s.aph = og ? "t" : "c";
     s.apk = undefined;
@@ -8472,8 +8668,9 @@ w.beforeEvents.playerInteractWithEntity.subscribe(function (ev) {
   }
   if (it && cani(e, s, it, !p.isSneaking)) {
     ev.cancel = true;
+    var nf = !p.isSneaking;
     sy.run(function () {
-      if (e.isValid) ins(e, s, p);
+      if (e.isValid) ins(e, s, p, nf);
     });
     return;
   }

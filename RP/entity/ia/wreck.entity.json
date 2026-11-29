@@ -72,18 +72,66 @@
         "g18": "geometry.ia.wreck.cargo_airship.rigging",
         "g19": "geometry.ia.wreck.warship.back",
         "g20": "geometry.ia.wreck.warship.front",
-        "g21": "geometry.ia.wreck.warship.wings"
+        "g21": "geometry.ia.wreck.warship.wings",
+        "m0": "geometry.ia.wreck.biplane.back.metal",
+        "m1": "geometry.ia.wreck.biplane.front.metal",
+        "m2": "geometry.ia.wreck.biplane.wings.metal",
+        "m3": "geometry.ia.wreck.gyrodyne.back.metal",
+        "m4": "geometry.ia.wreck.gyrodyne.front.metal",
+        "m5": "geometry.ia.wreck.quadrocopter.back.metal",
+        "m6": "geometry.ia.wreck.quadrocopter.front.metal",
+        "m7": "geometry.ia.wreck.quadrocopter.wings.metal",
+        "m8": "geometry.ia.wreck.bamboo_hopper.back.metal",
+        "m9": "geometry.ia.wreck.bamboo_hopper.front.metal",
+        "m10": "geometry.ia.wreck.bamboo_hopper.wings.metal",
+        "m11": "geometry.ia.wreck.airship.balloon_back.metal",
+        "m12": "geometry.ia.wreck.airship.balloon_front.metal",
+        "m13": "geometry.ia.wreck.airship.gondola.metal",
+        "m14": "geometry.ia.wreck.airship.rigging.metal",
+        "m15": "geometry.ia.wreck.cargo_airship.balloon_back.metal",
+        "m16": "geometry.ia.wreck.cargo_airship.balloon_front.metal",
+        "m17": "geometry.ia.wreck.cargo_airship.gondola.metal",
+        "m18": "geometry.ia.wreck.cargo_airship.rigging.metal",
+        "m19": "geometry.ia.wreck.warship.back.metal",
+        "m20": "geometry.ia.wreck.warship.front.metal",
+        "m21": "geometry.ia.wreck.warship.wings.metal"
+      },
+      "particle_effects": {
+        "fire": "ia:wreck_fire"
       },
       "animations": {
-        "tilt": "animation.ia.wreck.tilt"
+        "tilt": "animation.ia.wreck.tilt",
+        "tumble": "animation.ia.wreck.tumble",
+        "twist": "animation.ia.wreck.twist",
+        "burn": "animation.ia.wreck.burn",
+        "smoulder": "animation.ia.wreck.smoulder"
       },
       "scripts": {
+        "pre_animation": [
+          "v.tw = math.clamp(q.life_time * 1.5, 0, 1);",
+          "v.hot = math.max(0, 1 - q.life_time / 20);",
+          "v.chr = math.min(0.45 + q.life_time * 0.012, 0.9);",
+          "v.emb = math.max(0, 1 - q.life_time / 25) * (0.5 + 0.5 * math.sin(q.life_time * 700));"
+        ],
         "animate": [
-          "tilt"
+          {
+            "tilt": "q.is_on_ground || q.is_in_water"
+          },
+          {
+            "tumble": "!(q.is_on_ground || q.is_in_water)"
+          },
+          "twist",
+          {
+            "burn": "q.life_time < 35 && !q.is_in_water"
+          },
+          {
+            "smoulder": "q.life_time >= 35 && q.life_time < 60 && !q.is_in_water"
+          }
         ]
       },
       "render_controllers": [
-        "controller.render.ia.wreck"
+        "controller.render.ia.wreck",
+        "controller.render.ia.wreck.metal"
       ]
     }
   }

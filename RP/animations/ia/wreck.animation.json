@@ -12,6 +12,686 @@
           ]
         }
       }
+    },
+    "animation.ia.wreck.tumble": {
+      "loop": true,
+      "bones": {
+        "ia_root": {
+          "rotation": [
+            "q.life_time * (math.mod(q.property('ia:wr') * 3, 5) - 2) * 110",
+            "q.life_time * (math.mod(q.property('ia:wr') * 5, 7) - 3) * 60",
+            "q.life_time * (math.mod(q.property('ia:wr') * 7 + 2, 5) - 2) * 90"
+          ]
+        }
+      }
+    },
+    "animation.ia.wreck.twist": {
+      "loop": true,
+      "bones": {
+        "arms_joint_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 7 + 2, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 2, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 6, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "arms_joint_m1": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 5 + 8, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 7, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 1, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "bolt_quiver_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 7 + 4, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 2, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 2, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "centre_adapter2_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 7 + 2, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 7, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 3, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "centre_adapter2_m1": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 5 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 5, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "centre_adapter_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 5 + 1, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 2, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "centre_adapter_m1": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 4 + 2, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 1, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 0, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "cross_bow_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 3 + 6, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 5, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "engine_0_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 4 + 7, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 1, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 3, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "engine_1_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 4 + 3, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 2, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 6, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "engine_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 3 + 7, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 2, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 1, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "ia_model_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 7 + 5, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 8, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 3, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "ia_model_m1": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 4 + 4, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 8, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "ia_model_m2": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 6 + 1, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 1, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "ia_model_m3": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 6 + 3, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 5, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 7, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "ia_model_m4": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 7 + 3, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 3, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 3, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "ia_model_m5": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 7 + 7, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 1, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 3, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "ia_model_m6": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 7 + 5, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 4, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 1, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "ia_model_m7": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 4 + 5, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 4, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 2, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "left_adapter2_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 3 + 3, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 8, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 2, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "left_adapter3_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 3 + 5, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 3, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 8, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "left_armour_plate_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 7 + 3, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 4, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 6, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "left_armour_plating_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 4 + 3, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 6, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 7, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "left_cab_plate_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 3 + 6, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 6, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 0, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "left_engine_module_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 5 + 1, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 7, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 5, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "left_horizontal_arm_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 3 + 3, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 3, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 8, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "left_horizontal_arm_m1": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 3 + 1, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 8, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 4, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "left_nose_gondala_adapter_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 4 + 4, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 2, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 4, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "left_side_nose_adapters_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 3 + 6, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 0, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "left_side_tail_adapters_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 5 + 8, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 5, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 1, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "left_struts_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 5 + 1, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 1, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 4, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "left_struts_m1": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 4 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 8, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 6, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "left_struts_m2": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 4 + 1, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 0, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "left_struts_m3": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 5 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 2, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 8, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "left_struts_m4": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 5 + 3, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 2, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 4, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "left_tail_gondala_adapter_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 3 + 2, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 2, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 5, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "left_verticle_arm_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 3 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 1, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "left_verticle_arm_m1": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 4 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 5, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 3, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "lid2_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 4 + 8, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 4, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 6, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "lid3_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 4 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 2, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 3, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "lid4_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 5 + 5, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 6, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 6, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "lid5_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 5 + 3, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 8, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 5, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "middle_engine_module_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 4 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 3, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "nose_barrier_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 6 + 8, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 3, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 6, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "nose_barrier_m1": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 7 + 1, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 5, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 6, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "nose_struts_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 5 + 8, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 5, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 2, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "nose_struts_m1": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 5 + 3, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 7, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 1, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "nose_under_struts2_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 3 + 7, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 4, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 3, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "nose_under_struts2_m1": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 4 + 3, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 6, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 0, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "nose_under_struts2_m2": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 3 + 1, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 5, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 7, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "nose_under_struts_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 7 + 2, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 2, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 7, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "nose_under_struts_m1": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 5 + 3, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 8, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 2, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "nose_under_struts_m2": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 7 + 6, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 8, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 6, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "propeller2_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 6 + 3, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 6, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 3, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "propeller3_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 5 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 7, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 5, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "propeller4_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 5 + 2, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 5, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 5, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "propeller_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 5 + 4, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 7, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 5, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "propellor_center_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 7 + 8, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 4, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "propellor_left_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 4 + 3, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 8, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 3, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "propellor_right_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 6 + 1, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 8, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "right_adapter2_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 5 + 5, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 0, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "right_adapter3_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 5 + 4, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 7, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 4, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "right_armour_plate_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 3 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 5, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 1, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "right_armour_plating_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 3 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 2, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 8, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "right_cab_plate_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 6 + 3, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 1, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "right_engine_module_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 6 + 8, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 3, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 1, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "right_horizontal_arm_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 4 + 3, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 5, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 4, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "right_horizontal_arm_m1": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 4 + 1, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 8, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 2, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "right_nose_gondala_adapter_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 6 + 6, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 1, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 1, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "right_side_nose_adapters_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 7 + 4, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 8, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 5, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "right_side_tail_adapters_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 6 + 4, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 5, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 1, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "right_struts_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 6 + 4, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 5, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 5, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "right_struts_m1": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 4 + 5, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 3, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 6, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "right_struts_m2": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 7 + 3, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 3, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 7, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "right_struts_m3": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 4 + 8, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 4, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 8, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "right_struts_m4": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 4 + 4, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 4, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 4, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "right_tail_gondala_adapter_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 4 + 7, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 8, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 5, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "right_verticle_arm_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 7 + 6, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 6, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 5 + 2, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "right_verticle_arm_m1": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 5 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 4, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 4, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "small_propeller_left_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 7 + 4, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 4, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 7, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "small_propeller_right_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 5 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 3, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 7, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "tail_struts_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 7 + 2, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 4, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 5, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "tail_struts_m1": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 6 + 4, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 1, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 5, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "turret_neck2_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 5 + 7, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 2, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 7, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "turret_neck3_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 6 + 0, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 8, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 6, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "turret_neck4_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 3 + 2, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 1, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 8, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "turret_neck_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 4 + 7, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 8, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 8, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "turret_seat_m0": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 7 + 8, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 4 + 4, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 7 + 6, 9) - 4) * 4 * v.tw"
+          ]
+        },
+        "turret_seat_m1": {
+          "rotation": [
+            "(math.mod(q.property('ia:wr') * 4 + 1, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 3 + 8, 9) - 4) * 4 * v.tw",
+            "(math.mod(q.property('ia:wr') * 6 + 1, 9) - 4) * 4 * v.tw"
+          ]
+        }
+      }
+    },
+    "animation.ia.wreck.burn": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f1"
+          },
+          {
+            "effect": "fire",
+            "locator": "f2"
+          },
+          {
+            "effect": "fire",
+            "locator": "f3"
+          }
+        ]
+      }
+    },
+    "animation.ia.wreck.smoulder": {
+      "loop": true,
+      "animation_length": 0.1,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "fire",
+            "locator": "f0"
+          },
+          {
+            "effect": "fire",
+            "locator": "f1"
+          }
+        ]
+      }
     }
   }
 }

@@ -18,10 +18,10 @@
         "a": 0.0
       },
       "overlay_color": {
-        "r": 0.0,
-        "g": 0.15,
-        "b": 0.15,
-        "a": "(1 - q.property('ia:health')) * 0.5"
+        "r": "q.property('ia:health') < 0.002 ? 1.0 : (0.0)",
+        "g": "q.property('ia:health') < 0.002 ? 0.36 + 0.1 * math.sin(q.life_time * 1300) : (0.15)",
+        "b": "q.property('ia:health') < 0.002 ? 0.05 : (0.15)",
+        "a": "q.property('ia:health') < 0.002 ? 0.22 + 0.33 * math.clamp((q.property('ia:speed') - 0.4) / 2, 0, 1) : ((1 - q.property('ia:health')) * 0.5)"
       },
       "arrays": {
         "textures": {

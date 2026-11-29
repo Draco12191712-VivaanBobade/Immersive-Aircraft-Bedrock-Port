@@ -58,10 +58,10 @@
         "a": 0.0
       },
       "overlay_color": {
-        "r": "math.mod(math.floor(q.property('ia:dye') / 65536), 256) / 255",
-        "g": "math.mod(math.floor(q.property('ia:dye') / 256), 256) / 255",
-        "b": "math.mod(q.property('ia:dye'), 256) / 255",
-        "a": 0.8
+        "r": "q.property('ia:health') < 0.002 ? 1.0 : (math.mod(math.floor(q.property('ia:dye') / 65536), 256) / 255)",
+        "g": "q.property('ia:health') < 0.002 ? 0.36 + 0.1 * math.sin(q.life_time * 1300) : (math.mod(math.floor(q.property('ia:dye') / 256), 256) / 255)",
+        "b": "q.property('ia:health') < 0.002 ? 0.05 : (math.mod(q.property('ia:dye'), 256) / 255)",
+        "a": "q.property('ia:health') < 0.002 ? 0.22 + 0.33 * math.clamp((q.property('ia:speed') - 0.4) / 2, 0, 1) : (0.8)"
       },
       "part_visibility": [
         {
@@ -110,10 +110,10 @@
         "a": 0.0
       },
       "overlay_color": {
-        "r": 0.0,
-        "g": 0.15,
-        "b": 0.15,
-        "a": "(1 - q.property('ia:health')) * 0.5"
+        "r": "q.property('ia:health') < 0.002 ? 1.0 : (0.0)",
+        "g": "q.property('ia:health') < 0.002 ? 0.36 + 0.1 * math.sin(q.life_time * 1300) : (0.15)",
+        "b": "q.property('ia:health') < 0.002 ? 0.05 : (0.15)",
+        "a": "q.property('ia:health') < 0.002 ? 0.22 + 0.33 * math.clamp((q.property('ia:speed') - 0.4) / 2, 0, 1) : ((1 - q.property('ia:health')) * 0.5)"
       },
       "part_visibility": [
         {
@@ -159,10 +159,10 @@
         "a": 0.0
       },
       "overlay_color": {
-        "r": "math.mod(math.floor(q.property('ia:sail') / 65536), 256) / 255",
-        "g": "math.mod(math.floor(q.property('ia:sail') / 256), 256) / 255",
-        "b": "math.mod(q.property('ia:sail'), 256) / 255",
-        "a": 0.65
+        "r": "q.property('ia:health') < 0.002 ? 1.0 : (math.mod(math.floor(q.property('ia:sail') / 65536), 256) / 255)",
+        "g": "q.property('ia:health') < 0.002 ? 0.36 + 0.1 * math.sin(q.life_time * 1300) : (math.mod(math.floor(q.property('ia:sail') / 256), 256) / 255)",
+        "b": "q.property('ia:health') < 0.002 ? 0.05 : (math.mod(q.property('ia:sail'), 256) / 255)",
+        "a": "q.property('ia:health') < 0.002 ? 0.22 + 0.33 * math.clamp((q.property('ia:speed') - 0.4) / 2, 0, 1) : (0.65)"
       },
       "part_visibility": [
         {
@@ -235,6 +235,12 @@
             "Texture.tex0_vh"
           ]
         }
+      },
+      "overlay_color": {
+        "r": "q.property('ia:health') < 0.002 ? 1.0 : (0.0)",
+        "g": "q.property('ia:health') < 0.002 ? 0.36 + 0.1 * math.sin(q.life_time * 1300) : (0.0)",
+        "b": "q.property('ia:health') < 0.002 ? 0.05 : (0.0)",
+        "a": "q.property('ia:health') < 0.002 ? 0.22 + 0.33 * math.clamp((q.property('ia:speed') - 0.4) / 2, 0, 1) : (0.0)"
       }
     }
   }
