@@ -1,4 +1,4 @@
-# Immersive Aircraft, Now on Bedrock!*
+# Immersive Aircraft, Now on Bedrock!
 
 Immersive Aircraft: Bedrock Port (Official) brings all seven vanilla-style aircraft from [Conczin's](https://www.curseforge.com/members/conczin/projects) Java Edition Mod, [Immersive Aircraft](https://www.curseforge.com/minecraft/mc-mods/immersive-aircraft), directly to Bedrock! All of it! Their physics, multiplayer support, fuel, upgrades, weapons, models, animations, and sounds! It is a full port made with Conczin's permission. *Vibrant Visuals* isn't required, but there are *VV* features in the pack.
 
@@ -529,5 +529,3 @@ This port is made with his permission. Bedrock port by [**Draco12191712**](https
 [YouTube Channel](https://www.youtube.com/@Draco12191)
 
 [CurseForge Account](https://www.curseforge.com/members/draco12191712/projects)
-
-***This mod is still in beta, expect bugs and changes!***
