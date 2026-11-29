@@ -23,11 +23,9 @@
         "item": "ia:propeller"
       }
     },
-    "unlock": [
-      {
-        "item": "minecraft:iron_ingot"
-      }
-    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "ia:quadrocopter_item",
       "count": 1

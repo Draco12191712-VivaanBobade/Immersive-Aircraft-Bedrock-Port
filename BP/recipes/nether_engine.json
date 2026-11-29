@@ -29,11 +29,9 @@
         "item": "ia:engine"
       }
     },
-    "unlock": [
-      {
-        "item": "minecraft:iron_ingot"
-      }
-    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "ia:nether_engine",
       "count": 1

@@ -18,11 +18,9 @@
         "item": "minecraft:spyglass"
       }
     },
-    "unlock": [
-      {
-        "item": "minecraft:iron_ingot"
-      }
-    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "ia:precision_sights",
       "count": 1

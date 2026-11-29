@@ -22,11 +22,9 @@
         "item": "minecraft:barrel"
       }
     },
-    "unlock": [
-      {
-        "item": "minecraft:iron_ingot"
-      }
-    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "ia:depth_charge",
       "count": 1

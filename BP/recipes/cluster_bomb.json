@@ -22,11 +22,9 @@
         "item": "ia:industrial_gears"
       }
     },
-    "unlock": [
-      {
-        "item": "minecraft:iron_ingot"
-      }
-    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "ia:cluster_bomb",
       "count": 1

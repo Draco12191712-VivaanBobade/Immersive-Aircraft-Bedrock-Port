@@ -22,11 +22,9 @@
         "item": "ia:industrial_gears"
       }
     },
-    "unlock": [
-      {
-        "item": "minecraft:iron_ingot"
-      }
-    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "ia:medium_autocannon",
       "count": 1

@@ -22,11 +22,9 @@
         "tag": "minecraft:logs"
       }
     },
-    "unlock": [
-      {
-        "item": "minecraft:iron_ingot"
-      }
-    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "ia:heavy_crossbow",
       "count": 1

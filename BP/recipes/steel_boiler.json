@@ -23,11 +23,9 @@
         "item": "ia:boiler"
       }
     },
-    "unlock": [
-      {
-        "item": "minecraft:iron_ingot"
-      }
-    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "ia:steel_boiler",
       "count": 1

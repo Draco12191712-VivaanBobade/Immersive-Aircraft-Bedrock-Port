@@ -18,11 +18,9 @@
         "item": "minecraft:chest"
       }
     },
-    "unlock": [
-      {
-        "item": "minecraft:iron_ingot"
-      }
-    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "ia:high_capacity_magazines",
       "count": 1

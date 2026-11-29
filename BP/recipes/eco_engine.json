@@ -26,11 +26,9 @@
         "item": "ia:engine"
       }
     },
-    "unlock": [
-      {
-        "item": "minecraft:iron_ingot"
-      }
-    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "ia:eco_engine",
       "count": 1

@@ -18,11 +18,9 @@
         "item": "ia:sturdy_pipes"
       }
     },
-    "unlock": [
-      {
-        "item": "minecraft:iron_ingot"
-      }
-    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "ia:extended_range_barrels",
       "count": 1

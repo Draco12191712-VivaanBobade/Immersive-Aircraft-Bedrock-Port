@@ -22,11 +22,9 @@
         "item": "minecraft:comparator"
       }
     },
-    "unlock": [
-      {
-        "item": "minecraft:iron_ingot"
-      }
-    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "ia:guided_bomb",
       "count": 1

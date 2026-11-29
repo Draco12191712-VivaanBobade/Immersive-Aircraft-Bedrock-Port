@@ -22,11 +22,9 @@
         "item": "ia:hull"
       }
     },
-    "unlock": [
-      {
-        "item": "minecraft:iron_ingot"
-      }
-    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "ia:cargo_airship_item",
       "count": 1

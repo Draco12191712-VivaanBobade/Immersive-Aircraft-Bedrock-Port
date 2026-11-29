@@ -19,11 +19,9 @@
         "item": "minecraft:dispenser"
       }
     },
-    "unlock": [
-      {
-        "item": "minecraft:iron_ingot"
-      }
-    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "ia:light_cannon",
       "count": 1

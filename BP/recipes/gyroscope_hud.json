@@ -35,11 +35,9 @@
         "item": "minecraft:lever"
       }
     },
-    "unlock": [
-      {
-        "item": "minecraft:iron_ingot"
-      }
-    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "ia:gyroscope_hud",
       "count": 1

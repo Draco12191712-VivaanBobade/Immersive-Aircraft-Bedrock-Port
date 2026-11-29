@@ -18,11 +18,9 @@
         "item": "ia:hull_reinforcement"
       }
     },
-    "unlock": [
-      {
-        "item": "minecraft:iron_ingot"
-      }
-    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "ia:armor_plating",
       "count": 1

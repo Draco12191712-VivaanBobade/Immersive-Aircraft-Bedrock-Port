@@ -18,11 +18,9 @@
         "item": "minecraft:redstone_lamp"
       }
     },
-    "unlock": [
-      {
-        "item": "minecraft:iron_ingot"
-      }
-    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "ia:searchlight",
       "count": 1

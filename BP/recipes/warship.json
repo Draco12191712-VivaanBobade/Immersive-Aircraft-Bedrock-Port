@@ -29,11 +29,9 @@
         "item": "ia:cargo_airship_item"
       }
     },
-    "unlock": [
-      {
-        "item": "minecraft:iron_ingot"
-      }
-    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "ia:warship_item",
       "count": 1

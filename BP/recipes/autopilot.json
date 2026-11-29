@@ -25,11 +25,9 @@
         "item": "ia:gyroscope"
       }
     },
-    "unlock": [
-      {
-        "item": "minecraft:iron_ingot"
-      }
-    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "ia:autopilot",
       "count": 1

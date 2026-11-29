@@ -20,11 +20,9 @@
         "item": "minecraft:tnt"
       }
     },
-    "unlock": [
-      {
-        "item": "minecraft:iron_ingot"
-      }
-    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "ia:heavy_bomb",
       "count": 1

@@ -18,11 +18,9 @@
         "item": "ia:bomb_bay"
       }
     },
-    "unlock": [
-      {
-        "item": "minecraft:iron_ingot"
-      }
-    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
     "result": {
       "item": "ia:bomb_bay_module",
       "count": 1
