@@ -14,6 +14,7 @@ Immersive Aircraft: Bedrock Port (Official) brings all seven vanilla-style aircr
 
 - [Requirements and installation](#requirements-and-installation)
 - [Quick start](#quick-start)
+- [Crafting](#crafting)
 - [Aircraft](#aircraft)
 - [Controls](#controls)
 - [Flying](#flying)
@@ -40,6 +41,7 @@ Immersive Aircraft: Bedrock Port (Official) brings all seven vanilla-style aircr
 
 ## Requirements and installation
 
+- **Latest version:** v1.5.2, the *Backpack Patch Update*.
 - **Minecraft Bedrock 1.26.60 or newer.** The autopilots biome search uses Script API 2.11.0 which only came out in 1.26.60, so on older versions the scripts wont load at all.
 - Works on Windows, mobile, consoles & Realms. No experiments needed!
 - **Install:** open the `.mcaddon` file. Minecraft imports a behavior pack and a resource pack.
@@ -49,13 +51,39 @@ Immersive Aircraft: Bedrock Port (Official) brings all seven vanilla-style aircr
 
 ## Quick start
 
-1. **Get an aircraft.** Craft one (check the recipe book), or take one from the Creative inventory: *Equipment → Aircraft*. Weapons, upgrades and parts have their own groups.
+1. **Get an aircraft.** Craft one (see [Crafting](#crafting), it's all in the recipe book too), or take one from the Creative inventory: *Equipment → Aircraft*. Weapons, upgrades and parts have their own groups.
 2. **Place it.** Use the aircraft item on the ground.
 3. **Fuel it.** Sneak and use the aircraft while holding furnace fuel (coal, charcoal, wood, blaze powder and so on). The Gyrodyne needs no fuel: it runs on your food.
 4. **Get in.** Use the aircraft.
 5. **Fly.** See [Controls](#controls) and [Flying](#flying). The in-game guide (Aircraft Settings item → *Controls*) shows the controls for the device you're playing on.
 
 You'll also get an **Aircraft Settings** item the first time you join a world. Dont throw it away, it has your settings, the weapon picker, aerobatics and the eject button in it!
+
+## Crafting
+
+Everything is made on a crafting table, and every recipe shows up in the recipe book right from the start. The aircraft and weapons are in the *Equipment* tab, the parts and upgrades in the *Items* tab. They're named after the aircraft, so search for "Biplane", not "aircraft".
+
+You need to craft the **parts** first, then the aircraft:
+
+| Part | Ingredients |
+|---|---|
+| Hull | 6 Logs, 3 Iron Ingots |
+| Sail | 6 White Carpet, 3 String |
+| Propeller | 5 Iron Ingots |
+| Boiler | 7 Copper Ingots, 1 Furnace |
+| Engine | 1 Boiler, 1 Blast Furnace, 2 Pistons, 3 Cobblestone |
+
+| Aircraft | Ingredients |
+|---|---|
+| Biplane | 3 Hulls, 1 Engine, 1 Propeller |
+| Gyrodyne | 2 Sails, 2 Hulls, 1 Propeller |
+| Quadrocopter | 4 Propellers, 4 Bamboo, 1 Engine |
+| Airship | 6 Sails, 2 Hulls, 1 Engine |
+| Cargo Airship | 1 Airship, 4 Chests, 1 Hull |
+| Warship | 1 Cargo Airship, 2 Engines, 3 Hulls, 2 Sails, 1 Industrial Gears |
+| Bamboo Hopper | 2 Biplanes (yes, two!), 1 Hull, 1 Engine, 5 Bamboo Blocks |
+
+The Biplane is the easiest one to start with. Every weapon, upgrade and tool recipe is on the [wiki's Crafting page](https://github.com/Draco12191712-VivaanBobade/Immersive-Aircraft-Bedrock-Port/wiki/Crafting).
 
 ## Aircraft
 
@@ -504,7 +532,9 @@ All textures in this add-on have MERS & normal maps. With *Vibrant Visuals* on, 
 
 ## Troubleshooting
 
-- **Seeing stuff from an older version** (old messages, bugs I already fixed): Minecraft is running the old copy. Delete both Immersive Aircraft packs in *Settings → Storage* and import the new file. One way to check is the repair message: it should read "51% repaired!", not "51%% repaired!".
+- **Seeing stuff from an older version** (old messages, bugs I already fixed): Minecraft is running the old copy. Delete both Immersive Aircraft packs in *Settings → Storage* and import the new file. To check which version you have, select the pack in the world's *Behavior Packs* screen and press *Read More*: it should end with **v1.5.2 "Backpack Patch Update"**.
+- **The recipes aren't in the recipe book:** update to v1.5.1. Before that, they only showed up after you picked up an iron ingot (and the External Cargo Hooks recipe didn't work at all).
+- **Backpacks open as a plain chest, or aircraft inventories look like a normal chest:** update to v1.5.2. Before that, this add-on and backpack add-ons like OTG Backpack changed the same chest screen, so only the pack higher in the list worked. Now both work in any order.
 - **The add-on does nothing at all:** make sure both packs are active in the world, and that Minecraft is 1.26.60 or newer.
 - **Camera or controls stuck after flying:** run `/ia:recover`.
 - **Players look odd in other add-ons while flying:** leave *Tilt with the aircraft* off (it's off by default).

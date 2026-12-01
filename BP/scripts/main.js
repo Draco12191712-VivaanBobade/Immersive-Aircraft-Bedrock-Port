@@ -25,8 +25,8 @@ var w = mc.world,
   ModalFormData = mui.ModalFormData,
   MessageFormData = mui.MessageFormData;
 var VER = {
-  v: "1.5.0",
-  n: "Aerial Combat Update",
+  v: "1.5.2",
+  n: "Backpack Patch Update",
 };
 var UIT = {
   biplane: "Biplane",

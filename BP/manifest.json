@@ -22,26 +22,26 @@
     "description": "pack.description",
     "min_engine_version": "1.26.0",
     "uuid": "8f4c2b1e-6d3a-4e7f-9b2c-1a5d7e3f9c40",
-    "version": "1.5.0"
+    "version": "1.5.2"
   },
   "modules": [
     {
       "type": "data",
       "uuid": "2b7e9d14-5c8a-4f3e-a1d6-9e0b4c7f2a85",
-      "version": "1.5.0"
+      "version": "1.5.2"
     },
     {
       "type": "script",
       "language": "javascript",
       "uuid": "c6a1f3e8-9b2d-4d7c-8e5f-3a4b6c9d1e27",
       "entry": "scripts/main.js",
-      "version": "1.5.0"
+      "version": "1.5.2"
     }
   ],
   "dependencies": [
     {
       "uuid": "5e9d3c27-1a8b-4f6e-b4c2-7d0a9e8f1b63",
-      "version": "1.5.0"
+      "version": "1.5.2"
     },
     {
       "module_name": "@minecraft/server",
