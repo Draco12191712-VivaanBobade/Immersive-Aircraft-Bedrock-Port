@@ -1,0 +1,11 @@
+{
+  "namespace": "pocket_containers",
+  "small_chest_panel@pocket_containers.panel": {
+    "$container_size": 27,
+    "controls": [
+      {
+        "router@ia_ui.small_router_pocket": {}
+      }
+    ]
+  }
+}
