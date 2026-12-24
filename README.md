@@ -43,7 +43,7 @@ Immersive Aircraft: Bedrock Port (Official) brings all seven vanilla-style aircr
 
 ## Requirements and installation
 
-- **Latest version:** v1.5.2, the *Flight Gear Update*.
+- **Latest version:** v1.6.0, the *Flight Gear Update*.
 - **Minecraft Bedrock 1.26.60 or newer.** The autopilots biome search uses Script API 2.11.0 which only came out in 1.26.60, so on older versions the scripts wont load at all.
 - Works on Windows, mobile, consoles & Realms. No experiments needed!
 - **Install:** open the `.mcaddon` file. Minecraft imports a behavior pack and a resource pack.
@@ -580,9 +580,9 @@ All textures in this add-on have MERS & normal maps. With *Vibrant Visuals* on, 
 
 ## Troubleshooting
 
-- **Seeing stuff from an older version** (old messages, bugs I already fixed): Minecraft is running the old copy. Delete both Immersive Aircraft packs in *Settings → Storage* and import the new file. To check which version you have, select the pack in the world's *Behavior Packs* screen and press *Read More*: it should end with **v1.5.2 "Flight Gear Update"**.
+- **Seeing stuff from an older version** (old messages, bugs I already fixed): Minecraft is running the old copy. Delete both Immersive Aircraft packs in *Settings → Storage* and import the new file. To check which version you have, select the pack in the world's *Behavior Packs* screen and press *Read More*: it should end with **v1.6.0 "Flight Gear Update"**.
 - **The recipes aren't in the recipe book:** update to v1.5.1. Before that, they only showed up after you picked up an iron ingot (and the External Cargo Hooks recipe didn't work at all).
-- **Backpacks open as a plain chest, or aircraft inventories look like a normal chest:** update to v1.5.2. Before that, this add-on and backpack add-ons like OTG Backpack changed the same chest screen, so only the pack higher in the list worked. Now both work in any order.
+- **Backpacks open as a plain chest, or aircraft inventories look like a normal chest:** update to v1.6.0. Before that, this add-on and backpack add-ons like OTG Backpack changed the same chest screen, so only the pack higher in the list worked. Now both work in any order.
 - **You can't place any aircraft:** update Minecraft to 1.26.60 or newer, and make sure both packs are active in the world. On older versions the scripts don't load, so the aircraft items do nothing.
 - **The add-on does nothing at all:** make sure both packs are active in the world, and that Minecraft is 1.26.60 or newer.
 - **Camera or controls stuck after flying:** run `/ia:recover`.

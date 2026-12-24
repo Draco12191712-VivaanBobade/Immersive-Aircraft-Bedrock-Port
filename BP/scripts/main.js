@@ -25,7 +25,7 @@ var w = mc.world,
   ModalFormData = mui.ModalFormData,
   MessageFormData = mui.MessageFormData;
 var VER = {
-  v: "1.5.2",
+  v: "1.6.0",
   n: "Flight Gear Update",
 };
 var UIT = {
