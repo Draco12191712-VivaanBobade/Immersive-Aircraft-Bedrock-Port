@@ -20,7 +20,7 @@
   "header": {
     "name": "pack.name",
     "description": "pack.description",
-    "min_engine_version": "1.26.0",
+    "min_engine_version": "1.26.60",
     "uuid": "8f4c2b1e-6d3a-4e7f-9b2c-1a5d7e3f9c40",
     "version": "1.5.2"
   },
