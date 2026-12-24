@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/held_eco_engine_v0",
         "vmh": "textures/ia/entity/held_eco_engine_vmh",
         "vh": "textures/ia/entity/held_eco_engine_vh",
-        "icon": "textures/ia/items/eco_engine"
+        "icon": "textures/ia/items/eco_engine",
+        "default_hol": "textures/ia/entity/held_eco_engine_hol",
+        "icon_hol": "textures/ia/items/eco_engine_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.eco_engine",

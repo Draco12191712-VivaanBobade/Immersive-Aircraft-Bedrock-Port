@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/held_parachute_system_v0",
         "vmh": "textures/ia/entity/held_parachute_system_vmh",
         "vh": "textures/ia/entity/held_parachute_system_vh",
-        "icon": "textures/ia/items/parachute_system"
+        "icon": "textures/ia/items/parachute_system",
+        "default_hol": "textures/ia/entity/held_parachute_system_hol",
+        "icon_hol": "textures/ia/items/parachute_system_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.parachute_system",

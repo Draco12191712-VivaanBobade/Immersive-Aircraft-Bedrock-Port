@@ -1,0 +1,8 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "held_searchlight_hol",
+    "metalness_emissive_roughness_subsurface": "held_searchlight_hol_mers",
+    "normal": "held_searchlight_hol_normal"
+  }
+}

@@ -97,7 +97,22 @@
         "ia_beam1": "textures/ia/entity/beam1",
         "ia_beam2": "textures/ia/entity/beam2",
         "ia_beam3": "textures/ia/entity/beam3",
-        "ia_beam4": "textures/ia/entity/beam4"
+        "ia_beam4": "textures/ia/entity/beam4",
+        "tex0_hol": "textures/ia/entity/airship_hol",
+        "tex1_hol": "textures/ia/entity/airship_color_hol",
+        "wpn_autocannon_hol": "textures/ia/entity/autocannon_hol",
+        "wpn_bb_hol": "textures/ia/entity/bomb_bay_hol",
+        "wpn_bomb_rack_hol": "textures/ia/entity/bomb_rack_hol",
+        "wpn_cannon_hol": "textures/ia/entity/cannon_hol",
+        "wpn_dispenser_hol": "textures/ia/entity/dispenser_hol",
+        "wpn_hc_hol": "textures/ia/entity/heavy_crossbow_hol",
+        "wpn_machine_gun_hol": "textures/ia/entity/machine_gun_hol",
+        "wpn_missile_rail_hol": "textures/ia/entity/missile_rail_hol",
+        "wpn_rc_hol": "textures/ia/entity/rotary_cannon_hol",
+        "wpn_rocket_pod_hol": "textures/ia/entity/rocket_pod_hol",
+        "wpn_tpd_hol": "textures/ia/entity/torpedo_hol",
+        "wpn_ts_hol": "textures/ia/entity/telescope_hol",
+        "ia_lamp_hol": "textures/ia/entity/lamp_hol"
       },
       "geometry": {
         "banner_0": "geometry.ia.airship.banner_0",

@@ -12,7 +12,8 @@
         "default_vn": "textures/ia/entity/held_flare_vn",
         "default_v0": "textures/ia/entity/held_flare_v0",
         "default_vmh": "textures/ia/entity/held_flare_vmh",
-        "default_vh": "textures/ia/entity/held_flare_vh"
+        "default_vh": "textures/ia/entity/held_flare_vh",
+        "default_hol": "textures/ia/entity/held_flare_hol"
       },
       "geometry": {
         "default": "geometry.ia.flare"

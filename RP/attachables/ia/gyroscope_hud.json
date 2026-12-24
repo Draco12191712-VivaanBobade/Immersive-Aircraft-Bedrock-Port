@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/held_gyroscope_hud_v0",
         "vmh": "textures/ia/entity/held_gyroscope_hud_vmh",
         "vh": "textures/ia/entity/held_gyroscope_hud_vh",
-        "icon": "textures/ia/items/gyroscope_hud"
+        "icon": "textures/ia/items/gyroscope_hud",
+        "default_hol": "textures/ia/entity/held_gyroscope_hud_hol",
+        "icon_hol": "textures/ia/items/gyroscope_hud_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.gyroscope_hud",

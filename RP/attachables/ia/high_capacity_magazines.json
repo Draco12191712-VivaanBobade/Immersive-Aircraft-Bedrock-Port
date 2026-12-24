@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/held_high_capacity_magazines_v0",
         "vmh": "textures/ia/entity/held_high_capacity_magazines_vmh",
         "vh": "textures/ia/entity/held_high_capacity_magazines_vh",
-        "icon": "textures/ia/items/high_capacity_magazines"
+        "icon": "textures/ia/items/high_capacity_magazines",
+        "default_hol": "textures/ia/entity/held_high_capacity_magazines_hol",
+        "icon_hol": "textures/ia/items/high_capacity_magazines_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.high_capacity_magazines",

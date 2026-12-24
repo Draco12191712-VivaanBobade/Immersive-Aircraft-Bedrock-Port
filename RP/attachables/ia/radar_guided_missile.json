@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/missile_rail_v0",
         "vmh": "textures/ia/entity/missile_rail_vmh",
         "vh": "textures/ia/entity/missile_rail_vh",
-        "icon": "textures/ia/items/radar_guided_missile"
+        "icon": "textures/ia/items/radar_guided_missile",
+        "default_hol": "textures/ia/entity/missile_rail_hol",
+        "icon_hol": "textures/ia/items/radar_guided_missile_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.radar_guided_missile",

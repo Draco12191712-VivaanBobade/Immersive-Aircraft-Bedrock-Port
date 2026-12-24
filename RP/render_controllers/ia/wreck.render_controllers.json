@@ -72,7 +72,14 @@
             "Texture.t6_vn",
             "Texture.t6_v0",
             "Texture.t6_vmh",
-            "Texture.t6_vh"
+            "Texture.t6_vh",
+            "Texture.t0_hol",
+            "Texture.t1_hol",
+            "Texture.t2_hol",
+            "Texture.t3_hol",
+            "Texture.t4_hol",
+            "Texture.t5_hol",
+            "Texture.t6_hol"
           ]
         }
       },
@@ -83,7 +90,7 @@
         }
       ],
       "textures": [
-        "Array.ia_wk_tex[q.property('ia:wt') * 6 + ((q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0))))]"
+        "Array.ia_wk_tex[(q.is_pack_setting_enabled('ia:holiday') ? 42 + q.property('ia:wt') : q.property('ia:wt') * 6 + ((q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0)))))]"
       ],
       "overlay_color": {
         "r": "0.06 + 0.4 * v.emb",
@@ -169,7 +176,14 @@
             "Texture.t6_vn",
             "Texture.t6_v0",
             "Texture.t6_vmh",
-            "Texture.t6_vh"
+            "Texture.t6_vh",
+            "Texture.t0_hol",
+            "Texture.t1_hol",
+            "Texture.t2_hol",
+            "Texture.t3_hol",
+            "Texture.t4_hol",
+            "Texture.t5_hol",
+            "Texture.t6_hol"
           ]
         }
       },
@@ -180,7 +194,7 @@
         }
       ],
       "textures": [
-        "Array.ia_wk_tex[q.property('ia:wt') * 6 + ((q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0))))]"
+        "Array.ia_wk_tex[(q.is_pack_setting_enabled('ia:holiday') ? 42 + q.property('ia:wt') : q.property('ia:wt') * 6 + ((q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0)))))]"
       ],
       "overlay_color": {
         "r": "0.11 + 0.85 * v.hot",

@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/held_rope_ladder_v0",
         "vmh": "textures/ia/entity/held_rope_ladder_vmh",
         "vh": "textures/ia/entity/held_rope_ladder_vh",
-        "icon": "textures/ia/items/rope_ladder"
+        "icon": "textures/ia/items/rope_ladder",
+        "default_hol": "textures/ia/entity/held_rope_ladder_hol",
+        "icon_hol": "textures/ia/items/rope_ladder_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.rope_ladder",

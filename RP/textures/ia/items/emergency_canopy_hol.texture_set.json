@@ -1,0 +1,8 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "emergency_canopy_hol",
+    "metalness_emissive_roughness_subsurface": "emergency_canopy_hol_mers",
+    "normal": "emergency_canopy_hol_normal"
+  }
+}

@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/dispenser_v0",
         "vmh": "textures/ia/entity/dispenser_vmh",
         "vh": "textures/ia/entity/dispenser_vh",
-        "icon": "textures/ia/items/smoke_dispenser"
+        "icon": "textures/ia/items/smoke_dispenser",
+        "default_hol": "textures/ia/entity/dispenser_hol",
+        "icon_hol": "textures/ia/items/smoke_dispenser_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.smoke_dispenser",

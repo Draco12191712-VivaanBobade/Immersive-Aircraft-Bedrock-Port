@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/held_steel_boiler_v0",
         "vmh": "textures/ia/entity/held_steel_boiler_vmh",
         "vh": "textures/ia/entity/held_steel_boiler_vh",
-        "icon": "textures/ia/items/steel_boiler"
+        "icon": "textures/ia/items/steel_boiler",
+        "default_hol": "textures/ia/entity/held_steel_boiler_hol",
+        "icon_hol": "textures/ia/items/steel_boiler_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.steel_boiler",

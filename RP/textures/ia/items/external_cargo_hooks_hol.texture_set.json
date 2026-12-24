@@ -1,0 +1,8 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "external_cargo_hooks_hol",
+    "metalness_emissive_roughness_subsurface": "external_cargo_hooks_hol_mers",
+    "normal": "external_cargo_hooks_hol_normal"
+  }
+}

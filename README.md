@@ -558,6 +558,7 @@ In *Settings → Resource Packs → Immersive Aircraft → gear icon* (each opti
 | Shiny metal (MERS maps) | On | Iron and copper parts reflect light like polished metal in *Vibrant Visuals* |
 | Surface detail | Normal maps | *Normal maps* give wood, metal and canvas depth. *Heightmaps (experimental)* work on aircraft and 3D items only. *None (flat)* turns it off |
 | 3D items in hand | Off | Hold small 3D models of the aircraft, weapons and parts instead of flat icons |
+| Holiday look | Off | Christmas textures for every aircraft, weapon, 3D item, wreck and the pilot suit. In *Vibrant Visuals* the string lights glow, metal shines like baubles and light passes through the snow |
 
 ## Commands and scoreboards
 

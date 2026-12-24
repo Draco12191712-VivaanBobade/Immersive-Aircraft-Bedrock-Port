@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/biplane_v0",
         "vmh": "textures/ia/entity/biplane_vmh",
         "vh": "textures/ia/entity/biplane_vh",
-        "icon": "textures/ia/items/biplane"
+        "icon": "textures/ia/items/biplane",
+        "default_hol": "textures/ia/entity/biplane_hol",
+        "icon_hol": "textures/ia/items/biplane_hol"
       },
       "geometry": {
         "main": "geometry.ia.mini.biplane.main",

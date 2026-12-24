@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/bomb_rack_v0",
         "vmh": "textures/ia/entity/bomb_rack_vmh",
         "vh": "textures/ia/entity/bomb_rack_vh",
-        "icon": "textures/ia/items/guided_bomb"
+        "icon": "textures/ia/items/guided_bomb",
+        "default_hol": "textures/ia/entity/bomb_rack_hol",
+        "icon_hol": "textures/ia/items/guided_bomb_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.guided_bomb",

@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/bamboo_hopper_v0",
         "vmh": "textures/ia/entity/bamboo_hopper_vmh",
         "vh": "textures/ia/entity/bamboo_hopper_vh",
-        "icon": "textures/ia/items/bamboo_hopper"
+        "icon": "textures/ia/items/bamboo_hopper",
+        "default_hol": "textures/ia/entity/bamboo_hopper_hol",
+        "icon_hol": "textures/ia/items/bamboo_hopper_hol"
       },
       "geometry": {
         "main": "geometry.ia.mini.bamboo_hopper.main",

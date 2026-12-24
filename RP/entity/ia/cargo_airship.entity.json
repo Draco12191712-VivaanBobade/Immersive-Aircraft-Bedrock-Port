@@ -25,7 +25,10 @@
         "ia_beam1": "textures/ia/entity/beam1",
         "ia_beam2": "textures/ia/entity/beam2",
         "ia_beam3": "textures/ia/entity/beam3",
-        "ia_beam4": "textures/ia/entity/beam4"
+        "ia_beam4": "textures/ia/entity/beam4",
+        "tex0_hol": "textures/ia/entity/cargo_airship_hol",
+        "tex1_hol": "textures/ia/entity/airship_color_hol",
+        "ia_lamp_hol": "textures/ia/entity/lamp_hol"
       },
       "geometry": {
         "banner_0": "geometry.ia.cargo_airship.banner_0",

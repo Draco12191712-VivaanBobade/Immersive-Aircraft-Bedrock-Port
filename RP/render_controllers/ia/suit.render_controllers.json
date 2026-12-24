@@ -1,0 +1,25 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.ia.suit": {
+      "arrays": {
+        "textures": {
+          "Array.ia_hol": [
+            "Texture.default",
+            "Texture.default_hol"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "variable.is_enchanted ? Material.enchanted : Material.default"
+        }
+      ],
+      "textures": [
+        "Array.ia_hol[q.is_pack_setting_enabled('ia:holiday') ? 1 : 0]",
+        "Texture.enchanted"
+      ]
+    }
+  }
+}

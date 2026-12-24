@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/cannon_v0",
         "vmh": "textures/ia/entity/cannon_vmh",
         "vh": "textures/ia/entity/cannon_vh",
-        "icon": "textures/ia/items/heavy_cannon"
+        "icon": "textures/ia/items/heavy_cannon",
+        "default_hol": "textures/ia/entity/cannon_hol",
+        "icon_hol": "textures/ia/items/heavy_cannon_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.heavy_cannon",

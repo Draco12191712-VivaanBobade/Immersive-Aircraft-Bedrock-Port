@@ -1,0 +1,8 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "sturdy_pipes_hol",
+    "metalness_emissive_roughness_subsurface": "sturdy_pipes_hol_mers",
+    "normal": "sturdy_pipes_hol_normal"
+  }
+}

@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/held_incendiary_rounds_v0",
         "vmh": "textures/ia/entity/held_incendiary_rounds_vmh",
         "vh": "textures/ia/entity/held_incendiary_rounds_vh",
-        "icon": "textures/ia/items/incendiary_rounds"
+        "icon": "textures/ia/items/incendiary_rounds",
+        "default_hol": "textures/ia/entity/held_incendiary_rounds_hol",
+        "icon_hol": "textures/ia/items/incendiary_rounds_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.incendiary_rounds",

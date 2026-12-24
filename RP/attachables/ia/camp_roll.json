@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/held_camp_roll_v0",
         "vmh": "textures/ia/entity/held_camp_roll_vmh",
         "vh": "textures/ia/entity/held_camp_roll_vh",
-        "icon": "textures/ia/items/camp_roll"
+        "icon": "textures/ia/items/camp_roll",
+        "default_hol": "textures/ia/entity/held_camp_roll_hol",
+        "icon_hol": "textures/ia/items/camp_roll_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.camp_roll",

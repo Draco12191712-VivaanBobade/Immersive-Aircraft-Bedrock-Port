@@ -1,0 +1,8 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "incendiary_rounds_hol",
+    "metalness_emissive_roughness_subsurface": "incendiary_rounds_hol_mers",
+    "normal": "incendiary_rounds_hol_normal"
+  }
+}

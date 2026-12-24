@@ -1,0 +1,8 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "heat_seeking_missile_hol",
+    "metalness_emissive_roughness_subsurface": "heat_seeking_missile_hol_mers",
+    "normal": "heat_seeking_missile_hol_normal"
+  }
+}

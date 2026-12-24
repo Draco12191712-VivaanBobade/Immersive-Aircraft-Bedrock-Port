@@ -1,0 +1,8 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "missile_rail_hol",
+    "metalness_emissive_roughness_subsurface": "missile_rail_hol_mers",
+    "normal": "missile_rail_hol_normal"
+  }
+}

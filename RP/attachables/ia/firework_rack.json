@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/held_firework_rack_v0",
         "vmh": "textures/ia/entity/held_firework_rack_vmh",
         "vh": "textures/ia/entity/held_firework_rack_vh",
-        "icon": "textures/ia/items/firework_rack"
+        "icon": "textures/ia/items/firework_rack",
+        "default_hol": "textures/ia/entity/held_firework_rack_hol",
+        "icon_hol": "textures/ia/items/firework_rack_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.firework_rack",

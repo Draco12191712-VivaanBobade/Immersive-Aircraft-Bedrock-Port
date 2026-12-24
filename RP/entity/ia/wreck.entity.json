@@ -48,7 +48,14 @@
         "t6_vn": "textures/ia/entity/warship_vn",
         "t6_v0": "textures/ia/entity/warship_v0",
         "t6_vmh": "textures/ia/entity/warship_vmh",
-        "t6_vh": "textures/ia/entity/warship_vh"
+        "t6_vh": "textures/ia/entity/warship_vh",
+        "t0_hol": "textures/ia/entity/biplane_hol",
+        "t1_hol": "textures/ia/entity/gyrodyne_hol",
+        "t2_hol": "textures/ia/entity/quadrocopter_hol",
+        "t3_hol": "textures/ia/entity/bamboo_hopper_hol",
+        "t4_hol": "textures/ia/entity/airship_hol",
+        "t5_hol": "textures/ia/entity/cargo_airship_hol",
+        "t6_hol": "textures/ia/entity/warship_hol"
       },
       "geometry": {
         "g0": "geometry.ia.wreck.biplane.back",

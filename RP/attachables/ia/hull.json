@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/held_hull_v0",
         "vmh": "textures/ia/entity/held_hull_vmh",
         "vh": "textures/ia/entity/held_hull_vh",
-        "icon": "textures/ia/items/hull"
+        "icon": "textures/ia/items/hull",
+        "default_hol": "textures/ia/entity/held_hull_hol",
+        "icon_hol": "textures/ia/items/hull_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.hull",

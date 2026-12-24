@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/held_aircraft_settings_v0",
         "vmh": "textures/ia/entity/held_aircraft_settings_vmh",
         "vh": "textures/ia/entity/held_aircraft_settings_vh",
-        "icon": "textures/ia/items/aircraft_settings"
+        "icon": "textures/ia/items/aircraft_settings",
+        "default_hol": "textures/ia/entity/held_aircraft_settings_hol",
+        "icon_hol": "textures/ia/items/aircraft_settings_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.aircraft_settings",

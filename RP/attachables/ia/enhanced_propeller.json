@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/held_enhanced_propeller_v0",
         "vmh": "textures/ia/entity/held_enhanced_propeller_vmh",
         "vh": "textures/ia/entity/held_enhanced_propeller_vh",
-        "icon": "textures/ia/items/enhanced_propeller"
+        "icon": "textures/ia/items/enhanced_propeller",
+        "default_hol": "textures/ia/entity/held_enhanced_propeller_hol",
+        "icon_hol": "textures/ia/items/enhanced_propeller_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.enhanced_propeller",

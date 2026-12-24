@@ -12,7 +12,8 @@
         "default_vn": "textures/ia/entity/held_ladder_vn",
         "default_v0": "textures/ia/entity/held_ladder_v0",
         "default_vmh": "textures/ia/entity/held_ladder_vmh",
-        "default_vh": "textures/ia/entity/held_ladder_vh"
+        "default_vh": "textures/ia/entity/held_ladder_vh",
+        "default_hol": "textures/ia/entity/held_ladder_hol"
       },
       "geometry": {
         "default": "geometry.ia.walker"

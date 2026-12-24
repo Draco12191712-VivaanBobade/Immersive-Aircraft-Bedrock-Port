@@ -1,0 +1,8 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "radar_guided_missile_hol",
+    "metalness_emissive_roughness_subsurface": "radar_guided_missile_hol_mers",
+    "normal": "radar_guided_missile_hol_normal"
+  }
+}

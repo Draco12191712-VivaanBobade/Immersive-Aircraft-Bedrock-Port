@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/held_hull_reinforcement_v0",
         "vmh": "textures/ia/entity/held_hull_reinforcement_vmh",
         "vh": "textures/ia/entity/held_hull_reinforcement_vh",
-        "icon": "textures/ia/items/hull_reinforcement"
+        "icon": "textures/ia/items/hull_reinforcement",
+        "default_hol": "textures/ia/entity/held_hull_reinforcement_hol",
+        "icon_hol": "textures/ia/items/hull_reinforcement_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.hull_reinforcement",

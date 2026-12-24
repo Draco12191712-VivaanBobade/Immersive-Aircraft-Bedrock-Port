@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/torpedo_v0",
         "vmh": "textures/ia/entity/torpedo_vmh",
         "vh": "textures/ia/entity/torpedo_vh",
-        "icon": "textures/ia/items/torpedo"
+        "icon": "textures/ia/items/torpedo",
+        "default_hol": "textures/ia/entity/torpedo_hol",
+        "icon_hol": "textures/ia/items/torpedo_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.torpedo",

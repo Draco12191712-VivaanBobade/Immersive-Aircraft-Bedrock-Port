@@ -1,4 +1,6 @@
 ## Immersive Aircraft: Bedrock Port - translations ported from the Java mod by Conczin
+ia.settings.holiday=§6§lHoliday look
+ia.settings.holiday.desc="Holiday look": Christmas textures for every aircraft, weapon, upgrade and the pilot suit. With Vibrant Visuals the string lights glow, the metal shines like baubles and light passes through the snow.
 item.ia:logbook=Hangar Logbook
 item.ia:cargo_crate=Parachute Cargo Crate
 item.ia:flare_gun=Flare Launcher

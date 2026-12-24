@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/held_sail_v0",
         "vmh": "textures/ia/entity/held_sail_vmh",
         "vh": "textures/ia/entity/held_sail_vh",
-        "icon": "textures/ia/items/sail"
+        "icon": "textures/ia/items/sail",
+        "default_hol": "textures/ia/entity/held_sail_hol",
+        "icon_hol": "textures/ia/items/sail_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.sail",

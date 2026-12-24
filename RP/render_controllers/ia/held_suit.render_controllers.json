@@ -9,8 +9,16 @@
         }
       ],
       "textures": [
-        "Texture.default"
-      ]
+        "Array.ia_hol[q.is_pack_setting_enabled('ia:holiday') ? 1 : 0]"
+      ],
+      "arrays": {
+        "textures": {
+          "Array.ia_hol": [
+            "Texture.default",
+            "Texture.default_hol"
+          ]
+        }
+      }
     }
   }
 }

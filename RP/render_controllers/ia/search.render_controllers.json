@@ -9,8 +9,16 @@
         }
       ],
       "textures": [
-        "Texture.ia_lamp"
-      ]
+        "Array.ia_hol[q.is_pack_setting_enabled('ia:holiday') ? 1 : 0]"
+      ],
+      "arrays": {
+        "textures": {
+          "Array.ia_hol": [
+            "Texture.ia_lamp",
+            "Texture.ia_lamp_hol"
+          ]
+        }
+      }
     },
     "controller.render.ia.search.lens": {
       "geometry": "Geometry.ia_lens",
@@ -20,9 +28,17 @@
         }
       ],
       "textures": [
-        "Texture.ia_lamp"
+        "Array.ia_hol[q.is_pack_setting_enabled('ia:holiday') ? 1 : 0]"
       ],
-      "ignore_lighting": true
+      "ignore_lighting": true,
+      "arrays": {
+        "textures": {
+          "Array.ia_hol": [
+            "Texture.ia_lamp",
+            "Texture.ia_lamp_hol"
+          ]
+        }
+      }
     },
     "controller.render.ia.search.beam": {
       "arrays": {

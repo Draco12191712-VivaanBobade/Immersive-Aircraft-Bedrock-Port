@@ -90,6 +90,20 @@
       "name": "ia:items_3d",
       "text": "3D items in hand",
       "default": false
+    },
+    {
+      "type": "label",
+      "text": "ia.settings.holiday"
+    },
+    {
+      "type": "label",
+      "text": "ia.settings.holiday.desc"
+    },
+    {
+      "type": "toggle",
+      "name": "ia:holiday",
+      "text": "Holiday look",
+      "default": false
     }
   ]
 }

@@ -10,7 +10,8 @@
             "Texture.vn",
             "Texture.v0",
             "Texture.vmh",
-            "Texture.vh"
+            "Texture.vh",
+            "Texture.default_hol"
           ]
         }
       },
@@ -21,7 +22,7 @@
         }
       ],
       "textures": [
-        "Array.ia_vv[(q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0)))]"
+        "Array.ia_vv[(q.is_pack_setting_enabled('ia:holiday') ? 6 : (q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0))))]"
       ]
     },
     "controller.render.ia.mini.sails": {
@@ -79,7 +80,8 @@
             "Texture.vn",
             "Texture.v0",
             "Texture.vmh",
-            "Texture.vh"
+            "Texture.vh",
+            "Texture.default_hol"
           ]
         }
       },
@@ -90,7 +92,7 @@
         }
       ],
       "textures": [
-        "Array.ia_vv[(q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0)))]"
+        "Array.ia_vv[(q.is_pack_setting_enabled('ia:holiday') ? 6 : (q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0))))]"
       ]
     },
     "controller.render.ia.flat": {
@@ -101,8 +103,16 @@
         }
       ],
       "textures": [
-        "Texture.icon"
-      ]
+        "Array.ia_hol[q.is_pack_setting_enabled('ia:holiday') ? 1 : 0]"
+      ],
+      "arrays": {
+        "textures": {
+          "Array.ia_hol": [
+            "Texture.icon",
+            "Texture.icon_hol"
+          ]
+        }
+      }
     }
   }
 }

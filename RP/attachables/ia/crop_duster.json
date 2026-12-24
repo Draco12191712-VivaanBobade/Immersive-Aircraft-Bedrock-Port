@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/held_crop_duster_v0",
         "vmh": "textures/ia/entity/held_crop_duster_vmh",
         "vh": "textures/ia/entity/held_crop_duster_vh",
-        "icon": "textures/ia/items/crop_duster"
+        "icon": "textures/ia/items/crop_duster",
+        "default_hol": "textures/ia/entity/held_crop_duster_hol",
+        "icon_hol": "textures/ia/items/crop_duster_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.crop_duster",

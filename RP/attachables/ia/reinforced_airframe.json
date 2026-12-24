@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/held_reinforced_airframe_v0",
         "vmh": "textures/ia/entity/held_reinforced_airframe_vmh",
         "vh": "textures/ia/entity/held_reinforced_airframe_vh",
-        "icon": "textures/ia/items/reinforced_airframe"
+        "icon": "textures/ia/items/reinforced_airframe",
+        "default_hol": "textures/ia/entity/held_reinforced_airframe_hol",
+        "icon_hol": "textures/ia/items/reinforced_airframe_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.reinforced_airframe",

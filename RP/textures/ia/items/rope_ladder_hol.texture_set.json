@@ -1,0 +1,8 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "rope_ladder_hol",
+    "metalness_emissive_roughness_subsurface": "rope_ladder_hol_mers",
+    "normal": "rope_ladder_hol_normal"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "rapid_reload_hol",
+    "metalness_emissive_roughness_subsurface": "rapid_reload_hol_mers",
+    "normal": "rapid_reload_hol_normal"
+  }
+}

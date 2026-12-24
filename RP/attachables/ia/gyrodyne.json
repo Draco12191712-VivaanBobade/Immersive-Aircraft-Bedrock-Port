@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/gyrodyne_v0",
         "vmh": "textures/ia/entity/gyrodyne_vmh",
         "vh": "textures/ia/entity/gyrodyne_vh",
-        "icon": "textures/ia/items/gyrodyne"
+        "icon": "textures/ia/items/gyrodyne",
+        "default_hol": "textures/ia/entity/gyrodyne_hol",
+        "icon_hol": "textures/ia/items/gyrodyne_hol"
       },
       "geometry": {
         "main": "geometry.ia.mini.gyrodyne.main",

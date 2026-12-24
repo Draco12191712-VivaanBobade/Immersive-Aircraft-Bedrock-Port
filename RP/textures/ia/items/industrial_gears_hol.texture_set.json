@@ -1,0 +1,8 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "industrial_gears_hol",
+    "metalness_emissive_roughness_subsurface": "industrial_gears_hol_mers",
+    "normal": "industrial_gears_hol_normal"
+  }
+}

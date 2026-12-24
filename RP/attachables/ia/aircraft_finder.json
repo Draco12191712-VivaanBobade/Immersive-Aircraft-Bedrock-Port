@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/held_aircraft_finder_v0",
         "vmh": "textures/ia/entity/held_aircraft_finder_vmh",
         "vh": "textures/ia/entity/held_aircraft_finder_vh",
-        "icon": "textures/ia/items/aircraft_finder"
+        "icon": "textures/ia/items/aircraft_finder",
+        "default_hol": "textures/ia/entity/held_aircraft_finder_hol",
+        "icon_hol": "textures/ia/items/aircraft_finder_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.aircraft_finder",

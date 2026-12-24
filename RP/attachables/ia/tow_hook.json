@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/held_tow_hook_v0",
         "vmh": "textures/ia/entity/held_tow_hook_vmh",
         "vh": "textures/ia/entity/held_tow_hook_vh",
-        "icon": "textures/ia/items/tow_hook"
+        "icon": "textures/ia/items/tow_hook",
+        "default_hol": "textures/ia/entity/held_tow_hook_hol",
+        "icon_hol": "textures/ia/items/tow_hook_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.tow_hook",

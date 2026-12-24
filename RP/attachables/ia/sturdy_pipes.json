@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/held_sturdy_pipes_v0",
         "vmh": "textures/ia/entity/held_sturdy_pipes_vmh",
         "vh": "textures/ia/entity/held_sturdy_pipes_vh",
-        "icon": "textures/ia/items/sturdy_pipes"
+        "icon": "textures/ia/items/sturdy_pipes",
+        "default_hol": "textures/ia/entity/held_sturdy_pipes_hol",
+        "icon_hol": "textures/ia/items/sturdy_pipes_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.sturdy_pipes",

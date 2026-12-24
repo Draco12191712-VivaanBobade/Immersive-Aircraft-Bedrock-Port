@@ -1,0 +1,8 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "logbook_hol",
+    "metalness_emissive_roughness_subsurface": "logbook_hol_mers",
+    "normal": "logbook_hol_normal"
+  }
+}

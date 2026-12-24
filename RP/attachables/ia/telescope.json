@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/telescope_v0",
         "vmh": "textures/ia/entity/telescope_vmh",
         "vh": "textures/ia/entity/telescope_vh",
-        "icon": "textures/ia/items/telescope"
+        "icon": "textures/ia/items/telescope",
+        "default_hol": "textures/ia/entity/telescope_hol",
+        "icon_hol": "textures/ia/items/telescope_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.telescope",

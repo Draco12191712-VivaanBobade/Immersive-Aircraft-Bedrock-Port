@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/held_cabin_heater_v0",
         "vmh": "textures/ia/entity/held_cabin_heater_vmh",
         "vh": "textures/ia/entity/held_cabin_heater_vh",
-        "icon": "textures/ia/items/cabin_heater"
+        "icon": "textures/ia/items/cabin_heater",
+        "default_hol": "textures/ia/entity/held_cabin_heater_hol",
+        "icon_hol": "textures/ia/items/cabin_heater_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.cabin_heater",

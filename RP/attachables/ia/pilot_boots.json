@@ -10,7 +10,8 @@
       },
       "textures": {
         "default": "textures/ia/entity/pilot_suit",
-        "enchanted": "textures/misc/enchanted_actor_glint"
+        "enchanted": "textures/misc/enchanted_actor_glint",
+        "default_hol": "textures/ia/entity/pilot_suit_hol"
       },
       "geometry": {
         "default": "geometry.ia.pilot_boots",
@@ -49,7 +50,7 @@
       },
       "render_controllers": [
         {
-          "controller.render.armor": "!(c.item_slot == 'main_hand' || c.item_slot == 'off_hand')"
+          "controller.render.ia.suit": "!(c.item_slot == 'main_hand' || c.item_slot == 'off_hand')"
         },
         {
           "controller.render.ia.held_suit": "(c.item_slot == 'main_hand' || c.item_slot == 'off_hand')"

@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/held_emergency_canopy_v0",
         "vmh": "textures/ia/entity/held_emergency_canopy_vmh",
         "vh": "textures/ia/entity/held_emergency_canopy_vh",
-        "icon": "textures/ia/items/emergency_canopy"
+        "icon": "textures/ia/items/emergency_canopy",
+        "default_hol": "textures/ia/entity/held_emergency_canopy_hol",
+        "icon_hol": "textures/ia/items/emergency_canopy_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.emergency_canopy",

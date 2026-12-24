@@ -9,7 +9,7 @@
         }
       ],
       "textures": [
-        "Array.ia_vv_tex0[(q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0)))]"
+        "Array.ia_vv_tex0[(q.is_pack_setting_enabled('ia:holiday') ? 6 : (q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0))))]"
       ],
       "is_hurt_color": {
         "r": 0.0,
@@ -31,7 +31,8 @@
             "Texture.tex0_vn",
             "Texture.tex0_v0",
             "Texture.tex0_vmh",
-            "Texture.tex0_vh"
+            "Texture.tex0_vh",
+            "Texture.tex0_hol"
           ]
         }
       }
@@ -44,7 +45,7 @@
         }
       ],
       "textures": [
-        "Array.ia_vv_wpn_autocannon[(q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0)))]"
+        "Array.ia_vv_wpn_autocannon[(q.is_pack_setting_enabled('ia:holiday') ? 6 : (q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0))))]"
       ],
       "is_hurt_color": {
         "r": 0.0,
@@ -137,7 +138,8 @@
             "Texture.wpn_autocannon_vn",
             "Texture.wpn_autocannon_v0",
             "Texture.wpn_autocannon_vmh",
-            "Texture.wpn_autocannon_vh"
+            "Texture.wpn_autocannon_vh",
+            "Texture.wpn_autocannon_hol"
           ]
         }
       }
@@ -150,7 +152,7 @@
         }
       ],
       "textures": [
-        "Array.ia_vv_wpn_bb[(q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0)))]"
+        "Array.ia_vv_wpn_bb[(q.is_pack_setting_enabled('ia:holiday') ? 6 : (q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0))))]"
       ],
       "is_hurt_color": {
         "r": 0.0,
@@ -195,7 +197,8 @@
             "Texture.wpn_bb_vn",
             "Texture.wpn_bb_v0",
             "Texture.wpn_bb_vmh",
-            "Texture.wpn_bb_vh"
+            "Texture.wpn_bb_vh",
+            "Texture.wpn_bb_hol"
           ]
         }
       }
@@ -208,7 +211,7 @@
         }
       ],
       "textures": [
-        "Array.ia_vv_wpn_bomb_rack[(q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0)))]"
+        "Array.ia_vv_wpn_bomb_rack[(q.is_pack_setting_enabled('ia:holiday') ? 6 : (q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0))))]"
       ],
       "is_hurt_color": {
         "r": 0.0,
@@ -265,7 +268,8 @@
             "Texture.wpn_bomb_rack_vn",
             "Texture.wpn_bomb_rack_v0",
             "Texture.wpn_bomb_rack_vmh",
-            "Texture.wpn_bomb_rack_vh"
+            "Texture.wpn_bomb_rack_vh",
+            "Texture.wpn_bomb_rack_hol"
           ]
         }
       }
@@ -278,7 +282,7 @@
         }
       ],
       "textures": [
-        "Array.ia_vv_wpn_cannon[(q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0)))]"
+        "Array.ia_vv_wpn_cannon[(q.is_pack_setting_enabled('ia:holiday') ? 6 : (q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0))))]"
       ],
       "is_hurt_color": {
         "r": 0.0,
@@ -335,7 +339,8 @@
             "Texture.wpn_cannon_vn",
             "Texture.wpn_cannon_v0",
             "Texture.wpn_cannon_vmh",
-            "Texture.wpn_cannon_vh"
+            "Texture.wpn_cannon_vh",
+            "Texture.wpn_cannon_hol"
           ]
         }
       }
@@ -348,7 +353,7 @@
         }
       ],
       "textures": [
-        "Array.ia_vv_wpn_dispenser[(q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0)))]"
+        "Array.ia_vv_wpn_dispenser[(q.is_pack_setting_enabled('ia:holiday') ? 6 : (q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0))))]"
       ],
       "is_hurt_color": {
         "r": 0.0,
@@ -405,7 +410,8 @@
             "Texture.wpn_dispenser_vn",
             "Texture.wpn_dispenser_v0",
             "Texture.wpn_dispenser_vmh",
-            "Texture.wpn_dispenser_vh"
+            "Texture.wpn_dispenser_vh",
+            "Texture.wpn_dispenser_hol"
           ]
         }
       }
@@ -418,7 +424,7 @@
         }
       ],
       "textures": [
-        "Array.ia_vv_wpn_hc[(q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0)))]"
+        "Array.ia_vv_wpn_hc[(q.is_pack_setting_enabled('ia:holiday') ? 6 : (q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0))))]"
       ],
       "is_hurt_color": {
         "r": 0.0,
@@ -463,7 +469,8 @@
             "Texture.wpn_hc_vn",
             "Texture.wpn_hc_v0",
             "Texture.wpn_hc_vmh",
-            "Texture.wpn_hc_vh"
+            "Texture.wpn_hc_vh",
+            "Texture.wpn_hc_hol"
           ]
         }
       }
@@ -476,7 +483,7 @@
         }
       ],
       "textures": [
-        "Array.ia_vv_wpn_machine_gun[(q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0)))]"
+        "Array.ia_vv_wpn_machine_gun[(q.is_pack_setting_enabled('ia:holiday') ? 6 : (q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0))))]"
       ],
       "is_hurt_color": {
         "r": 0.0,
@@ -569,7 +576,8 @@
             "Texture.wpn_machine_gun_vn",
             "Texture.wpn_machine_gun_v0",
             "Texture.wpn_machine_gun_vmh",
-            "Texture.wpn_machine_gun_vh"
+            "Texture.wpn_machine_gun_vh",
+            "Texture.wpn_machine_gun_hol"
           ]
         }
       }
@@ -582,7 +590,7 @@
         }
       ],
       "textures": [
-        "Array.ia_vv_wpn_missile_rail[(q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0)))]"
+        "Array.ia_vv_wpn_missile_rail[(q.is_pack_setting_enabled('ia:holiday') ? 6 : (q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0))))]"
       ],
       "is_hurt_color": {
         "r": 0.0,
@@ -639,7 +647,8 @@
             "Texture.wpn_missile_rail_vn",
             "Texture.wpn_missile_rail_v0",
             "Texture.wpn_missile_rail_vmh",
-            "Texture.wpn_missile_rail_vh"
+            "Texture.wpn_missile_rail_vh",
+            "Texture.wpn_missile_rail_hol"
           ]
         }
       }
@@ -652,7 +661,7 @@
         }
       ],
       "textures": [
-        "Array.ia_vv_wpn_rc[(q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0)))]"
+        "Array.ia_vv_wpn_rc[(q.is_pack_setting_enabled('ia:holiday') ? 6 : (q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0))))]"
       ],
       "is_hurt_color": {
         "r": 0.0,
@@ -733,7 +742,8 @@
             "Texture.wpn_rc_vn",
             "Texture.wpn_rc_v0",
             "Texture.wpn_rc_vmh",
-            "Texture.wpn_rc_vh"
+            "Texture.wpn_rc_vh",
+            "Texture.wpn_rc_hol"
           ]
         }
       }
@@ -746,7 +756,7 @@
         }
       ],
       "textures": [
-        "Array.ia_vv_wpn_rocket_pod[(q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0)))]"
+        "Array.ia_vv_wpn_rocket_pod[(q.is_pack_setting_enabled('ia:holiday') ? 6 : (q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0))))]"
       ],
       "is_hurt_color": {
         "r": 0.0,
@@ -803,7 +813,8 @@
             "Texture.wpn_rocket_pod_vn",
             "Texture.wpn_rocket_pod_v0",
             "Texture.wpn_rocket_pod_vmh",
-            "Texture.wpn_rocket_pod_vh"
+            "Texture.wpn_rocket_pod_vh",
+            "Texture.wpn_rocket_pod_hol"
           ]
         }
       }
@@ -816,7 +827,7 @@
         }
       ],
       "textures": [
-        "Array.ia_vv_wpn_tpd[(q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0)))]"
+        "Array.ia_vv_wpn_tpd[(q.is_pack_setting_enabled('ia:holiday') ? 6 : (q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0))))]"
       ],
       "is_hurt_color": {
         "r": 0.0,
@@ -873,7 +884,8 @@
             "Texture.wpn_tpd_vn",
             "Texture.wpn_tpd_v0",
             "Texture.wpn_tpd_vmh",
-            "Texture.wpn_tpd_vh"
+            "Texture.wpn_tpd_vh",
+            "Texture.wpn_tpd_hol"
           ]
         }
       }
@@ -886,7 +898,7 @@
         }
       ],
       "textures": [
-        "Array.ia_vv_wpn_ts[(q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0)))]"
+        "Array.ia_vv_wpn_ts[(q.is_pack_setting_enabled('ia:holiday') ? 6 : (q.is_pack_setting_selected('ia:vv_surface', 'height') ? (q.is_pack_setting_enabled('ia:vv_mers') ? 4 : 5) : ((q.is_pack_setting_enabled('ia:vv_mers') ? 0 : 2) + (q.is_pack_setting_selected('ia:vv_surface', 'none') ? 1 : 0))))]"
       ],
       "is_hurt_color": {
         "r": 0.0,
@@ -967,7 +979,8 @@
             "Texture.wpn_ts_vn",
             "Texture.wpn_ts_v0",
             "Texture.wpn_ts_vmh",
-            "Texture.wpn_ts_vh"
+            "Texture.wpn_ts_vh",
+            "Texture.wpn_ts_hol"
           ]
         }
       }

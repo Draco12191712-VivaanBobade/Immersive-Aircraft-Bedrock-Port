@@ -1,0 +1,8 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "held_high_explosive_rounds_hol",
+    "metalness_emissive_roughness_subsurface": "held_high_explosive_rounds_hol_mers",
+    "normal": "held_high_explosive_rounds_hol_normal"
+  }
+}

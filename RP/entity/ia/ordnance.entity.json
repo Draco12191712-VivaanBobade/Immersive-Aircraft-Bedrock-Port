@@ -12,7 +12,8 @@
         "default_vn": "textures/ia/entity/ordnance_vn",
         "default_v0": "textures/ia/entity/ordnance_v0",
         "default_vmh": "textures/ia/entity/ordnance_vmh",
-        "default_vh": "textures/ia/entity/ordnance_vh"
+        "default_vh": "textures/ia/entity/ordnance_vh",
+        "default_hol": "textures/ia/entity/ordnance_hol"
       },
       "geometry": {
         "default": "geometry.ia.ordnance"

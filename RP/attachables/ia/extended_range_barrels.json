@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/held_extended_range_barrels_v0",
         "vmh": "textures/ia/entity/held_extended_range_barrels_vmh",
         "vh": "textures/ia/entity/held_extended_range_barrels_vh",
-        "icon": "textures/ia/items/extended_range_barrels"
+        "icon": "textures/ia/items/extended_range_barrels",
+        "default_hol": "textures/ia/entity/held_extended_range_barrels_hol",
+        "icon_hol": "textures/ia/items/extended_range_barrels_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.extended_range_barrels",

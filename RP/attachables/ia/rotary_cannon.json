@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/rotary_cannon_v0",
         "vmh": "textures/ia/entity/rotary_cannon_vmh",
         "vh": "textures/ia/entity/rotary_cannon_vh",
-        "icon": "textures/ia/items/rotary_cannon"
+        "icon": "textures/ia/items/rotary_cannon",
+        "default_hol": "textures/ia/entity/rotary_cannon_hol",
+        "icon_hol": "textures/ia/items/rotary_cannon_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.rotary_cannon",

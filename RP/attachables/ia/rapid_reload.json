@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/held_rapid_reload_v0",
         "vmh": "textures/ia/entity/held_rapid_reload_vmh",
         "vh": "textures/ia/entity/held_rapid_reload_vh",
-        "icon": "textures/ia/items/rapid_reload"
+        "icon": "textures/ia/items/rapid_reload",
+        "default_hol": "textures/ia/entity/held_rapid_reload_hol",
+        "icon_hol": "textures/ia/items/rapid_reload_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.rapid_reload",

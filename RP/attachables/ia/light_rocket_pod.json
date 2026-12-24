@@ -13,7 +13,9 @@
         "v0": "textures/ia/entity/rocket_pod_v0",
         "vmh": "textures/ia/entity/rocket_pod_vmh",
         "vh": "textures/ia/entity/rocket_pod_vh",
-        "icon": "textures/ia/items/light_rocket_pod"
+        "icon": "textures/ia/items/light_rocket_pod",
+        "default_hol": "textures/ia/entity/rocket_pod_hol",
+        "icon_hol": "textures/ia/items/light_rocket_pod_hol"
       },
       "geometry": {
         "weapon": "geometry.ia.mini.light_rocket_pod",
