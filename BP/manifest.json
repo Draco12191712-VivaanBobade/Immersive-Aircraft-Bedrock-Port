@@ -58,10 +58,6 @@
       "text": "ia.settings.note"
     },
     {
-      "type": "label",
-      "text": "ia.settings.flight"
-    },
-    {
       "type": "slider",
       "text": "Speed multiplier",
       "name": "ia:speedMultiplier",
