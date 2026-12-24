@@ -55,3 +55,4 @@ option.immersive_aircraft.allowPvp=Bitwy powietrzne: broń trafia innych graczy 
 option.immersive_aircraft.nosedives=Lot nurkowy: bez paliwa lub zestrzelone samoloty spadają pionowo w dół i wybuchają przy uderzeniu (wył.: szybują w dół lub od razu wybuchają po zestrzeleniu). Zmniejszenie mocy silnika do zera w powietrzu także wprowadza samolot w nurkowanie; dodaj gazu, aby wyrównać.
 ia.settings.note=Minecraft nie potrafi jeszcze przetłumaczyć nazw opcji poniżej. Każdą opcję możesz też zmienić w swoim języku w grze: przedmiot „Ustawienia statków" → „Ustawienia świata (operatorzy)".
 option.immersive_aircraft.breakupChance=Szansa w procentach, że zestrzelony statek powietrzny rozpadnie się w powietrzu podczas spadania (0 = nigdy).
+option.immersive_aircraft.wildfireRadius=Rozmiar pożaru w blokach: jak daleko ogień rozprzestrzenia się po katastrofie (0 = wył.). Pali drzewa, rośliny, wełnę i drewniane budowle.

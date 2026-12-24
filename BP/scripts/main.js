@@ -2288,6 +2288,7 @@ var CFD = {
   allowPvp: true,
   nosedives: true,
   breakupChance: 40,
+  wildfireRadius: 32,
   fuelList: {
     "minecraft:blaze_powder": 1200,
   },
@@ -2479,6 +2480,7 @@ var CN = [
   "heavyCrossBowVelocity",
   "wearPerMinute",
   "breakupChance",
+  "wildfireRadius",
 ];
 var CJ = [
   "fuelList",
@@ -2533,6 +2535,7 @@ var OPT = [
   "flightCameraEffects",
   "flightFov",
   "breakupChance",
+  "wildfireRadius",
 ];
 
 function gps() {
@@ -4439,12 +4442,14 @@ function apd(e, s, a, fo) {
     if (isP(pi)) sco("ia_crashes", pi, 1);
     var l = e.location,
       dm = e.dimension;
-    if ((fo && s.d.explode && c.enableCrashExplosion) || s.fx)
+    if ((fo && s.d.explode && c.enableCrashExplosion) || s.fx) {
       cex(dm, l, s.fx ? Math.max(c.crashExplosionRadius, 3.5) : c.crashExplosionRadius, {
         causesFire: !!c.enableCrashFire,
         breaksBlocks:
           !!c.enableCrashBlockDestruction && w.gameRules.mobGriefing,
       });
+      wfr(dm, l, 5);
+    }
     if (fo || s.fx) wrk(e, s, !!s.fx);
     if (w.gameRules.doEntityDrops && c.enableDropsForNonPlayer) {
       din(e, s);
@@ -4670,6 +4675,129 @@ function dbs(dm, l, v, k, cr, pk) {
   } catch (z) { }
   DB.push({ e: x, t: 0, ld: false, cr: cr });
 }
+var WF = [];
+var FLM = /leaves|(oak|spruce|birch|jungle|acacia|cherry|mangrove|bamboo|poplar)_|:fence_gate$|_wool$|bookshelf|hay_block|bamboo$|vine$|grass$|fern$|deadbush$|leaf_litter$|petals$|wildflowers$|:(.*bush|dandelion|poppy|blue_orchid|allium|azure_bluet|.*_tulip|oxeye_daisy|cornflower|lily_of_the_valley|sunflower|lilac|peony|azalea|dried_kelp_block)$/;
+var FLN = /petrified|muddy|door|button|pressure_plate|sign|boat|crimson|warped|weeping|twisting|sea|nether|shelf_|_shelf$|chiseled/;
+var FPL = /grass$|fern$|bush$|vine$|litter$|petals$|wildflowers$|dandelion|poppy|orchid|allium|bluet|tulip|daisy|cornflower|lily|sunflower|lilac|peony|sapling|propagule/;
+var WNB = [];
+for (var wx = -1; wx < 2; wx++) for (var wy = -1; wy < 2; wy++) for (var wz = -1; wz < 2; wz++) if (wx || wy || wz) WNB.push([wx, wy, wz]);
+function flb(b) {
+  return !!b && !b.isWaterlogged && FLM.test(b.typeId) && !FLN.test(b.typeId);
+}
+function wfo(c) {
+  return !!c.enableCrashFire && w.gameRules.mobGriefing && w.gameRules.doFireTick !== false ? cl(+c.wildfireRadius || 0, 0, 64) : 0;
+}
+function wfr(dm, l, n) {
+  var r = wfo(gc());
+  if (!r) return;
+  l = v3(Math.floor(l.x), Math.floor(l.y), Math.floor(l.z));
+  var f = WF.find(function (x) {
+    return x.dm.id == dm.id && Math.abs(x.o.x - l.x) < r * 0.7 && Math.abs(x.o.z - l.z) < r * 0.7;
+  });
+  if (!f) {
+    if (WF.length >= 4) return;
+    f = { dm: dm, o: l, r: r, t: T, n: 0, s: new Set(), q: new Map(), a: [], c: 0 };
+    WF.push(f);
+  }
+  for (var x = -n; x <= n; x++)
+    for (var z = -n; z <= n; z++)
+      if (x * x + z * z <= n * n + 1) f.a.push([l.x + x, l.y, l.z + z, 1]);
+}
+function wfq(f, x, y, z, k, d) {
+  var t = T + d,
+    a = f.q.get(t);
+  if (!a) f.q.set(t, (a = []));
+  a.push([x, y, z, k]);
+  f.c++;
+}
+function wfi(f, x, y, z) {
+  var dx = x - f.o.x,
+    dz = z - f.o.z,
+    k = x + "," + y + "," + z;
+  if (dx * dx + dz * dz > f.r * f.r || Math.abs(y - f.o.y) > 48 || f.s.has(k)) return false;
+  var b = gbl(f.dm, v3(x, y, z));
+  if (!flb(b)) return false;
+  f.s.add(k);
+  if (!FPL.test(b.typeId) && Math.random() < 0.45) {
+    var o = WNB[Math.floor(Math.random() * 26)],
+      u = gbl(f.dm, v3(x + o[0], y + o[1], z + o[2]));
+    if (u && u.isAir) u.setType("minecraft:fire");
+  }
+  wfq(f, x, y, z, 0, 12 + Math.floor(Math.random() * 30));
+  return true;
+}
+function wfd(f, x, y, z, h) {
+  for (var j = 0; j < h; j++) {
+    var b = gbl(f.dm, v3(x, y - j, z));
+    if (!b) return;
+    if (b.isAir || b.typeId == "minecraft:fire") continue;
+    if (wfi(f, x, y - j, z) || flb(b)) return;
+    if (!b.isLiquid && j && h < 13) {
+      var u = gbl(f.dm, v3(x, y - j + 1, z));
+      if (u && u.isAir && Math.random() < 0.6) u.setType("minecraft:fire");
+    }
+    return;
+  }
+}
+function wfb(f, a, rn) {
+  var x = a[0],
+    y = a[1],
+    z = a[2];
+  if (a[3]) return wfd(f, x, y + 8, z, 12);
+  var b = gbl(f.dm, v3(x, y, z));
+  if (!flb(b)) return;
+  var nb = [];
+  for (var o of WNB) {
+    var g = gbl(f.dm, v3(x + o[0], y + o[1], z + o[2]));
+    if (!g) continue;
+    if (g.typeId.indexOf("water") >= 0) return;
+    if (flb(g)) nb.push(o);
+  }
+  var pl = FPL.test(b.typeId);
+  for (var m of nb) if (Math.random() < (rn ? 0.12 : 0.8)) wfi(f, x + m[0], y + m[1], z + m[2]);
+  if (!rn && Math.random() < (pl ? 0.5 : 0.1)) {
+    var an = Math.random() * 6.283,
+      ds = 2 + Math.random() * (pl ? 3 : 6);
+    wfd(f, Math.floor(x + Math.cos(an) * ds), y + 3, Math.floor(z + Math.sin(an) * ds), 16);
+  }
+  if (pl || /leaves/.test(b.typeId) || Math.random() < 0.75) b.setType(pl || Math.random() < 0.2 ? "minecraft:fire" : "minecraft:air");
+  f.n++;
+  if (Math.random() < 0.12) spt(f.dm, "minecraft:campfire_tall_smoke_particle", v3(x + 0.5, y + 1, z + 0.5));
+  if (Math.random() < 0.06) spt(f.dm, "minecraft:lava_particle", v3(x + 0.5, y + 1, z + 0.5));
+  if (T - (f.sd || 0) > 12) {
+    f.sd = T;
+    f.dm.playSound("fire.fire", v3(x, y, z), { volume: 3, pitch: 0.7 });
+  }
+}
+function twf() {
+  if (!WF.length) return;
+  var st = Date.now(),
+    r = wfo(gc());
+  for (var i = WF.length - 1; i >= 0; i--) {
+    var f = WF[i],
+      h = f.q.get(T);
+    if (h) {
+      f.q.delete(T);
+      f.c -= h.length;
+      for (var a of h) f.a.push(a);
+    }
+    if (!r || (!f.a.length && !f.c) || T - f.t > 3600 || f.n > 12000) {
+      WF.splice(i, 1);
+      continue;
+    }
+    var x = WX[f.dm.id],
+      rn = !!x && x != WeatherType.Clear;
+    for (var j = 0; j < 10 && f.a.length && Date.now() - st < 4; j++) {
+      var k = Math.floor(Math.random() * f.a.length),
+        c = f.a[k];
+      f.a[k] = f.a[f.a.length - 1];
+      f.a.pop();
+      try {
+        wfb(f, c, rn);
+      } catch (z) { }
+    }
+  }
+}
 function tdb() {
   for (var i = DB.length - 1; i >= 0; i--) {
     var b = DB[i],
@@ -4693,6 +4821,7 @@ function tdb() {
           cex(dm, l, b.cr, { breaksBlocks: !!c.enableCrashBlockDestruction && w.gameRules.mobGriefing, causesFire: !!c.enableCrashFire && x.typeId == "ia:wreck" });
         }
         if (x.typeId == "ia:wreck") {
+          wfr(dm, l, 2);
           dm.playSound("random.anvil_land", l, { volume: 1.2, pitch: 0.55 + Math.random() * 0.3 });
           for (var k2 = 0; k2 < 6; k2++) spt(dm, "minecraft:lava_particle", v3(l.x + (Math.random() - 0.5) * 2, l.y + 0.3, l.z + (Math.random() - 0.5) * 2));
         }
@@ -8957,6 +9086,7 @@ sy.runInterval(function () {
   ttn();
   tor();
   tdb();
+  twf();
   tcs();
   for (var p of w.getAllPlayers()) ptk(p);
 }, 1);

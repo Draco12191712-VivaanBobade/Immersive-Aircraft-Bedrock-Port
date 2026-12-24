@@ -368,7 +368,15 @@ When an aircraft is shot down in the air, one of these happens:
 - **Wood and paint** burn with flames for about 35 seconds, then smolder, charring from ember-red to black.
 - **Cleanup:** wreckage disappears by itself after about 2 minutes so it dosent lag your world.
 
-**Crash settings:** *Explode on crash*, *Crash explosions break blocks*, *Crash explosions start fires*, *Crash explosion size*, *Crash damage to the pilot* and *Crashes never kill the pilot*. *Nosedives* turns off the burning dives; shot-down aircraft then blow up at once.
+**Wildfires:** a plane that explodes on the ground can burn down a whole forest!
+
+- The fire spreads much faster than normal Minecraft fire, through trees, grass, flowers and leaves, and embers jump to nearby trees. Falling wreckage starts it too.
+- It burns wool and wooden builds as well, so be careful where you crash.
+- By default it stops 32 blocks from the crash. Change that with *Wildfire size after a crash* (0 turns it off, even while it's burning).
+- Water next to a block protects it, and rain slows the fire down alot.
+- It never starts if *Crash explosions start fires*, mob griefing or fire spread (`doFireTick`) is off.
+
+**Crash settings:** *Explode on crash*, *Crash explosions break blocks*, *Crash explosions start fires*, *Crash explosion size*, *Wildfire size after a crash*, *Crash damage to the pilot* and *Crashes never kill the pilot*. *Nosedives* turns off the burning dives; shot-down aircraft then blow up at once.
 
 ## Cargo
 
@@ -457,6 +465,7 @@ You can change them before the world starts in *Settings → Behavior Packs → 
 | Crash explosions break blocks | On |
 | Crash explosions start fires | On |
 | Crash explosion size | 2.0 (0.0–10.0) |
+| Wildfire size after a crash (blocks) | 32 (0–64) |
 | Shot-down aircraft break apart in mid-air (% chance, 0 = never) | 40 (0–100) |
 | Crash damage to the pilot | 2.0 (0.0–20.0) |
 | Crashes never kill the pilot | Off |

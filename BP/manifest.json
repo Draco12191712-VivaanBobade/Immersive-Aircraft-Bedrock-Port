@@ -196,6 +196,15 @@
     },
     {
       "type": "slider",
+      "text": "Wildfire size after a crash (blocks, 0 = off)",
+      "name": "ia:wildfireRadius",
+      "min": 0,
+      "max": 64,
+      "step": 4,
+      "default": 32
+    },
+    {
+      "type": "slider",
       "text": "Shot-down aircraft break apart in mid-air (% chance, 0 = never)",
       "name": "ia:breakupChance",
       "min": 0,

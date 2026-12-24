@@ -630,3 +630,4 @@ ia.ctl.l.menu.touch=§e§lSmyg och slå på den§r  flygfarkostens meny: lås, p
 ia.ctl.l.menu.pad=§e§lSmyg + Attackera§r  flygfarkostens meny: lås, plocka upp, platser, last
 ia.ctl.l.boost=§e§lFyrverkeriraket§r  använd en under flygning för att öka farten
 option.immersive_aircraft.breakupChance=Chans i procent att en nedskjuten farkost bryts sönder i luften när den faller (0 = aldrig).
+option.immersive_aircraft.wildfireRadius=Skogsbrandens storlek i block: hur långt elden sprider sig efter en krasch (0 = av). Den bränner träd, växter, ull och träbyggen.

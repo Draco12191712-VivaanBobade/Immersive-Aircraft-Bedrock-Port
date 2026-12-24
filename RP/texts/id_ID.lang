@@ -630,3 +630,4 @@ ia.ctl.l.menu.touch=§e§lMenyelinap dan pukul§r  menu pesawat: kunci, ambil, k
 ia.ctl.l.menu.pad=§e§lMenyelinap + Serang§r  menu pesawat: kunci, ambil, kursi, muatan
 ia.ctl.l.boost=§e§lRoket kembang api§r  gunakan satu saat terbang untuk mempercepat
 option.immersive_aircraft.breakupChance=Peluang dalam persen pesawat yang ditembak jatuh hancur di udara saat jatuh (0 = tidak pernah).
+option.immersive_aircraft.wildfireRadius=Ukuran kebakaran dalam blok: seberapa jauh api menyebar setelah jatuh (0 = mati). Membakar pohon, tanaman, wol, dan bangunan kayu.

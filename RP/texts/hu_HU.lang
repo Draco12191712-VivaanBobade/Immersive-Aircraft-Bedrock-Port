@@ -630,3 +630,4 @@ ia.ctl.l.menu.touch=§e§lLopakodás és ütés§r  a légi jármű menüje: zá
 ia.ctl.l.menu.pad=§e§lLopakodás + Támadás§r  a légi jármű menüje: zárás, felvétel, ülések, rakomány
 ia.ctl.l.boost=§e§lTűzijáték-rakéta§r  repülés közben használva gyorsít
 option.immersive_aircraft.breakupChance=Az esély százalékban, hogy egy lelőtt légijármű zuhanás közben a levegőben darabokra hullik (0 = soha).
+option.immersive_aircraft.wildfireRadius=Az erdőtűz mérete blokkban: milyen messzire terjed a tűz egy lezuhanás után (0 = ki). Elégeti a fákat, növényeket, gyapjút és faépítményeket.

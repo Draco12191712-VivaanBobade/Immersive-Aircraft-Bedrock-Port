@@ -630,3 +630,4 @@ ia.ctl.l.menu.touch=§e§lAccovacciati e colpiscilo§r  menu del velivolo: blocc
 ia.ctl.l.menu.pad=§e§lAccovacciati + Attacca§r  menu del velivolo: blocca, raccogli, posti, carico
 ia.ctl.l.boost=§e§lRazzo pirotecnico§r  usane uno in volo per accelerare
 option.immersive_aircraft.breakupChance=Probabilità in percentuale che un velivolo abbattuto si disintegri in volo mentre precipita (0 = mai).
+option.immersive_aircraft.wildfireRadius=Dimensione dell'incendio in blocchi: quanto si propaga il fuoco dopo uno schianto (0 = disattivato). Brucia alberi, piante, lana e costruzioni in legno.

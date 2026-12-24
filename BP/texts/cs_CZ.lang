@@ -55,3 +55,4 @@ option.immersive_aircraft.allowPvp=Vzdušné souboje: zbraně zasahují ostatní
 option.immersive_aircraft.nosedives=Střemhlavé pády: bez paliva nebo sestřelená letadla padají kolmo dolů a při dopadu vybuchnou (vyp.: klouzají dolů, nebo po sestřelení hned vybuchnou). Stažení motoru na nulu ve vzduchu také pošle letadlo střemhlav dolů; přidej plyn a vyrovnej.
 ia.settings.note=Minecraft zatím neumí přeložit názvy možností níže. Každou možnost můžeš změnit ve svém jazyce i ve hře: předmět „Nastavení letadel" → „Nastavení světa (operátoři)".
 option.immersive_aircraft.breakupChance=Šance v procentech, že se sestřelený letoun při pádu rozpadne ve vzduchu (0 = nikdy).
+option.immersive_aircraft.wildfireRadius=Velikost požáru v blocích: jak daleko se oheň po havárii rozšíří (0 = vypnuto). Spaluje stromy, rostliny, vlnu a dřevěné stavby.

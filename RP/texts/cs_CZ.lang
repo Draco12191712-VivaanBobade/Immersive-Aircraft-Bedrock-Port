@@ -630,3 +630,4 @@ ia.ctl.l.menu.touch=§e§lPlížení a úder§r  menu letadla: zamknout, sebrat,
 ia.ctl.l.menu.pad=§e§lPlížení + Útok§r  menu letadla: zamknout, sebrat, sedadla, náklad
 ia.ctl.l.boost=§e§lOhňostrojová raketa§r  použij ji za letu ke zrychlení
 option.immersive_aircraft.breakupChance=Šance v procentech, že se sestřelený letoun při pádu rozpadne ve vzduchu (0 = nikdy).
+option.immersive_aircraft.wildfireRadius=Velikost požáru v blocích: jak daleko se oheň po havárii rozšíří (0 = vypnuto). Spaluje stromy, rostliny, vlnu a dřevěné stavby.
