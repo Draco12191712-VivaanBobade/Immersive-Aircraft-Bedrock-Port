@@ -1,5 +1,5 @@
 pack.name=§6§l沉浸式飛機§r §c[BP]§r
-pack.description=§e一套原版風格、可自訂、可升級的飛行器，從雙翼機到飛艇！§r\n\n§7原模組作者：§fConczin§r\n§7基岩版移植：§bDraco12191712§r\n§7授權條款：§fGPL v3§r\n§8v1.5.2 "Backpack Patch Update"
+pack.description=§e一套原版風格、可自訂、可升級的飛行器，從雙翼機到飛艇！§r\n\n§7原模組作者：§fConczin§r\n§7基岩版移植：§bDraco12191712§r\n§7授權條款：§fGPL v3§r\n§8v1.5.2 "Flight Gear Update"
 ia.settings.damage=§6§l傷害、墜毀與武器
 ia.settings.flight=§6§l飛行
 ia.settings.items=§6§l掉落物
@@ -56,3 +56,4 @@ option.immersive_aircraft.nosedives=俯衝：燃料耗盡或被擊落時，飛�
 ia.settings.note=Minecraft 目前還無法翻譯下方選項的名稱。你也可以在遊戲中用你的語言修改每個選項：「載具設定」物品 →「世界設定（管理員）」。
 option.immersive_aircraft.breakupChance=被擊落的飛行器在墜落中空中解體的機率（百分比，0 = 從不）。
 option.immersive_aircraft.wildfireRadius=野火範圍（方塊）：墜毀後火勢蔓延的距離（0 = 關閉）。會燒毀樹木、植物、羊毛和木造建築。
+option.immersive_aircraft.highAltitude=寒冷與稀薄空氣：高空中若不穿飛行員裝備，你會受凍並缺氧。

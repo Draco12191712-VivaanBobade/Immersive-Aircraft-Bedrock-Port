@@ -1,5 +1,5 @@
 pack.name=§6§lImmersiva flygfarkoster§r §c[BP]§r
-pack.description=§eEtt gäng flygfarkoster i vaniljstil, anpassningsbara och uppgraderbara, från biplan till luftskepp!§r\n\n§7Original-mod av: §fConczin§r\n§7Bedrock-port av: §bDraco12191712§r\n§7Licens: §fGPL v3§r\n§8v1.5.2 "Backpack Patch Update"
+pack.description=§eEtt gäng flygfarkoster i vaniljstil, anpassningsbara och uppgraderbara, från biplan till luftskepp!§r\n\n§7Original-mod av: §fConczin§r\n§7Bedrock-port av: §bDraco12191712§r\n§7Licens: §fGPL v3§r\n§8v1.5.2 "Flight Gear Update"
 ia.settings.damage=§6§lSkada, krascher och vapen
 ia.settings.flight=§6§lFlygning
 ia.settings.items=§6§lFöremål som tappas
@@ -56,3 +56,4 @@ option.immersive_aircraft.nosedives=Störtdykningar: utan bränsle eller nedskju
 ia.settings.note=Minecraft kan inte översätta namnen på alternativen nedan än. Du kan också ändra varje alternativ på ditt språk i spelet: föremålet "Flygfarkostinställningar" → "Världsinställningar (operatörer)".
 option.immersive_aircraft.breakupChance=Chans i procent att en nedskjuten farkost bryts sönder i luften när den faller (0 = aldrig).
 option.immersive_aircraft.wildfireRadius=Skogsbrandens storlek i block: hur långt elden sprider sig efter en krasch (0 = av). Den bränner träd, växter, ull och träbyggen.
+option.immersive_aircraft.highAltitude=Kyla och tunn luft: högt upp fryser du och får ont om syre utan pilotkläder.

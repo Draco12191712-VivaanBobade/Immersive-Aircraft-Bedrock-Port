@@ -1,5 +1,5 @@
 pack.name=§6§lPohlcující letadla§r §c[BP]§r
-pack.description=§eSada letadel ve vanilla stylu, přizpůsobitelných a vylepšitelných, od dvouplošníků po vzducholodě!§r\n\n§7Původní mod od: §fConczin§r\n§7Port pro Bedrock od: §bDraco12191712§r\n§7Licence: §fGPL v3§r\n§8v1.5.2 "Backpack Patch Update"
+pack.description=§eSada letadel ve vanilla stylu, přizpůsobitelných a vylepšitelných, od dvouplošníků po vzducholodě!§r\n\n§7Původní mod od: §fConczin§r\n§7Port pro Bedrock od: §bDraco12191712§r\n§7Licence: §fGPL v3§r\n§8v1.5.2 "Flight Gear Update"
 ia.settings.damage=§6§lPoškození, havárie a zbraně
 ia.settings.flight=§6§lLet
 ia.settings.items=§6§lVypadávající předměty
@@ -56,3 +56,4 @@ option.immersive_aircraft.nosedives=Střemhlavé pády: bez paliva nebo sestřel
 ia.settings.note=Minecraft zatím neumí přeložit názvy možností níže. Každou možnost můžeš změnit ve svém jazyce i ve hře: předmět „Nastavení letadel" → „Nastavení světa (operátoři)".
 option.immersive_aircraft.breakupChance=Šance v procentech, že se sestřelený letoun při pádu rozpadne ve vzduchu (0 = nikdy).
 option.immersive_aircraft.wildfireRadius=Velikost požáru v blocích: jak daleko se oheň po havárii rozšíří (0 = vypnuto). Spaluje stromy, rostliny, vlnu a dřevěné stavby.
+option.immersive_aircraft.highAltitude=Zima a řídký vzduch: ve výšce mrzneš a dochází ti kyslík, pokud nemáš pilotní oblečení.

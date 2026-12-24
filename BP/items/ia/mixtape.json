@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ia:mixtape",
+      "menu_category": {
+        "category": "items",
+        "group": "ia:itemGroup.name.upgrades"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "ia_mixtape"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "item.ia:mixtape"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

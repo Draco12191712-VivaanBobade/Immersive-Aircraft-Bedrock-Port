@@ -195,6 +195,12 @@
       "default": 2.0
     },
     {
+      "type": "toggle",
+      "text": "Cold and thin air at high altitude",
+      "name": "ia:highAltitude",
+      "default": true
+    },
+    {
       "type": "slider",
       "text": "Wildfire size after a crash (blocks, 0 = off)",
       "name": "ia:wildfireRadius",

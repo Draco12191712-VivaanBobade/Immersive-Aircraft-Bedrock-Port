@@ -1,5 +1,5 @@
 pack.name=§6§lImmersive Aircraft§r §c[BP]§r
-pack.description=§eA set of vanilla style, customizable and upgradable aircraft, from biplanes to airships!§r\n\n§7Original mod by: §fConczin§r\n§7Bedrock port by: §bDraco12191712§r\n§7License: §fGPL v3§r\n§8v1.5.2 "Backpack Patch Update"
+pack.description=§eA set of vanilla style, customizable and upgradable aircraft, from biplanes to airships!§r\n\n§7Original mod by: §fConczin§r\n§7Bedrock port by: §bDraco12191712§r\n§7License: §fGPL v3§r\n§8v1.5.2 "Flight Gear Update"
 ia.settings.damage=§6§lDamage, crashes and weapons
 ia.settings.flight=§6§lFlight
 ia.settings.items=§6§lDrops
@@ -56,3 +56,4 @@ option.immersive_aircraft.nosedives=Nosedives: out of fuel or shot down, planes 
 ia.settings.note=Minecraft can't translate the option names below yet. You can also change every option in your language in the game: "Aircraft Settings" item → "World settings (operators)".
 option.immersive_aircraft.breakupChance=Chance in percent that a shot-down aircraft breaks apart in mid-air as it falls (0 = never).
 option.immersive_aircraft.wildfireRadius=Wildfire size in blocks: how far the fire spreads from a crash (0 = off). It burns trees, plants, wool and wooden builds.
+option.immersive_aircraft.highAltitude=Cold and thin air: high up you freeze and run low on oxygen unless you wear pilot gear.

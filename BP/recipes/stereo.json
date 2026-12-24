@@ -1,0 +1,36 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ia:stereo"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "NJN",
+      "IRI"
+    ],
+    "key": {
+      "N": {
+        "item": "minecraft:noteblock"
+      },
+      "J": {
+        "item": "minecraft:jukebox"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      }
+    },
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "result": {
+      "item": "ia:stereo",
+      "count": 1
+    }
+  }
+}

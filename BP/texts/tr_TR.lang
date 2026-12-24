@@ -1,5 +1,5 @@
 pack.name=§6§lSürükleyici Uçaklar§r §c[BP]§r
-pack.description=§eÇift kanatlılardan hava gemilerine, vanilya tarzında, özelleştirilebilir ve geliştirilebilir hava araçları!§r\n\n§7Orijinal mod: §fConczin§r\n§7Bedrock uyarlaması: §bDraco12191712§r\n§7Lisans: §fGPL v3§r\n§8v1.5.2 "Backpack Patch Update"
+pack.description=§eÇift kanatlılardan hava gemilerine, vanilya tarzında, özelleştirilebilir ve geliştirilebilir hava araçları!§r\n\n§7Orijinal mod: §fConczin§r\n§7Bedrock uyarlaması: §bDraco12191712§r\n§7Lisans: §fGPL v3§r\n§8v1.5.2 "Flight Gear Update"
 ia.settings.damage=§6§lHasar, kazalar ve silahlar
 ia.settings.flight=§6§lUçuş
 ia.settings.items=§6§lDüşen eşyalar
@@ -56,3 +56,4 @@ option.immersive_aircraft.nosedives=Pike dalışlar: yakıtı bittiğinde veya v
 ia.settings.note=Minecraft aşağıdaki seçeneklerin adlarını henüz çeviremiyor. Her seçeneği oyun içinde kendi dilinde de değiştirebilirsin: "Hava Aracı Ayarları" eşyası → "Dünya ayarları (operatörler)".
 option.immersive_aircraft.breakupChance=Düşürülen bir hava aracının düşerken havada parçalanma olasılığı, yüzde olarak (0 = asla).
 option.immersive_aircraft.wildfireRadius=Blok olarak yangın boyutu: bir kazadan sonra ateşin ne kadar yayılacağı (0 = kapalı). Ağaçları, bitkileri, yünü ve ahşap yapıları yakar.
+option.immersive_aircraft.highAltitude=Soğuk ve seyrek hava: pilot kıyafeti giymezsen yüksekte donar ve oksijensiz kalırsın.

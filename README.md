@@ -21,6 +21,8 @@ Immersive Aircraft: Bedrock Port (Official) brings all seven vanilla-style aircr
 - [Fuel, repair and wear](#fuel-repair-and-wear)
 - [Weapons](#weapons)
 - [Upgrades](#upgrades)
+- [Stereo](#stereo)
+- [Flight gear](#flight-gear)
 - [Autopilot](#autopilot)
 - [Aircraft Finder](#aircraft-finder)
 - [Aerobatics](#aerobatics)
@@ -41,7 +43,7 @@ Immersive Aircraft: Bedrock Port (Official) brings all seven vanilla-style aircr
 
 ## Requirements and installation
 
-- **Latest version:** v1.5.2, the *Backpack Patch Update*.
+- **Latest version:** v1.5.2, the *Flight Gear Update*.
 - **Minecraft Bedrock 1.26.60 or newer.** The autopilots biome search uses Script API 2.11.0 which only came out in 1.26.60, so on older versions the scripts wont load at all.
 - Works on Windows, mobile, consoles & Realms. No experiments needed!
 - **Install:** open the `.mcaddon` file. Minecraft imports a behavior pack and a resource pack.
@@ -252,9 +254,45 @@ Install upgrades the same way as weapons, into the upgrade slots. Each upgrade o
 | External Cargo Hooks | Hook a mob or item hanging below the aircraft (see [Cargo](#cargo)). −15% speed while carrying |
 | Gunner Control Stations | Passengers get their own light machine gun (the pilot can't use them). Uses gunpowder from the cargo |
 | Passenger Parachute System | Anyone who leaves the aircraft in the air floats down under a parachute |
-| Searchlight | Lights up the ground below the aircraft at night |
+| Searchlight | Shines an adjustable beam at the ground |
+| Stereo | Plays music discs and mixtapes while you fly (see [Stereo](#stereo)) |
+| Smoke Canisters | Trails colored smoke in any of the 16 dye colors |
+| Crop Duster | Dusts bone meal from the cargo over crops on a low pass |
+| Camp Roll | Pitches a tiny camp (bed and campfire) next to your parked aircraft |
+| Emergency Canopy | Opens when the aircraft is about to break in the air, and it drifts down in one piece. Works once |
+| Tow Hook | Hauls a boat, minecart, mob or an empty aircraft |
+| Cabin Heater | Keeps the cold off everyone on board at high altitude |
+| Rope Ladder | Drops a ladder so someone below can grab on and get pulled up |
+| Fireworks Rack | Fires fireworks from the cargo off both wings, in time with other racks |
 
 The aircraft panel's *Upgrade summary* shows the combined effect of everything installed.
+
+## Stereo
+
+Put a Stereo in an upgrade slot, then use a music disc on the aircraft to add it (it goes into the cargo). Open the menu with your Aircraft Settings item.
+
+- **Volume:** everyone on board sets their own.
+- **Pilot lock:** only the pilot picks tracks, unless they turn it off.
+- **Biome radio:** picks a fitting disc whenever you fly into a new biome, like eerie ones over the deep dark or warm ones over the desert. You don't need any discs for it.
+- **Mixtape:** record up to 8 tracks from the discs you're carrying, plus background music, onto one item. You keep your discs.
+- **People on the ground** hear it like a jukebox as you fly past.
+- **Vinyl crackle** means your aircraft is badly damaged, so land and repair!
+
+## Flight gear
+
+The menus for these are in the Aircraft Settings item, under *Aircraft gear*.
+
+- **Searchlight:** a real lamp under the nose with a smooth beam. Change its brightness and radius, and use it in daytime too if you want.
+- **Hangar Logbook:** writes down the places you land, your longest trips and your rough landings.
+- **Parachute Cargo Crate:** use it while flying to drop up to 9 stacks of cargo under a little canopy. Hit the crate to get everything out.
+- **Flare Launcher:** fires a slow-falling flare that lights up the ground. Uses 1 gunpowder.
+- **Wing walking:** passengers on the Bamboo Hopper, airships and Warship can get up and walk around on top. Dismount to sit back down, or keep pushing at the edge to jump.
+- **Sonic boom:** use two boosters in a row in a steep dive.
+- **Frost and dust:** snow builds up on a parked aircraft in cold biomes and sand in deserts, and it blows off once you're flying fast.
+
+### High altitude
+
+Above about y 170 you start to freeze, and above y 215 the air gets too thin to breathe. Your screen frosts over and you slowly take damage. The **pilot suit** (helmet, jacket, trousers and boots) keeps you warm, and the helmet gives you oxygen. A Cabin Heater stops the cold but not the thin air. Turn all of this off with the *Cold and thin air at high altitude* world setting.
 
 ## Autopilot
 
@@ -466,6 +504,7 @@ You can change them before the world starts in *Settings → Behavior Packs → 
 | Crash explosions start fires | On |
 | Crash explosion size | 2.0 (0.0–10.0) |
 | Wildfire size after a crash (blocks) | 32 (0–64) |
+| Cold and thin air at high altitude | On |
 | Shot-down aircraft break apart in mid-air (% chance, 0 = never) | 40 (0–100) |
 | Crash damage to the pilot | 2.0 (0.0–20.0) |
 | Crashes never kill the pilot | Off |
@@ -541,7 +580,7 @@ All textures in this add-on have MERS & normal maps. With *Vibrant Visuals* on, 
 
 ## Troubleshooting
 
-- **Seeing stuff from an older version** (old messages, bugs I already fixed): Minecraft is running the old copy. Delete both Immersive Aircraft packs in *Settings → Storage* and import the new file. To check which version you have, select the pack in the world's *Behavior Packs* screen and press *Read More*: it should end with **v1.5.2 "Backpack Patch Update"**.
+- **Seeing stuff from an older version** (old messages, bugs I already fixed): Minecraft is running the old copy. Delete both Immersive Aircraft packs in *Settings → Storage* and import the new file. To check which version you have, select the pack in the world's *Behavior Packs* screen and press *Read More*: it should end with **v1.5.2 "Flight Gear Update"**.
 - **The recipes aren't in the recipe book:** update to v1.5.1. Before that, they only showed up after you picked up an iron ingot (and the External Cargo Hooks recipe didn't work at all).
 - **Backpacks open as a plain chest, or aircraft inventories look like a normal chest:** update to v1.5.2. Before that, this add-on and backpack add-ons like OTG Backpack changed the same chest screen, so only the pack higher in the list worked. Now both work in any order.
 - **You can't place any aircraft:** update Minecraft to 1.26.60 or newer, and make sure both packs are active in the world. On older versions the scripts don't load, so the aircraft items do nothing.

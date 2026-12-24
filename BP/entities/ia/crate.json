@@ -1,0 +1,82 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ia:crate",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "ia:canopy": {
+          "type": "bool",
+          "default": true,
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "ia:landed": {
+        "minecraft:physics": {
+          "has_gravity": true,
+          "has_collision": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "ia_crate",
+          "inanimate"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.9,
+        "height": 0.8
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": true
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:health": {
+        "value": 10,
+        "max": 10
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:fire_immune": {},
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": -1,
+        "breathes_water": true,
+        "breathes_air": true,
+        "breathes_lava": true,
+        "breathes_solids": true
+      },
+      "minecraft:inventory": {
+        "container_type": "container",
+        "inventory_size": 9
+      },
+      "minecraft:persistent": {}
+    },
+    "events": {
+      "ia:land": {
+        "add": {
+          "component_groups": [
+            "ia:landed"
+          ]
+        }
+      }
+    }
+  }
+}

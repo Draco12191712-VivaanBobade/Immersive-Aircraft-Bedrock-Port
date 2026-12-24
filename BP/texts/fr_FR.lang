@@ -1,5 +1,5 @@
 pack.name=§6§lAéronefs immersifs§r §c[BP]§r
-pack.description=§eDes aéronefs de style vanilla, personnalisables et améliorables, du biplan au dirigeable !§r\n\n§7Mod original par : §fConczin§r\n§7Portage Bedrock par : §bDraco12191712§r\n§7Licence : §fGPL v3§r\n§8v1.5.2 "Backpack Patch Update"
+pack.description=§eDes aéronefs de style vanilla, personnalisables et améliorables, du biplan au dirigeable !§r\n\n§7Mod original par : §fConczin§r\n§7Portage Bedrock par : §bDraco12191712§r\n§7Licence : §fGPL v3§r\n§8v1.5.2 "Flight Gear Update"
 ia.settings.damage=§6§lDégâts, crashs et armes
 ia.settings.flight=§6§lVol
 ia.settings.items=§6§lButin
@@ -56,3 +56,4 @@ option.immersive_aircraft.nosedives=Piqués : à court de carburant ou abattus, 
 ia.settings.note=Minecraft ne peut pas encore traduire le nom des options ci-dessous. Vous pouvez aussi modifier chaque option dans votre langue en jeu : objet « Réglages d'aéronef » → « Réglages du monde (opérateurs) ».
 option.immersive_aircraft.breakupChance=Probabilité en pourcentage qu'un aéronef abattu se disloque en plein vol pendant sa chute (0 = jamais).
 option.immersive_aircraft.wildfireRadius=Taille de l'incendie en blocs : distance de propagation du feu après un crash (0 = désactivé). Il brûle les arbres, les plantes, la laine et les constructions en bois.
+option.immersive_aircraft.highAltitude=Froid et air raréfié : en altitude, vous gelez et manquez d'oxygène sans tenue de pilote.

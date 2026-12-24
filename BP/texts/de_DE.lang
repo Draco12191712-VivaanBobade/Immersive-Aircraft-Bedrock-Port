@@ -1,5 +1,5 @@
 pack.name=§6§lImmersive Flugtechnologie§r §c[BP]§r
-pack.description=§eAnpassbare und aufrüstbare Fluggeräte im Vanilla-Stil, vom Doppeldecker bis zum Luftschiff!§r\n\n§7Original-Mod von: §fConczin§r\n§7Bedrock-Port von: §bDraco12191712§r\n§7Lizenz: §fGPL v3§r\n§8v1.5.2 "Backpack Patch Update"
+pack.description=§eAnpassbare und aufrüstbare Fluggeräte im Vanilla-Stil, vom Doppeldecker bis zum Luftschiff!§r\n\n§7Original-Mod von: §fConczin§r\n§7Bedrock-Port von: §bDraco12191712§r\n§7Lizenz: §fGPL v3§r\n§8v1.5.2 "Flight Gear Update"
 ia.settings.damage=§6§lSchaden, Abstürze und Waffen
 ia.settings.flight=§6§lFlug
 ia.settings.items=§6§lDrops
@@ -56,3 +56,4 @@ option.immersive_aircraft.nosedives=Sturzflüge: Ohne Treibstoff oder abgeschoss
 ia.settings.note=Minecraft kann die Namen der Optionen unten noch nicht übersetzen. Im Spiel kannst du jede Option auch in deiner Sprache ändern: Gegenstand „Fluggerät-Einstellungen" → „Welteinstellungen (Operatoren)".
 option.immersive_aircraft.breakupChance=Wahrscheinlichkeit in Prozent, dass ein abgeschossenes Fluggerät im Fallen in der Luft auseinanderbricht (0 = nie).
 option.immersive_aircraft.wildfireRadius=Größe des Waldbrands in Blöcken: wie weit sich das Feuer nach einem Absturz ausbreitet (0 = aus). Es verbrennt Bäume, Pflanzen, Wolle und Holzbauten.
+option.immersive_aircraft.highAltitude=Kälte und dünne Luft: Weit oben frierst du und dir geht der Sauerstoff aus, wenn du keine Pilotenkleidung trägst.

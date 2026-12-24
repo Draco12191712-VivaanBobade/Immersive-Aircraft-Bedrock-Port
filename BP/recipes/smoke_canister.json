@@ -1,0 +1,36 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ia:smoke_canister"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "RYB",
+      "III"
+    ],
+    "key": {
+      "R": {
+        "item": "minecraft:red_dye"
+      },
+      "Y": {
+        "item": "minecraft:yellow_dye"
+      },
+      "B": {
+        "item": "minecraft:blue_dye"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "result": {
+      "item": "ia:smoke_canister",
+      "count": 1
+    }
+  }
+}

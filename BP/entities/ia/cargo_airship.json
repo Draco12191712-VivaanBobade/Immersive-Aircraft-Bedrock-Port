@@ -78,6 +78,42 @@
           "default": 0.0,
           "client_sync": true
         },
+        "ia:beam": {
+          "type": "float",
+          "range": [
+            -1.0,
+            1.0
+          ],
+          "default": -1.0,
+          "client_sync": true
+        },
+        "ia:beam_l": {
+          "type": "float",
+          "range": [
+            0.0,
+            64.0
+          ],
+          "default": 1.0,
+          "client_sync": true
+        },
+        "ia:beam_r": {
+          "type": "float",
+          "range": [
+            0.0,
+            16.0
+          ],
+          "default": 1.0,
+          "client_sync": true
+        },
+        "ia:frost": {
+          "type": "int",
+          "range": [
+            -4,
+            4
+          ],
+          "default": 0,
+          "client_sync": true
+        },
         "ia:health": {
           "type": "float",
           "range": [

@@ -1,5 +1,5 @@
 pack.name=§6§lImmerzív légi járművek§r §c[BP]§r
-pack.description=§eVanilla stílusú, testreszabható és fejleszthető légi járművek a kétfedelűtől a léghajóig!§r\n\n§7Eredeti mod: §fConczin§r\n§7Bedrock port: §bDraco12191712§r\n§7Licenc: §fGPL v3§r\n§8v1.5.2 "Backpack Patch Update"
+pack.description=§eVanilla stílusú, testreszabható és fejleszthető légi járművek a kétfedelűtől a léghajóig!§r\n\n§7Eredeti mod: §fConczin§r\n§7Bedrock port: §bDraco12191712§r\n§7Licenc: §fGPL v3§r\n§8v1.5.2 "Flight Gear Update"
 ia.settings.damage=§6§lSérülés, lezuhanások és fegyverek
 ia.settings.flight=§6§lRepülés
 ia.settings.items=§6§lElejtett tárgyak
@@ -56,3 +56,4 @@ option.immersive_aircraft.nosedives=Zuhanórepülés: üzemanyag nélkül vagy l
 ia.settings.note=A Minecraft még nem tudja lefordítani az alábbi beállítások nevét. Minden beállítást a saját nyelveden is módosíthatsz a játékban: „Légi jármű beállítások" tárgy → „Világbeállítások (operátorok)".
 option.immersive_aircraft.breakupChance=Az esély százalékban, hogy egy lelőtt légijármű zuhanás közben a levegőben darabokra hullik (0 = soha).
 option.immersive_aircraft.wildfireRadius=Az erdőtűz mérete blokkban: milyen messzire terjed a tűz egy lezuhanás után (0 = ki). Elégeti a fákat, növényeket, gyapjút és faépítményeket.
+option.immersive_aircraft.highAltitude=Hideg és ritka levegő: magasan megfagysz és elfogy az oxigéned pilótafelszerelés nélkül.

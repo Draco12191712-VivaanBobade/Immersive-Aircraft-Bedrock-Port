@@ -1,5 +1,5 @@
 pack.name=§6§lWciągające Statki Powietrzne§r §c[BP]§r
-pack.description=§eZestaw statków powietrznych w stylu vanilla, z możliwością personalizacji i ulepszania, od dwupłatowców po sterowce!§r\n\n§7Oryginalny mod: §fConczin§r\n§7Port na Bedrock: §bDraco12191712§r\n§7Licencja: §fGPL v3§r\n§8v1.5.2 "Backpack Patch Update"
+pack.description=§eZestaw statków powietrznych w stylu vanilla, z możliwością personalizacji i ulepszania, od dwupłatowców po sterowce!§r\n\n§7Oryginalny mod: §fConczin§r\n§7Port na Bedrock: §bDraco12191712§r\n§7Licencja: §fGPL v3§r\n§8v1.5.2 "Flight Gear Update"
 ia.settings.damage=§6§lObrażenia, katastrofy i broń
 ia.settings.flight=§6§lLot
 ia.settings.items=§6§lUpuszczane przedmioty
@@ -56,3 +56,4 @@ option.immersive_aircraft.nosedives=Lot nurkowy: bez paliwa lub zestrzelone samo
 ia.settings.note=Minecraft nie potrafi jeszcze przetłumaczyć nazw opcji poniżej. Każdą opcję możesz też zmienić w swoim języku w grze: przedmiot „Ustawienia statków" → „Ustawienia świata (operatorzy)".
 option.immersive_aircraft.breakupChance=Szansa w procentach, że zestrzelony statek powietrzny rozpadnie się w powietrzu podczas spadania (0 = nigdy).
 option.immersive_aircraft.wildfireRadius=Rozmiar pożaru w blokach: jak daleko ogień rozprzestrzenia się po katastrofie (0 = wył.). Pali drzewa, rośliny, wełnę i drewniane budowle.
+option.immersive_aircraft.highAltitude=Zimno i rzadkie powietrze: wysoko zamarzasz i brakuje ci tlenu bez stroju pilota.

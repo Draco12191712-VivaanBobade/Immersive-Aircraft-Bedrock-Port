@@ -1,5 +1,5 @@
 pack.name=§6§lAviones Inmersivos§r §c[BP]§r
-pack.description=§e¡Un conjunto de aeronaves de estilo vanilla, personalizables y mejorables, desde biplanos hasta dirigibles!§r\n\n§7Mod original de: §fConczin§r\n§7Port a Bedrock de: §bDraco12191712§r\n§7Licencia: §fGPL v3§r\n§8v1.5.2 "Backpack Patch Update"
+pack.description=§e¡Un conjunto de aeronaves de estilo vanilla, personalizables y mejorables, desde biplanos hasta dirigibles!§r\n\n§7Mod original de: §fConczin§r\n§7Port a Bedrock de: §bDraco12191712§r\n§7Licencia: §fGPL v3§r\n§8v1.5.2 "Flight Gear Update"
 ia.settings.damage=§6§lDaño, accidentes y armas
 ia.settings.flight=§6§lVuelo
 ia.settings.items=§6§lObjetos soltados
@@ -56,3 +56,4 @@ option.immersive_aircraft.nosedives=Picados: sin combustible o derribados, los a
 ia.settings.note=Minecraft aún no puede traducir los nombres de las opciones de abajo. También puedes cambiar cada opción en tu idioma dentro del juego: objeto «Ajustes de aeronave» → «Ajustes del mundo (operadores)».
 option.immersive_aircraft.breakupChance=Probabilidad en porcentaje de que una aeronave derribada se desintegre en el aire mientras cae (0 = nunca).
 option.immersive_aircraft.wildfireRadius=Tamaño del incendio en bloques: hasta dónde se propaga el fuego tras un accidente (0 = desactivado). Quema árboles, plantas, lana y construcciones de madera.
+option.immersive_aircraft.highAltitude=Frío y aire escaso: a gran altura te congelas y te falta oxígeno si no llevas equipo de piloto.

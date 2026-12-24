@@ -1,5 +1,5 @@
 pack.name=§6§l몰입형 항공기§r §c[BP]§r
-pack.description=§e복엽기부터 비행선까지, 바닐라 스타일로 꾸미고 업그레이드할 수 있는 항공기 모음!§r\n\n§7원작 모드: §fConczin§r\n§7Bedrock 이식: §bDraco12191712§r\n§7라이선스: §fGPL v3§r\n§8v1.5.2 "Backpack Patch Update"
+pack.description=§e복엽기부터 비행선까지, 바닐라 스타일로 꾸미고 업그레이드할 수 있는 항공기 모음!§r\n\n§7원작 모드: §fConczin§r\n§7Bedrock 이식: §bDraco12191712§r\n§7라이선스: §fGPL v3§r\n§8v1.5.2 "Flight Gear Update"
 ia.settings.damage=§6§l피해, 추락 및 무기
 ia.settings.flight=§6§l비행
 ia.settings.items=§6§l드롭
@@ -56,3 +56,4 @@ option.immersive_aircraft.nosedives=급강하: 연료가 떨어지거나 격추�
 ia.settings.note=Minecraft는 아직 아래 옵션 이름을 번역할 수 없습니다. 모든 옵션은 게임 안에서도 내 언어로 바꿀 수 있습니다: "항공기 설정" 아이템 → "월드 설정(관리자)".
 option.immersive_aircraft.breakupChance=격추된 항공기가 추락 중 공중 분해될 확률(퍼센트, 0 = 안 함).
 option.immersive_aircraft.wildfireRadius=산불 크기(블록): 추락 후 불이 번지는 거리(0 = 끔). 나무, 식물, 양털, 목조 건물을 태웁니다.
+option.immersive_aircraft.highAltitude=추위와 희박한 공기: 높은 곳에서는 조종사 장비가 없으면 얼고 산소가 부족해집니다.

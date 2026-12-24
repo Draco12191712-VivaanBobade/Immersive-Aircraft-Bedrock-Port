@@ -1,5 +1,5 @@
 pack.name=§6§lVelivoli immersivi§r §c[BP]§r
-pack.description=§eUna serie di velivoli in stile vanilla, personalizzabili e potenziabili, dai biplani ai dirigibili!§r\n\n§7Mod originale di: §fConczin§r\n§7Port per Bedrock di: §bDraco12191712§r\n§7Licenza: §fGPL v3§r\n§8v1.5.2 "Backpack Patch Update"
+pack.description=§eUna serie di velivoli in stile vanilla, personalizzabili e potenziabili, dai biplani ai dirigibili!§r\n\n§7Mod originale di: §fConczin§r\n§7Port per Bedrock di: §bDraco12191712§r\n§7Licenza: §fGPL v3§r\n§8v1.5.2 "Flight Gear Update"
 ia.settings.damage=§6§lDanni, schianti e armi
 ia.settings.flight=§6§lVolo
 ia.settings.items=§6§lOggetti rilasciati
@@ -56,3 +56,4 @@ option.immersive_aircraft.nosedives=Picchiate: senza carburante o abbattuti, gli
 ia.settings.note=Minecraft non può ancora tradurre i nomi delle opzioni qui sotto. Puoi anche modificare ogni opzione nella tua lingua nel gioco: oggetto "Impostazioni dei velivoli" → "Impostazioni del mondo (operatori)".
 option.immersive_aircraft.breakupChance=Probabilità in percentuale che un velivolo abbattuto si disintegri in volo mentre precipita (0 = mai).
 option.immersive_aircraft.wildfireRadius=Dimensione dell'incendio in blocchi: quanto si propaga il fuoco dopo uno schianto (0 = disattivato). Brucia alberi, piante, lana e costruzioni in legno.
+option.immersive_aircraft.highAltitude=Freddo e aria rarefatta: in alta quota congeli e resti senza ossigeno se non indossi l'equipaggiamento da pilota.

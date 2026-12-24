@@ -26,7 +26,7 @@ var w = mc.world,
   MessageFormData = mui.MessageFormData;
 var VER = {
   v: "1.5.2",
-  n: "Backpack Patch Update",
+  n: "Flight Gear Update",
 };
 var UIT = {
   biplane: "Biplane",
@@ -1874,6 +1874,33 @@ var UPG = {
   "ia:searchlight": {
     searchlight: 1.0,
   },
+  "ia:stereo": {
+    stereo: 1.0,
+  },
+  "ia:smoke_canister": {
+    smokes: 1.0,
+  },
+  "ia:crop_duster": {
+    duster: 1.0,
+  },
+  "ia:camp_roll": {
+    camp: 1.0,
+  },
+  "ia:emergency_canopy": {
+    canopy: 1.0,
+  },
+  "ia:tow_hook": {
+    towHook: 1.0,
+  },
+  "ia:cabin_heater": {
+    heater: 1.0,
+  },
+  "ia:rope_ladder": {
+    ladder: 1.0,
+  },
+  "ia:firework_rack": {
+    fireworks: 1.0,
+  },
   "ia:steel_boiler": {
     engineSpeed: 0.2,
     fuel: 0.5,
@@ -1927,6 +1954,15 @@ var SPOS = {
   cargoHooks: true,
   parachutes: true,
   searchlight: true,
+  stereo: true,
+  smokes: true,
+  duster: true,
+  camp: true,
+  canopy: true,
+  towHook: true,
+  heater: true,
+  ladder: true,
+  fireworks: true,
 };
 var WPI = {
   "ia:rotary_cannon": {
@@ -2289,6 +2325,7 @@ var CFD = {
   nosedives: true,
   breakupChance: 40,
   wildfireRadius: 32,
+  highAltitude: true,
   fuelList: {
     "minecraft:blaze_powder": 1200,
   },
@@ -2456,6 +2493,7 @@ var CB = [
   "flightCameraEffects",
   "allowPvp",
   "nosedives",
+  "highAltitude",
   "airshipCruise",
   "autoFire",
   "heavyWeaponsBreakBlocks",
@@ -2526,6 +2564,7 @@ var OPT = [
   "autoFire",
   "allowPvp",
   "nosedives",
+  "highAltitude",
   "collisionDamageMultiplier",
   "rotaryCannonDamage",
   "heavyCrossBowVelocity",
@@ -4020,12 +4059,23 @@ function gcs(e, s, p) {
 function hkt(e, s) {
   if (!s.hk) return;
   var x = w.getEntity(s.hk);
-  if (!x || !x.isValid || !(s.u.cargoHooks > 1.5)) {
+  if (!x || !x.isValid || !(s.u.cargoHooks > 1.5 || s.u.towHook > 1.5)) {
     s.hk = null;
     return;
   }
   var l = e.location;
   try {
+    if (isA(x)) {
+      var xs = gs(x);
+      if (rdr(x).length || xs.hk) {
+        s.hk = null;
+        return;
+      }
+      xs.vx = xs.vy = xs.vz = 0;
+      xs.yaw = s.yaw;
+      x.teleport(v3(l.x, l.y - 2.5 - xs.d.size[1], l.z), { dimension: e.dimension, keepVelocity: false });
+      return;
+    }
     x.teleport(v3(l.x, l.y - 3.2, l.z), { dimension: e.dimension, keepVelocity: false });
   } catch (z) { }
 }
@@ -4038,12 +4088,17 @@ function hko(e, s, p) {
   var l = e.location,
     best = null,
     bd = 1e9;
-  for (var x of e.dimension.getEntities({ location: v3(l.x, l.y - 3, l.z), maxDistance: 6 })) {
-    if (x.id == e.id || isP(x) || isA(x) || x.typeId.startsWith("ia:")) continue;
+  var tw = hs2(s, "towHook");
+  for (var x of e.dimension.getEntities({ location: v3(l.x, l.y - 3, l.z), maxDistance: tw ? 9 : 6 })) {
+    if (x.id == e.id || isP(x)) continue;
+    if (isA(x)) {
+      if (!tw || rdr(x).length || blk(p, x) || gs(x).hk) continue;
+    } else if (x.typeId.startsWith("ia:")) continue;
+    if (!hs2(s, "cargoHooks") && (x.typeId == "minecraft:item" || x.typeId == "minecraft:xp_orb")) continue;
     var ro = rdo(x);
     if (ro) continue;
     var dd = ln(ad(x.location, sc(l, -1)));
-    if (x.location.y < l.y && dd < bd) {
+    if ((tw || x.location.y < l.y) && dd < bd) {
       bd = dd;
       best = x;
     }
@@ -4068,38 +4123,6 @@ function lbp() {
     }
   }
   return LB;
-}
-function slt(e, s, rs) {
-  var on = s.u.searchlight > 1.5 && rs.length > 0 && (w.getTimeOfDay() > 12600 && w.getTimeOfDay() < 23400),
-    pos = null;
-  if (on) {
-    try {
-      var h = e.dimension.getBlockFromRay(e.location, v3(0, -1, 0), { maxDistance: 48, includeLiquidBlocks: true });
-      if (h) pos = v3(h.block.location.x, h.block.location.y + 1, h.block.location.z);
-    } catch (x) { }
-  }
-  var k = pos ? pos.x + "," + pos.y + "," + pos.z : null;
-  if (k == s.slk) return;
-  slo(e.dimension, s);
-  if (!pos || !lbp()) return;
-  var b = gbl(e.dimension, pos);
-  if (b && b.isAir) {
-    try {
-      b.setPermutation(LB);
-      s.slk = k;
-      s.sld = e.dimension.id;
-    } catch (x) { }
-  }
-}
-function slo(dm, s) {
-  if (!s.slk) return;
-  var p = s.slk.split(",").map(Number),
-    d = w.getDimension(s.sld || dm.id),
-    b = gbl(d, v3(p[0], p[1], p[2]));
-  try {
-    if (b && b.typeId.indexOf("light_block") >= 0) b.setType("minecraft:air");
-  } catch (x) { }
-  s.slk = null;
 }
 function wst(e, s, rs) {
   s.tcd -= 0.05;
@@ -4423,6 +4446,8 @@ function apd(e, s, a, fo) {
     h = s.hp - a,
     pi = rdr(e)[0];
   if (h < 1e-6) h = 0;
+  if (s.cp && !e.isOnGround && !e.isInWater) return;
+  if (h <= 0 && hs2(s, "canopy") && !e.isOnGround && !e.isInWater && agl(e, 6) > 4) return cpo(e, s);
   if (
     h <= 0 &&
     s.dv != 2 &&
@@ -5351,6 +5376,10 @@ function hcn(e, s) {
   return inv(h);
 }
 function rmv(e, s) {
+  if (s.cpe && s.cpe.isValid) s.cpe.remove();
+  if (s.lde && s.lde.isValid) s.lde.remove();
+  var cm0 = cmf(e.id);
+  if (cm0) cmr(cm0);
   if (s.he && s.he.isValid) s.he.remove();
   slo(e.dimension, s);
   w.setDynamicProperty("ia:l:" + e.id, undefined);
@@ -6100,7 +6129,7 @@ function tk(e, s) {
   }
   if (s.k == "warship") wst(e, s, rs);
   hkt(e, s);
-  if (T % 5 == 0 && (s.u.searchlight > 1.5 || s.slk)) slt(e, s, rs);
+  if (T % 2 == 0 && (s.u.searchlight > 1.5 || s.slk || s.pc["ia:beam"] >= 0)) slt(e, s, rs);
   if (hsz(e, s) && T % 5 == 0) {
     hcn(e, s);
     var hh = s.he;
@@ -6264,9 +6293,1195 @@ function hud(e, s, p) {
     p.onScreenDisplay.setActionBar({ rawtext: rt });
   }
 }
+var DSC = {"11": 71, "13": 178, "5": 178, "blocks": 345, "bounce": 234, "cat": 185, "chirp": 185, "creator": 176, "creator_music_box": 73, "far": 174, "flurry": 180, "lava_chicken": 134, "mall": 197, "mellohi": 96, "otherside": 195, "pigstep": 149, "precipice": 299, "relic": 218, "stal": 150, "strad": 188, "tears": 175, "wait": 238, "ward": 251};
+var BGM = { "music.game": "dimension.dimensionName0", "music.game.nether": "dimension.dimensionName1", "music.game.end": "dimension.dimensionName2", "music.game.creative": "gameMode.creative", "music.game.water": "tile.water.name" };
+var RAD = [
+  [/deep_dark/, ["13", "11", "5"]],
+  [/hell|crimson|warped|soulsand|basalt/, ["pigstep", "stal", "ward"]],
+  [/the_end/, ["tears", "13", "relic"]],
+  [/desert|mesa|savanna/, ["far", "blocks", "lava_chicken", "bounce"]],
+  [/ocean|river|beach/, ["otherside", "wait", "mellohi"]],
+  [/ice|frozen|snow|cold|:grove|peaks|slopes|extreme/, ["flurry", "strad", "creator_music_box"]],
+  [/jungle|swamp|lush|mushroom/, ["chirp", "relic", "cat"]],
+  [/roofed|pale|dripstone|sulfur/, ["ward", "stal", "11"]],
+  [/forest|taiga|cherry|birch/, ["mall", "precipice", "cat"]],
+  [/./, ["cat", "blocks", "creator", "otherside"]],
+];
+var SQN = 0;
+function dsk(it) {
+  if (!it) return [];
+  if (it.typeId == "ia:mixtape") {
+    try {
+      return JSON.parse(it.getDynamicProperty("ia:tp") || "[]");
+    } catch (x) {
+      return [];
+    }
+  }
+  var k = it.typeId.slice(21);
+  return it.typeId.indexOf("minecraft:music_disc_") == 0 && DSC[k] ? ["record." + k] : [];
+}
+function msc(it) {
+  return dsk(it).length > 0;
+}
+function sto(s) {
+  return !!s && s.u.stereo > 1.5;
+}
+function tln(t) {
+  return BGM[t] ? { rawtext: [{ translate: "ia.st.bg" }, { text: ": " }, { translate: BGM[t] }] } : { translate: "item.record_" + t.slice(7) + ".desc" };
+}
+function srg(e, s) {
+  if (!s.sr) s.sr = { m: e.getDynamicProperty("ia:sm") || 0, t: null, u: 0, n: 0, g: -1, h: -1, c: 0 };
+  return s.sr;
+}
+function stl(e, s) {
+  var c = inv(e),
+    o = [];
+  if (c)
+    for (var i of s.d.slots.inventory || []) {
+      if (i >= c.size) break;
+      for (var t of dsk(c.getItem(i))) if (o.indexOf(t) < 0) o.push(t);
+    }
+  return o;
+}
+function spl(e, p) {
+  var r = rdr(e)[0];
+  return (!!r && r.id == p.id) || e.getDynamicProperty("ia:sk") === false;
+}
+function smd(e, s, m) {
+  var r = srg(e, s);
+  r.m = m;
+  r.g = r.h = -1;
+  e.setDynamicProperty("ia:sm", m);
+  if (!m) r.t = null;
+}
+function sny(e, s, t) {
+  var r = srg(e, s);
+  r.t = t;
+  r.u = T + (BGM[t] ? 240 : DSC[t.slice(7)] || 180) * 20;
+  r.n = ++SQN;
+  for (var p of rdr(e)) if (isP(p)) say(p, { rawtext: [{ text: "§d" }, { translate: "ia.st.now" }, { text: ": §f" }, tln(t)] });
+}
+function srb(e) {
+  var l = e.location,
+    b = "";
+  try {
+    b = bid(e.dimension.getBiome(l));
+    if (e.dimension.id == "minecraft:overworld" && /deep_dark/.test(bid(e.dimension.getBiome(v3(l.x, -45, l.z))))) b = "deep_dark";
+  } catch (x) { }
+  if (!b) return -1;
+  return RAD.findIndex(function (x) {
+    return x[0].test(b);
+  });
+}
+function snx(e, s) {
+  var r = srg(e, s),
+    l;
+  if (r.m == 2) {
+    if (r.g < 0) return;
+    l = RAD[r.g][1].map(function (x) {
+      return "record." + x;
+    });
+    if (l.length > 1)
+      l = l.filter(function (x) {
+        return x != r.t;
+      });
+    return sny(e, s, l[Math.floor(Math.random() * l.length)]);
+  }
+  l = stl(e, s);
+  if (!l.length) return smd(e, s, 0);
+  sny(e, s, l[(l.indexOf(r.t) + 1) % l.length]);
+}
+function tst(e, s) {
+  if (!sto(s)) {
+    if (s.sr) s.sr = null;
+    return;
+  }
+  var r = srg(e, s);
+  if (!r.m || !rdr(e).some(isP)) return;
+  if (r.m == 2 && T % 20 == 0) {
+    var g = srb(e);
+    if (g >= 0 && g != r.g) {
+      r.c = g == r.h ? r.c + 1 : 1;
+      r.h = g;
+      if (r.c >= 4 || r.g < 0) {
+        r.g = g;
+        r.c = 0;
+        return snx(e, s);
+      }
+    } else r.c = 0;
+  }
+  if (T >= r.u) snx(e, s);
+}
+function svl(p) {
+  var v = p.getDynamicProperty("ia:sv0");
+  return typeof v == "number" ? v : 70;
+}
+function tsp(p, q, r) {
+  var s = r && isA(r) ? gs(r) : null,
+    a = s && sto(s) && s.sr && s.sr.m && s.sr.t ? s.sr : null;
+  if (!a) {
+    if (q.sn) {
+      q.sn = 0;
+      p.stopMusic();
+    }
+    return;
+  }
+  var v = svl(p) / 100;
+  if (q.sn != a.n) {
+    q.sn = a.n;
+    p.playMusic(a.t, { volume: v, fade: 0.5, loop: false });
+  }
+  if (s.hp < 0.35 && T % 40 == 0 && v > 0)
+    p.playSound("ia.stereo_crackle", { volume: v * (0.25 + (0.35 - s.hp) * 2), pitch: 0.95 + Math.random() * 0.1 });
+}
+function sin(e, s, p) {
+  var pc = p.getComponent("minecraft:inventory").container,
+    sl = p.selectedSlotIndex,
+    it = pc.getItem(sl),
+    c = inv(e),
+    ts = dsk(it);
+  if (!ts.length || !c) return;
+  var i = (s.d.slots.inventory || []).find(function (x) {
+    return x < c.size && !c.getItem(x);
+  });
+  if (i === undefined) return say(p, { translate: "ia.st.full" });
+  c.setItem(i, it);
+  pc.setItem(sl);
+  e.dimension.playSound("random.click", e.location, { volume: 0.6, pitch: 1.4 });
+  if (!rdr(e).length || spl(e, p)) {
+    smd(e, s, 1);
+    sny(e, s, ts[0]);
+  }
+  say(p, { rawtext: [{ text: "§d" }, tln(ts[0])] });
+}
+function stm(p, e) {
+  if (!e || !e.isValid) return;
+  var s = gs(e),
+    r = srg(e, s),
+    pl = rdr(e)[0],
+    me = !!pl && pl.id == p.id,
+    ok = spl(e, p),
+    f = new ActionFormData(),
+    a = [],
+    b = [];
+  if (r.m && r.t) b.push({ text: "§6" }, { translate: "ia.st.now" }, { text: ": §f" }, tln(r.t), { text: "\n" });
+  if (r.m == 2) b.push({ text: "§a" }, { translate: "ia.st.radio" }, { text: "\n" });
+  if (!ok) b.push({ text: "§c" }, { translate: "ia.st.pilot" });
+  else if (!stl(e, s).length) b.push({ text: "§7" }, { translate: "ia.st.empty" });
+  f.title({ translate: "item.ia:stereo" });
+  f.body({ rawtext: b.length ? b : [{ text: "" }] });
+  function bt(k, t) {
+    f.button(t);
+    a.push(k);
+  }
+  if (ok) {
+    if (stl(e, s).length) bt("p", { translate: "ia.st.pick" });
+    if (r.m) bt("n", { translate: "ia.st.next" });
+    if (r.m != 2) bt("r", { translate: "ia.st.radio" });
+    if (r.m) bt("o", { translate: "ia.st.stop" });
+  }
+  bt("v", { rawtext: [{ translate: "ia.st.volume" }, { text: ": §2" + svl(p) + "%" }] });
+  if (me) bt("k", { translate: e.getDynamicProperty("ia:sk") === false ? "ia.st.lock_off" : "ia.st.lock_on" });
+  bt("x", { translate: "ia.panel.close" });
+  shw(f, p, function (z) {
+    if (z.canceled || z.selection === undefined || !e.isValid || !sto(s)) return;
+    var x = a[z.selection];
+    if (x == "v") return svm(p, e);
+    if (x == "k") {
+      e.setDynamicProperty("ia:sk", e.getDynamicProperty("ia:sk") === false);
+      return stm(p, e);
+    }
+    if (x == "x" || !spl(e, p)) return;
+    if (x == "p") return spk(p, e, s);
+    if (x == "n") snx(e, s);
+    else if (x == "o") smd(e, s, 0);
+    else if (x == "r") {
+      smd(e, s, 2);
+      r.g = srb(e);
+      snx(e, s);
+    }
+  });
+}
+function spk(p, e, s) {
+  var l = stl(e, s),
+    f = new ActionFormData();
+  f.title({ translate: "ia.st.pick" });
+  for (var t of l) f.button({ rawtext: [{ text: s.sr && s.sr.m && s.sr.t == t ? "§2> " : "" }, tln(t)] });
+  shw(f, p, function (z) {
+    if (z.canceled || z.selection === undefined || !e.isValid || !sto(s) || !spl(e, p)) return;
+    smd(e, s, 1);
+    sny(e, s, l[z.selection]);
+  });
+}
+function svm(p, e) {
+  var f = new ModalFormData();
+  f.title({ translate: "ia.st.volume" });
+  f.slider({ translate: "ia.st.volume" }, 0, 100, { valueStep: 5, defaultValue: svl(p) });
+  shw(f, p, function (z) {
+    if (z.canceled || !z.formValues) return;
+    var v = cl(Math.round(+z.formValues[0] || 0), 0, 100);
+    if (v == svl(p)) return;
+    p.setDynamicProperty("ia:sv0", v);
+    pst(p).sn = -1;
+  });
+}
+function mxt(p) {
+  var pc = p.getComponent("minecraft:inventory").container,
+    sl = p.selectedSlotIndex,
+    it = pc.getItem(sl);
+  if (!it || it.typeId != "ia:mixtape") return;
+  var on = dsk(it),
+    l = on.slice();
+  for (var i = 0; i < pc.size; i++) {
+    var y = pc.getItem(i);
+    if (y && y.typeId != "ia:mixtape") for (var t of dsk(y)) if (l.indexOf(t) < 0) l.push(t);
+  }
+  for (var g in BGM) if (l.indexOf(g) < 0) l.push(g);
+  var f = new ModalFormData();
+  f.title({ translate: "item.ia:mixtape" });
+  f.textField({ translate: "ia.st.tape_name" }, "Mix", { defaultValue: it.nameTag || "" });
+  for (var u of l) f.toggle(tln(u), { defaultValue: on.indexOf(u) >= 0 });
+  shw(f, p, function (z) {
+    if (z.canceled || !z.formValues) return;
+    var x = pc.getItem(sl);
+    if (!x || x.typeId != "ia:mixtape") return;
+    var o = l.filter(function (_, j) {
+      return z.formValues[j + 1];
+    }).slice(0, 8);
+    x.setDynamicProperty("ia:tp", JSON.stringify(o));
+    x.nameTag = String(z.formValues[0] || "").slice(0, 40) || undefined;
+    lor(x);
+    pc.setItem(sl, x);
+    say(p, { translate: "ia.st.saved" });
+  });
+}
+var CRL = [], FLR = [], CNP = [], WLK = [], FWK = [], LAD = [];
+var DCK = { bamboo_hopper: [1.7, 6.2, 0, 1], warship: [7.2, 1.8, -5, 5], cargo_airship: [3.4, 0.8, -1, 1], airship: [3.25, 0.8, -1, 1] };
+var LMP = { biplane: [2, 20], gyrodyne: [1, 44], quadrocopter: [1, 12], bamboo_hopper: [0.5, 50], airship: [1, 28], cargo_airship: [2, 28], warship: [1, 44] };
+var DCN = Object.keys(DC);
+var CRP = /^minecraft:(wheat|carrots|potatoes|beetroot|melon_stem|pumpkin_stem)$/;
+var PGR = { Head: "ia:pilot_helmet", Chest: "ia:pilot_jacket", Legs: "ia:pilot_trousers", Feet: "ia:pilot_boots" };
+var COLD = ["§c§o§l§1§r", "§c§o§l§2§r"];
+function hs2(s, k) {
+  return !!s && s.u[k] > 1.5;
+}
+function cmp(c) {
+  var m = new MolangVariableMap();
+  m.setColorRGB("variable.color", { red: ((c >> 16) & 255) / 255, green: ((c >> 8) & 255) / 255, blue: (c & 255) / 255 });
+  return m;
+}
+function dsm2(dm, l, c, sz, lf) {
+  var m = cmp(c);
+  m.setFloat("variable.size", sz);
+  m.setFloat("variable.life", lf);
+  spt(dm, "ia:dye_smoke", l, m);
+}
+function dcn(k) {
+  return { translate: "item.fireworksCharge." + (k == "light_blue" ? "lightBlue" : k == "light_gray" ? "silver" : k) };
+}
+function tkc(e, s, id, n) {
+  var c = inv(e);
+  if (!c) return false;
+  for (var i of s.d.slots.inventory || []) {
+    if (i >= c.size) break;
+    var it = c.getItem(i);
+    if (!it || it.typeId != id) continue;
+    if (it.amount > n) {
+      it.amount -= n;
+      c.setItem(i, it);
+    } else c.setItem(i);
+    return true;
+  }
+  return false;
+}
+function agl(e, m) {
+  try {
+    var h = e.dimension.getBlockFromRay(e.location, v3(0, -1, 0), { maxDistance: m, includeLiquidBlocks: true });
+    return h ? e.location.y - h.block.location.y - 1 : 999;
+  } catch (x) {
+    return 999;
+  }
+}
+function lit(dm, p, n) {
+  var b = gbl(dm, p);
+  if (!b || !b.isAir) return null;
+  try {
+    b.setType("minecraft:light_block_" + n);
+    return [dm.id, b.location.x, b.location.y, b.location.z];
+  } catch (x) {
+    return null;
+  }
+}
+function unl(a) {
+  for (var x of a || []) {
+    var b = gbl(w.getDimension(x[0]), v3(x[1], x[2], x[3]));
+    if (b && b.typeId.indexOf("light_block") >= 0) b.setType("minecraft:air");
+  }
+}
+function slo(dm, s) {
+  unl(s.slk);
+  s.slk = null;
+  s.slp = null;
+}
+function slt(e, s, rs) {
+  var has = s.u.searchlight > 1.5,
+    I = cl(+(e.getDynamicProperty("ia:bi") ?? 80), 5, 100) / 100,
+    R = cl(+(e.getDynamicProperty("ia:br") ?? 5), 2, 14),
+    tm = w.getTimeOfDay(),
+    on = has && rs.length > 0 && (e.getDynamicProperty("ia:bd") === true || (tm > 12600 && tm < 23400)),
+    M2 = rmx(s),
+    dn = mv(M2, v3(0, -1, 0)),
+    q = LMP[s.k] || [1, 16],
+    h = null,
+    len = 48;
+  if (dn.y > -0.35) on = false;
+  if (on) {
+    var o = ad(e.location, mv(M2, v3(0, q[0] / 16, q[1] / 16)));
+    try {
+      h = e.dimension.getBlockFromRay(o, dn, { maxDistance: 48, includeLiquidBlocks: true });
+    } catch (x) { }
+    if (h) {
+      len = Math.max(0.5, (o.y - h.block.location.y - 1) / -dn.y);
+      var g = ad(o, sc(dn, len));
+      var m = new MolangVariableMap();
+      m.setFloat("variable.r", R);
+      m.setFloat("variable.i", I);
+      spt(e.dimension, "ia:light_pool", v3(g.x, g.y + 0.06, g.z), m);
+      if (!s.slp || ln(ad(s.slp, sc(g, -1))) > 1 || s.sli != I + R) {
+        var old = s.slk,
+          n = Math.round(6 + 9 * I),
+          a = [];
+        unl(old);
+        var pt = [[0, 0, n]];
+        if (R > 3) for (var k = 0; k < 6; k++) pt.push([Math.cos(k * 1.047) * R * 0.6, Math.sin(k * 1.047) * R * 0.6, Math.max(1, n - 4)]);
+        for (var t of pt) {
+          var y = lit(e.dimension, v3(g.x + t[0], Math.floor(g.y + 0.1), g.z + t[1]), t[2]);
+          if (y) a.push(y);
+        }
+        s.slk = a;
+        s.slp = g;
+        s.sli = I + R;
+      }
+    }
+  }
+  if (!h && s.slk) slo(e.dimension, s);
+  spp(e, s, "ia:beam", on ? I : has ? 0 : -1);
+  if (on) {
+    spp(e, s, "ia:beam_l", cl(len, 0.5, 48) + 0);
+    spp(e, s, "ia:beam_r", R + 0);
+  }
+}
+function gvl(v) {
+  return v3(v.x * 0.97, v.y, v.z * 0.97);
+}
+function mvl(e, v) {
+  var c = e.getVelocity();
+  e.applyImpulse(v3(v.x - c.x, v.y - c.y, v.z - c.z));
+}
+function shc(p, k) {
+  if (p.getGameMode() == GameMode.Creative) return true;
+  var c = p.getComponent("minecraft:inventory").container;
+  for (var i = 0; i < c.size; i++) {
+    var it = c.getItem(i);
+    if (it && it.typeId == k) {
+      if (it.amount > 1) {
+        it.amount--;
+        c.setItem(i, it);
+      } else c.setItem(i);
+      return true;
+    }
+  }
+  return false;
+}
+function flf(p) {
+  if (!shc(p, "minecraft:gunpowder")) return say(p, { translate: "ia.fl.ammo" });
+  var d = p.getViewDirection(),
+    r = rdo(p),
+    v = r && isA(r) ? sv(gs(r)) : v3(0, 0, 0),
+    l = ad(p.getHeadLocation(), sc(d, 1.5)),
+    e;
+  try {
+    e = p.dimension.spawnEntity("ia:flare", l);
+  } catch (x) {
+    return;
+  }
+  p.dimension.playSound("firework.launch", l, { volume: 1.5, pitch: 0.8 });
+  FLR.push({ e: e, l: l, v: ad(sc(d, 1.4), v), t: 0, k: [], g: null });
+}
+function tfl() {
+  if (T % 100 == 0) {
+    var z0 = w.getDynamicProperty("ia:fk");
+    if (z0 && !FLR.length) {
+      unl(JSON.parse(z0));
+      w.setDynamicProperty("ia:fk", undefined);
+    }
+    for (var dn of ["overworld", "nether", "the_end"])
+      for (var o of w.getDimension(dn).getEntities({ families: ["ia_flare"] }))
+        if (!FLR.some(function (f) { return f.e.id == o.id; })) o.remove();
+  }
+  for (var i = FLR.length - 1; i >= 0; i--) {
+    var f = FLR[i];
+    if (!f.e.isValid || ++f.t > 1100) {
+      unl(f.k);
+      if (f.e.isValid) f.e.remove();
+      FLR.splice(i, 1);
+      if (!FLR.length) w.setDynamicProperty("ia:fk", undefined);
+      continue;
+    }
+    var dm = f.e.dimension;
+    if (!f.r) {
+      f.v = v3(f.v.x * 0.96, f.v.y > 0 ? f.v.y - 0.045 : Math.max(f.v.y - 0.01, -0.07), f.v.z * 0.96);
+      var nx = ad(f.l, f.v),
+        b = gbl(dm, nx);
+      if (b && !b.isAir && b.typeId.indexOf("light_block") < 0 && !pas(b.typeId)) f.r = true;
+      else {
+        f.l = nx;
+        f.e.teleport(nx);
+      }
+    }
+    if (f.t % 2 == 0) {
+      spt(dm, "ia:flare_glow", f.l);
+      if (f.t % 6 == 0) dsm2(dm, v3(f.l.x, f.l.y + 0.4, f.l.z), 16747136, 0.25, 5);
+    }
+    if (f.t % 10 == 0 && (!f.g || ln(ad(f.g, sc(f.l, -1))) > 2.5)) {
+      f.g = f.l;
+      unl(f.k);
+      f.k = [];
+      for (var q of [[0, 0], [9, 0], [-9, 0], [0, 9], [0, -9], [7, 7], [-7, -7], [7, -7], [-7, 7]]) {
+        var h = null;
+        try {
+          h = dm.getBlockFromRay(v3(f.l.x + q[0], f.l.y, f.l.z + q[1]), v3(0, -1, 0), { maxDistance: 64, includeLiquidBlocks: true });
+        } catch (x) { }
+        if (h) {
+          var a = lit(dm, v3(h.block.location.x, h.block.location.y + 1, h.block.location.z), 14);
+          if (a) f.k.push(a);
+        }
+      }
+      var c0 = lit(dm, f.l, 15);
+      if (c0) f.k.push(c0);
+      w.setDynamicProperty("ia:fk", JSON.stringify([].concat.apply([], FLR.map(function (z) { return z.k; }))));
+    }
+  }
+}
+function crm(p, e) {
+  var s = gs(e),
+    c = inv(e),
+    ix = [],
+    f = new ModalFormData();
+  if (!c) return;
+  for (var i of s.d.slots.inventory || []) if (i < c.size && c.getItem(i)) ix.push(i);
+  if (!ix.length) return say(p, { translate: "ia.cr.empty" });
+  if (blk(p, e)) return lkm(p, e);
+  ix = ix.slice(0, 40);
+  f.title({ translate: "ia.cr.title" });
+  for (var j of ix) {
+    var t = c.getItem(j);
+    f.toggle({ rawtext: [{ translate: t.localizationKey }, { text: " x" + t.amount }] }, { defaultValue: false });
+  }
+  var was = ix.map(function (j) { return c.getItem(j).typeId; });
+  shw(f, p, function (r) {
+    if (r.canceled || !r.formValues || !e.isValid || !p.isValid || (rdo(p) || {}).id != e.id) return;
+    var g = ix.filter(function (j, n) {
+      var y = c.getItem(j);
+      return r.formValues[n] && y && y.typeId == was[n];
+    }).slice(0, 9);
+    if (!g.length) return;
+    var l = e.location,
+      x;
+    try {
+      x = e.dimension.spawnEntity("ia:crate", v3(l.x, l.y - 1.6, l.z));
+    } catch (z) {
+      return;
+    }
+    var xc = x.getComponent("minecraft:inventory").container;
+    if (!shc(p, "ia:cargo_crate")) return x.remove();
+    g.forEach(function (j, n) {
+      xc.setItem(n, c.getItem(j));
+      c.setItem(j);
+    });
+    var v = sv(s);
+    CRL.push({ e: x, v: v3(v.x * 0.8, -0.1, v.z * 0.8), t: 0 });
+    e.dimension.playSound("armor.equip_leather", l, { volume: 1.5 });
+    say(p, { translate: "ia.cr.dropped" });
+  });
+}
+function tcr() {
+  if (T % 40 == 0)
+    for (var dn of ["overworld", "nether", "the_end"])
+      for (var o of w.getDimension(dn).getEntities({ families: ["ia_crate"] }))
+        if (o.getProperty("ia:canopy") && !CRL.some(function (f) { return f.e.id == o.id; })) CRL.push({ e: o, v: v3(0, -0.12, 0), t: 9 });
+  for (var i = CRL.length - 1; i >= 0; i--) {
+    var c = CRL[i];
+    if (!c.e.isValid) {
+      CRL.splice(i, 1);
+      continue;
+    }
+    c.t++;
+    if (c.t > 8 && (c.e.isOnGround || c.e.isInWater)) {
+      c.e.setProperty("ia:canopy", false);
+      c.e.triggerEvent("ia:land");
+      c.e.dimension.playSound("armor.equip_leather", c.e.location);
+      CRL.splice(i, 1);
+      continue;
+    }
+    c.v = v3(c.v.x * 0.96, Math.max(c.v.y - 0.01, -0.13), c.v.z * 0.96);
+    mvl(c.e, c.v);
+  }
+}
+function crb(x) {
+  var c = x.getComponent("minecraft:inventory").container,
+    l = x.location;
+  for (var i = 0; i < c.size; i++) {
+    var y = c.getItem(i);
+    if (y) {
+      c.setItem(i);
+      x.dimension.spawnItem(y, l);
+    }
+  }
+  x.dimension.spawnItem(new IS("ia:cargo_crate", 1), l);
+  x.dimension.playSound("dig.wood", l);
+  x.remove();
+}
+function cds(e, s) {
+  if (!s.cdo) return;
+  if (!hs2(s, "duster") || !rdr(e).length) {
+    s.cdo = false;
+    return;
+  }
+  var v = sv(s);
+  if (T % 4 || e.isOnGround || Math.hypot(v.x, v.z) < 0.05) return;
+  var h = agl(e, 14);
+  if (h > 13) return;
+  var a = Math.atan2(v.z, v.x) + Math.PI / 2,
+    l = e.location,
+    n = 0;
+  for (var i = -3; i <= 3; i++) {
+    var x = l.x + Math.cos(a) * i,
+      z = l.z + Math.sin(a) * i;
+    if (i % 3 == 0) dsm2(e.dimension, v3(x, l.y - 0.5, z), 15263976, 0.3, 1.5);
+    for (var y = 0; y < 15; y++) {
+      var b = gbl(e.dimension, v3(x, l.y - y, z));
+      if (!b || b.isAir) continue;
+      if (CRP.test(b.typeId)) {
+        var g = b.permutation.getState("growth");
+        if (typeof g == "number" && g < 7) {
+          if (s.cdn > 0) s.cdn--;
+          else if (tkc(e, s, "minecraft:bone_meal", 1)) s.cdn = 5;
+          else {
+            s.cdo = false;
+            for (var p of rdr(e)) if (isP(p)) say(p, { translate: "ia.cd.empty" });
+            return;
+          }
+          b.setPermutation(b.permutation.withState("growth", Math.min(7, g + 2 + Math.floor(Math.random() * 2))));
+          if (n++ < 3) spt(e.dimension, "minecraft:crop_growth_emitter", v3(b.location.x + 0.5, b.location.y + 0.5, b.location.z + 0.5));
+        }
+      }
+      if (!pas(b.typeId)) break;
+    }
+  }
+}
+function sms(e, s) {
+  if (!hs2(s, "smokes") || !rdr(e).length) return;
+  if (s.smc === undefined) s.smc = e.getDynamicProperty("ia:sc") ?? -1;
+  if (s.smc < 0 || T % 2) return;
+  var o = ad(e.location, mv(rmx(s), v3(0, 0.6, -s.d.size[0] * 0.8 - 1)));
+  dsm2(e.dimension, o, DC[DCN[s.smc]], 0.9, 22);
+}
+function frs(e, s) {
+  if (T % 20) return;
+  if (s.fr === undefined) {
+    s.fr = e.getProperty("ia:frost") || 0;
+    s.frt = 0;
+  }
+  var sp = ln(sv(s)),
+    pk = sp < 0.05 && (e.isOnGround || e.isInWater),
+    o = s.fr;
+  if (pk) {
+    if (++s.frt % 10 == 0) {
+      var b = "";
+      try {
+        b = bid(e.dimension.getBiome(e.location));
+      } catch (x) { }
+      var g = /ice|frozen|snow|cold|^grove|jagged/.test(b) ? 4 : /desert|mesa/.test(b) ? -4 : 0;
+      s.fr += Math.sign(g - s.fr);
+    }
+  } else {
+    if (s.frt && e.isOnGround === false) s.frt = 0;
+    if (sp > 0.35 && s.fr && T % 40 == 0) {
+      for (var i = 0; i < 14; i++)
+        spt(e.dimension, s.fr > 0 ? "minecraft:snowflake_particle" : "minecraft:falling_dust_sand_particle", ad(e.location, v3((Math.random() - 0.5) * 5, Math.random() * 1.5, (Math.random() - 0.5) * 5)));
+      s.fr -= Math.sign(s.fr);
+    }
+  }
+  if (s.fr != o) e.setProperty("ia:frost", s.fr);
+}
+function cmg() {
+  try {
+    return JSON.parse(w.getDynamicProperty("ia:camps") || "[]");
+  } catch (x) {
+    return [];
+  }
+}
+function cmf(id) {
+  return cmg().find(function (c) { return c.a == id; });
+}
+function cmr(c) {
+  var dm = w.getDimension(c.d);
+  for (var o of [[1, 0, "bed"], [0, 0, "bed"], [0, 2, "campfire"]]) {
+    var b = gbl(dm, v3(c.x + o[0], c.y, c.z + o[1]));
+    if (b && b.typeId == "minecraft:" + o[2]) b.setType("minecraft:air");
+  }
+  w.setDynamicProperty("ia:camps", JSON.stringify(cmg().filter(function (x) { return x.a != c.a; })));
+}
+function cmu(p, e) {
+  var s = gs(e),
+    c = cmf(e.id),
+    dm = e.dimension,
+    l = e.location;
+  if (c) {
+    cmr(c);
+    return say(p, { translate: "ia.cm.packed" });
+  }
+  if (dm.id != "minecraft:overworld" || !e.isOnGround || ln(sv(s)) > 0.05) return say(p, { translate: "ia.cm.where" });
+  for (var r = Math.ceil(s.d.size[0]) + 2; r < 10; r++)
+    for (var k = 0; k < 16; k++)
+      for (var dy = 1; dy > -3; dy--) {
+        var x = Math.floor(l.x + Math.cos(k * 0.393) * r),
+          y = Math.floor(l.y) + dy,
+          z = Math.floor(l.z + Math.sin(k * 0.393) * r),
+          ok = true;
+        for (var i = 0; i < 2 && ok; i++)
+          for (var j = 0; j < 3 && ok; j++) {
+            var a = gbl(dm, v3(x + i, y, z + j)),
+              u = gbl(dm, v3(x + i, y + 1, z + j)),
+              f = gbl(dm, v3(x + i, y - 1, z + j));
+            ok = !!a && !!u && !!f && a.isAir && u.isAir && !f.isAir && !f.isLiquid && !pas(f.typeId);
+          }
+        if (!ok) continue;
+        gbl(dm, v3(x + 1, y, z)).setPermutation(BlockPermutation.resolve("minecraft:bed", { direction: 3, head_piece_bit: true }));
+        gbl(dm, v3(x, y, z)).setPermutation(BlockPermutation.resolve("minecraft:bed", { direction: 3, head_piece_bit: false }));
+        gbl(dm, v3(x, y, z + 2)).setType("minecraft:campfire");
+        w.setDynamicProperty("ia:camps", JSON.stringify(cmg().concat([{ a: e.id, d: dm.id, x: x, y: y, z: z }])));
+        dm.playSound("dig.wool", v3(x, y, z));
+        return say(p, { translate: "ia.cm.pitched" });
+      }
+  say(p, { translate: "ia.cm.where" });
+}
+function cpo(e, s) {
+  var c = inv(e);
+  for (var i of s.d.slots.upgrade || []) {
+    var it = c && c.getItem(i);
+    if (it && it.typeId == "ia:emergency_canopy") c.setItem(i);
+  }
+  s.u.canopy = 1;
+  s.cp = 1;
+  s.dv = 0;
+  s.bku = 0;
+  s.hld = 0;
+  s.mv = null;
+  s.hp = Math.max(s.hp, 0.05);
+  e.setDynamicProperty("ia:hp", s.hp);
+  e.setDynamicProperty("ia:cp", true);
+  try {
+    e.extinguishFire();
+  } catch (x) { }
+  e.dimension.playSound("armor.equip_leather", e.location, { volume: 3, pitch: 0.6 });
+  for (var p of rdr(e)) if (isP(p)) say(p, { rawtext: [{ text: "§a§l" }, { translate: "ia.cp.open" }] });
+}
+function cpt(e, s) {
+  if (s.cp === undefined) s.cp = e.getDynamicProperty("ia:cp") ? 1 : 0;
+  if (!s.cp) return;
+  s.cp++;
+  if (s.cp > 6 && (e.isOnGround || e.isInWater)) {
+    s.cp = 0;
+    e.setDynamicProperty("ia:cp", undefined);
+    if (s.cpe && s.cpe.isValid) s.cpe.remove();
+    s.cpe = null;
+    return;
+  }
+  s.tg = 0;
+  s.stl = 0;
+  s.bo = 0;
+  s.pit *= 0.8;
+  s.rol = Math.sin(T * 0.06) * 4;
+  s.vx *= 0.95;
+  s.vz *= 0.95;
+  s.vy = Math.max(-0.16, Math.min(s.vy, 0.1) - 0.03);
+  mvl(e, v3(s.vx, s.vy, s.vz));
+  var t = v3(e.location.x, e.location.y + s.d.size[1] + 1, e.location.z);
+  if (!s.cpe || !s.cpe.isValid)
+    try {
+      s.cpe = e.dimension.spawnEntity("ia:canopy", t);
+      CNP.push(s.cpe.id);
+    } catch (x) { }
+  else s.cpe.teleport(t);
+}
+function lgd(p) {
+  var o;
+  try {
+    o = JSON.parse(p.getDynamicProperty("ia:lb") || "{}");
+  } catch (x) {
+    o = {};
+  }
+  return Object.assign({ n: 0, d: 0, p: [], t: [], r: [] }, o);
+}
+function bnm(dm, l) {
+  try {
+    var b = bid(dm.getBiome(l)),
+      x = APB.find(function (y) { return y[1].test(b); });
+    return x ? x[0] : b.replace(/_/g, " ");
+  } catch (z) {
+    return "";
+  }
+}
+function bnt(b) {
+  return APB.some(function (y) { return y[0] == b; }) ? { translate: "ia.biome." + b } : { text: b || "?" };
+}
+function lge(p, q, g) {
+  q.lg = null;
+  if (g.d < 30) return;
+  var o = lgd(p),
+    l = p.location,
+    dy = w.getDay();
+  o.n++;
+  o.d = Math.round(o.d + g.d);
+  var b = bnm(p.dimension, l);
+  if (!o.p.some(function (x) { return x[4] == p.dimension.id.slice(10) && Math.hypot(x[1] - l.x, x[2] - l.z) < 64; }))
+    o.p.push([b, Math.round(l.x), Math.round(l.z), dy, p.dimension.id.slice(10)]);
+  if (o.p.length > 40) o.p.shift();
+  o.t.push([Math.round(g.d), Math.round((T - g.t) / 20), g.k, g.b, b, dy]);
+  o.t.sort(function (x, y) { return y[0] - x[0]; });
+  o.t = o.t.slice(0, 8);
+  if (g.r > 0.45) {
+    o.r.push([Math.round(g.r * 20), g.k, Math.round(l.x), Math.round(l.z), dy]);
+    if (o.r.length > 12) o.r.shift();
+  }
+  p.setDynamicProperty("ia:lb", JSON.stringify(o));
+}
+function lgt(p, q, r) {
+  var s = r && isA(r) ? gs(r) : null,
+    g = q.lg;
+  if (!s || rdr(r)[0]?.id != p.id) {
+    if (g) lge(p, q, g);
+    return;
+  }
+  var l = r.location,
+    og = r.isOnGround || r.isInWater;
+  if (!g) {
+    if (!og) {
+      q.lga = (q.lga || 0) + 1;
+      if (q.lga > 8) q.lg = { d: 0, t: T, k: s.k, b: bnm(r.dimension, l), x: l.x, z: l.z, r: 0, vy: 0, o: 0 };
+    } else q.lga = 0;
+    return;
+  }
+  var dd = Math.hypot(l.x - g.x, l.z - g.z);
+  if (dd < 60) g.d += dd;
+  g.x = l.x;
+  g.z = l.z;
+  if (og) {
+    if (!g.o) g.r = Math.max(g.r, -g.vy);
+    if (++g.o > 12) {
+      q.lga = 0;
+      lge(p, q, g);
+    }
+  } else {
+    g.o = 0;
+    g.vy = g.y === undefined ? 0 : (l.y - g.y) / 5;
+  }
+  g.y = l.y;
+}
+function lgm(p, k) {
+  var o = lgd(p),
+    f = new ActionFormData(),
+    b = [];
+  function day(n) {
+    return [{ text: " §8(" }, { translate: "ia.lb.day", with: [String(n)] }, { text: ")§r\n" }];
+  }
+  f.title({ translate: "item.ia:logbook" });
+  if (!k) {
+    b.push({ translate: "ia.lb.flights" }, { text: ": §2" + o.n + "§r\n" }, { translate: "ia.lb.total" }, { text: ": §2" + (o.d / 1000).toFixed(1) + " km" });
+    f.button({ translate: "ia.lb.places" });
+    f.button({ translate: "ia.lb.trips" });
+    f.button({ translate: "ia.lb.rough" });
+  } else {
+    if (k == 1) for (var a of o.p.slice().reverse()) b.push({ text: "§6" }, bnt(a[0]), { text: "§r  " + a[1] + ", " + a[2] }, ...day(a[3]));
+    if (k == 2) for (var t of o.t) b.push({ text: "§2" + t[0] + " m§r  " + Math.floor(t[1] / 60) + ":" + String(t[1] % 60).padStart(2, "0") + "  " }, { translate: "entity.ia:" + t[2] + ".name" }, { text: "\n  §7" }, bnt(t[3]), { text: " > " }, bnt(t[4]), ...day(t[5]));
+    if (k == 3) for (var r of o.r.slice().reverse()) b.push({ text: "§c" + r[0] + " m/s§r  " }, { translate: "entity.ia:" + r[1] + ".name" }, { text: "  " + r[2] + ", " + r[3] }, ...day(r[4]));
+    if (!b.length) b.push({ translate: "ia.lb.none" });
+    f.button({ translate: "ia.lb.back" });
+  }
+  f.body({ rawtext: b });
+  shw(f, p, function (z) {
+    if (z.canceled || z.selection === undefined) return;
+    lgm(p, k ? 0 : z.selection + 1);
+  });
+}
+function gsl(p, k) {
+  try {
+    var x = p.getComponent("minecraft:equippable").getEquipment(EquipmentSlot[k]);
+    return !!x && x.typeId == PGR[k];
+  } catch (y) {
+    return false;
+  }
+}
+function dmg(p, n, c, m) {
+  var h = p.getComponent("minecraft:health");
+  if (h && h.currentValue > m) p.applyDamage(n, { cause: c });
+}
+function alt(p, q, r) {
+  if (T % 20) return;
+  var a = r && (isA(r) || r.typeId == "ia:parachute" || r.typeId == "ia:walker"),
+    s = r && isA(r) ? gs(r) : null,
+    gm = p.getGameMode(),
+    c = 0,
+    o = true;
+  if (a && gc().highAltitude && p.dimension.id == "minecraft:overworld" && gm != GameMode.Creative && gm != GameMode.Spectator) {
+    var n = 0;
+    for (var k in PGR) if (gsl(p, k)) n++;
+    c = hs2(s, "heater") ? 0 : cl((p.location.y - 170) / 60, 0, 1) * (1 - n / 4);
+    o = p.location.y < 215 || gsl(p, "Head");
+  }
+  if (q.o2 === undefined) q.o2 = 1;
+  if (!c && o && !q.cd && q.o2 == 1) return;
+  q.cd = cl((q.cd || 0) + cl(c - (q.cd || 0), -0.15, 0.07), 0, 1);
+  if (q.cd < 0.001) q.cd = 0;
+  q.o2 = cl(q.o2 + (o ? 0.2 : -0.05), 0, 1);
+  var lv = !a ? 0 : q.cd > 0.6 ? 2 : q.cd > 0.2 ? 1 : 0;
+  if (lv != (q.cv || 0) && !q.sc) {
+    q.cv = lv;
+    if (a) sco2(p, lv ? COLD[lv - 1] : RIDE);
+  }
+  if (q.cd > 0.9 && T % 80 == 0) dmg(p, 1, EDC.freezing, 4);
+  if (q.o2 <= 0 && T % 40 == 0) dmg(p, 1, EDC.suffocation, 2);
+  if (q.o2 < 0.6 && !o && T % 60 == 0) say(p, { rawtext: [{ text: q.o2 < 0.25 ? "§c" : "§e" }, { translate: "ia.al.o2" }, { text: " " + Math.round(q.o2 * 100) + "%" }] });
+  else if (q.cd > 0.6 && c > 0.5 && T % 200 == 0) say(p, { rawtext: [{ text: "§b" }, { translate: "ia.al.cold" }] });
+}
+function wku(p, e) {
+  var s = gs(e),
+    d = DCK[s.k],
+    rr = e.getComponent("minecraft:rideable");
+  if (!d || !rr || (rdr(e)[0] || {}).id == p.id) return;
+  var x;
+  try {
+    x = e.dimension.spawnEntity("ia:walker", ad(e.location, mv(rmx(s), v3(0, d[0], (d[2] + d[3]) / 2))));
+  } catch (z) {
+    return;
+  }
+  rr.ejectRider(p);
+  if (!x.getComponent("minecraft:rideable").addRider(p)) {
+    x.remove();
+    rr.addRider(p);
+    return;
+  }
+  WLK.push({ e: x, a: e.id, p: p.id, x: 0, z: (d[2] + d[3]) / 2, o: 0, m: false });
+  p.inputPermissions.setPermissionCategory(IPC.Dismount, true);
+  p.playAnimation("animation.ia.rider.stand", { blendOutTime: 0.2, stopExpression: "!q.is_riding", controller: "ia_walk" });
+  say(p, { translate: "ia.ww.how" });
+}
+function twk() {
+  if (T % 40 == 0)
+    for (var dn of ["overworld", "nether", "the_end"])
+      for (var o of w.getDimension(dn).getEntities({ families: ["ia_walker"] }))
+        if (!WLK.some(function (f) { return f.e.id == o.id; })) o.remove();
+  for (var i = WLK.length - 1; i >= 0; i--) {
+    var k = WLK[i],
+      e = w.getEntity(k.a),
+      p = w.getEntity(k.p);
+    if (!k.e.isValid || !e || !e.isValid || !p || !p.isValid) {
+      if (k.e.isValid) k.e.remove();
+      WLK.splice(i, 1);
+      continue;
+    }
+    var s = gs(e),
+      d = DCK[s.k],
+      on = (rdo(p) || {}).id == k.e.id;
+    if (!on) {
+      k.e.remove();
+      WLK.splice(i, 1);
+      var rr = e.getComponent("minecraft:rideable");
+      if (rr && !k.f) rr.addRider(p);
+      continue;
+    }
+    var m = { x: 0, y: 0 };
+    try {
+      m = p.inputInfo.getMovementVector();
+    } catch (z) { }
+    var a = rd(p.getRotation().y - s.yaw),
+      dx = m.x * Math.cos(a) - m.y * Math.sin(a),
+      dz = m.y * Math.cos(a) + m.x * Math.sin(a),
+      nx = k.x + dx * 0.11,
+      nz = k.z + dz * 0.11,
+      ed = Math.abs(nx) > d[1] || nz < d[2] || nz > d[3];
+    k.o = ed ? k.o + 1 : 0;
+    k.x = cl(nx, -d[1], d[1]);
+    k.z = cl(nz, d[2], d[3]);
+    if (k.o > 14 || Math.abs(s.rol) > 100) {
+      k.f = true;
+      k.e.getComponent("minecraft:rideable").ejectRider(p);
+      if (hs2(s, "parachutes")) sy.run(pcs.bind(null, p));
+      k.e.remove();
+      WLK.splice(i, 1);
+      continue;
+    }
+    var mo = Math.abs(m.x) + Math.abs(m.y) > 0.1;
+    if (mo != k.m) {
+      k.m = mo;
+      p.playAnimation("animation.ia.rider." + (mo ? "walk" : "stand"), { blendOutTime: 0.2, stopExpression: "!q.is_riding", controller: "ia_walk" });
+    }
+    k.e.teleport(ad(ad(e.location, mv(rmx(s), v3(k.x, d[0], k.z))), sv(s)));
+  }
+}
+function tld(e, s) {
+  if (!s.ldo) return;
+  if (!hs2(s, "ladder") || !rdr(e).length) {
+    s.ldo = false;
+    if (s.lde && s.lde.isValid) s.lde.remove();
+    s.lde = null;
+    return;
+  }
+  var t = v3(e.location.x, e.location.y - 8, e.location.z);
+  if (!s.lde || !s.lde.isValid) {
+    try {
+      s.lde = e.dimension.spawnEntity("ia:ladder", t);
+      LAD.push(s.lde.id);
+      s.ldt = 0;
+    } catch (x) { }
+    return;
+  }
+  s.lde.teleport(t);
+  var r = s.lde.getComponent("minecraft:rideable"),
+    p = r && r.getRiders()[0];
+  if (!p) {
+    s.ldt = 0;
+    return;
+  }
+  if (++s.ldt < 40) return;
+  var rr = e.getComponent("minecraft:rideable");
+  if (rr && rr.getRiders().length < s.d.passengers.length) {
+    r.ejectRider(p);
+    rr.addRider(p);
+    s.ldt = 0;
+    e.dimension.playSound("step.ladder", e.location);
+  }
+}
+function snb(e, s) {
+  var v = sv(s),
+    sp = ln(v);
+  if (s.bo > (s.bpr || 0) + 5) {
+    s.bch = T - (s.blt || -999) < 160 ? (s.bch || 1) + 1 : 1;
+    s.blt = T;
+  }
+  s.bpr = s.bo;
+  if (s.bch < 2 || s.bo <= 0 || sp < 1.1 || v.y / sp > -0.42 || T - (s.snt || -999) < 200) return;
+  s.snt = T;
+  s.bch = 0;
+  var M2 = rmx(s),
+    c = ad(e.location, mv(M2, v3(0, 0.8, 1.5)));
+  for (var i = 0; i < 48; i++) {
+    var a = (i / 48) * 6.2832,
+      m = new MolangVariableMap();
+    m.setVector3("variable.dir", mv(M2, v3(Math.cos(a), Math.sin(a), 0)));
+    spt(e.dimension, "ia:sonic", c, m);
+  }
+  e.dimension.playSound("random.explode", c, { volume: 4, pitch: 1.7 });
+  for (var p of rdr(e))
+    if (isP(p)) {
+      p.camera.addShake({ intensity: 0.6, duration: 0.5 });
+      say(p, { rawtext: [{ text: "§f§l" }, { translate: "ia.sb.boom" }] });
+    }
+}
+function fws(e, s) {
+  if (!s.fwo) return;
+  if (!hs2(s, "fireworks") || !rdr(e).length) {
+    s.fwo = 0;
+    return;
+  }
+  if (T % 16) return;
+  if (!tkc(e, s, "minecraft:firework_rocket", 1)) {
+    s.fwo = 0;
+    for (var p of rdr(e)) if (isP(p)) say(p, { translate: "ia.fw.empty" });
+    return;
+  }
+  var k = Math.floor(T / 16),
+    M2 = rmx(s),
+    V = sv(s),
+    n = s.fwo == 3 ? 2 : 1,
+    c = DC[DCN[(k * 5) % 15]];
+  for (var j = 0; j < n; j++)
+    for (var d of [-1, 1]) {
+      if (s.fwo == 2 && (k % 2 ? 1 : -1) != d) continue;
+      FWK.push({ dm: e.dimension, l: ad(e.location, mv(M2, v3(d * 2, 0.8, 0))), v: ad(V, mv(M2, v3(d * (0.7 + j * 0.35), 0.45 + 0.25 * j, -0.1))), t: 0, c: c });
+    }
+  e.dimension.playSound("firework.launch", e.location, { volume: 1.5 });
+}
+function tfw() {
+  for (var i = FWK.length - 1; i >= 0; i--) {
+    var f = FWK[i];
+    f.t++;
+    f.l = ad(f.l, f.v);
+    f.v = v3(f.v.x * 0.97, f.v.y - 0.008, f.v.z * 0.97);
+    if (f.t < 24) {
+      spt(f.dm, "minecraft:basic_flame_particle", f.l);
+      continue;
+    }
+    spt(f.dm, "ia:burst", f.l, cmp(f.c));
+    try {
+      f.dm.playSound(i % 2 ? "firework.blast" : "firework.large_blast", f.l, { volume: 5 });
+    } catch (x) { }
+    FWK.splice(i, 1);
+  }
+}
+function tgx(e, s) {
+  cpt(e, s);
+  if (!e.isValid) return;
+  tld(e, s);
+  cds(e, s);
+  sms(e, s);
+  frs(e, s);
+  if (T % 2 == 0) snb(e, s);
+  fws(e, s);
+  if (T % 20 == 0) {
+    var c = cmf(e.id);
+    if (c && (c.d != e.dimension.id || ln(ad(v3(c.x, c.y, c.z), sc(e.location, -1))) > 32)) cmr(c);
+  }
+}
+function tgy() {
+  tfl();
+  tcr();
+  twk();
+  tfw();
+  if (T % 40 == 0) {
+    var ok = {};
+    for (var id of Array.from(L)) {
+      var e = w.getEntity(id),
+        s = e && e.isValid ? gs(e) : null;
+      if (s && s.cpe && s.cpe.isValid) ok[s.cpe.id] = 1;
+      if (s && s.lde && s.lde.isValid) ok[s.lde.id] = 1;
+    }
+    for (var dn of ["overworld", "nether", "the_end"])
+      for (var f of ["ia_canopy", "ia_ladder"])
+        for (var o of w.getDimension(dn).getEntities({ families: [f] })) if (!ok[o.id]) o.remove();
+  }
+}
+function ghz(p, e) {
+  var s = gs(e),
+    me = (rdr(e)[0] || {}).id == p.id;
+  return hs2(s, "smokes") || hs2(s, "duster") || hs2(s, "camp") || hs2(s, "canopy") || hs2(s, "searchlight") || hs2(s, "ladder") || hs2(s, "fireworks") || (!me && !!DCK[s.k]);
+}
+function gem(p, e) {
+  if (!e || !e.isValid) return;
+  var s = gs(e),
+    me = (rdr(e)[0] || {}).id == p.id,
+    f = new ActionFormData(),
+    a = [];
+  f.title({ translate: "ia.gr.title" });
+  f.body({ text: "" });
+  function bt(k, t, v) {
+    f.button({ rawtext: [{ translate: t }].concat(v ? [{ text: ": §2" }, v] : []) });
+    a.push(k);
+  }
+  function oo(x) {
+    return { translate: x ? "ia.gr.on" : "ia.gr.off" };
+  }
+  if (me && hs2(s, "canopy") && !e.isOnGround) bt("cp", "ia.cp.pull");
+  if (me && hs2(s, "smokes")) bt("sm", "item.ia:smoke_canister", s.smc >= 0 ? dcn(DCN[s.smc]) : oo(0));
+  if (me && hs2(s, "duster")) bt("cd", "item.ia:crop_duster", oo(s.cdo));
+  if (me && hs2(s, "searchlight")) bt("sl", "item.ia:searchlight");
+  if (me && hs2(s, "ladder")) bt("ld", "item.ia:rope_ladder", oo(s.ldo));
+  if (me && hs2(s, "fireworks")) bt("fw", "item.ia:firework_rack", oo(s.fwo));
+  if (!me && DCK[s.k] && !e.isOnGround) bt("ww", "ia.ww.go");
+  if (hs2(s, "camp")) bt("cm", cmf(e.id) ? "ia.cm.pack" : "ia.cm.pitch");
+  bt("x", "ia.panel.close");
+  shw(f, p, function (r) {
+    if (r.canceled || r.selection === undefined || !e.isValid || (rdo(p) || {}).id != e.id) return;
+    var x = a[r.selection];
+    if (x == "cp") {
+      if (hs2(s, "canopy") && !e.isOnGround && !s.cp) cpo(e, s);
+    } else if (x == "cd") {
+      s.cdo = !s.cdo;
+      s.cdn = s.cdn || 0;
+      say(p, { rawtext: [{ translate: "item.ia:crop_duster" }, { text: ": §2" }, oo(s.cdo)] });
+    } else if (x == "ld") {
+      s.ldo = !s.ldo;
+      if (!s.ldo && s.lde && s.lde.isValid) s.lde.remove();
+    } else if (x == "ww") wku(p, e);
+    else if (x == "cm") cmu(p, e);
+    else if (x == "sm") smf(p, e, s);
+    else if (x == "sl") slf(p, e, s);
+    else if (x == "fw") {
+      if (s.fwo) s.fwo = 0;
+      else fwf(p, e, s);
+    }
+  });
+}
+function smf(p, e, s) {
+  var f = new ActionFormData();
+  f.title({ translate: "item.ia:smoke_canister" });
+  f.button({ translate: "ia.gr.off" });
+  for (var k of DCN) f.button(dcn(k));
+  shw(f, p, function (r) {
+    if (r.canceled || r.selection === undefined || !e.isValid) return;
+    s.smc = r.selection - 1;
+    e.setDynamicProperty("ia:sc", s.smc);
+  });
+}
+function fwf(p, e, s) {
+  var f = new ActionFormData();
+  f.title({ translate: "item.ia:firework_rack" });
+  for (var k of ["ia.fw.pairs", "ia.fw.alt", "ia.fw.fan"]) f.button({ translate: k });
+  shw(f, p, function (r) {
+    if (!r.canceled && r.selection !== undefined && e.isValid) s.fwo = r.selection + 1;
+  });
+}
+function slf(p, e, s) {
+  var f = new ModalFormData();
+  f.title({ translate: "item.ia:searchlight" });
+  f.slider({ translate: "ia.sl.power" }, 5, 100, { valueStep: 5, defaultValue: +(e.getDynamicProperty("ia:bi") ?? 80) });
+  f.slider({ translate: "ia.sl.radius" }, 2, 14, { valueStep: 1, defaultValue: +(e.getDynamicProperty("ia:br") ?? 5) });
+  f.toggle({ translate: "ia.sl.day" }, { defaultValue: e.getDynamicProperty("ia:bd") === true });
+  shw(f, p, function (r) {
+    if (r.canceled || !r.formValues || !e.isValid) return;
+    e.setDynamicProperty("ia:bi", cl(+r.formValues[0], 5, 100));
+    e.setDynamicProperty("ia:br", cl(+r.formValues[1], 2, 14));
+    e.setDynamicProperty("ia:bd", !!r.formValues[2]);
+  });
+}
+function sfb(e, s) {
+  var r = s.sr,
+    on = !!r && !!r.m && !!r.t && !BGM[r.t] && rdr(e).some(isP),
+    l = e.location,
+    v = sv(s);
+  for (var p of w.getAllPlayers()) {
+    var q = pst(p),
+      f = q.sf,
+      inr = (rdo(p) || {}).id == e.id;
+    if (f && f.e != e.id) continue;
+    var d = p.dimension.id == e.dimension.id ? ln(ad(l, sc(p.location, -1))) : 999;
+    if (f && (!on || inr || f.t != r.t || d > 60 || ln(ad(f.l, sc(l, -1))) > 44)) {
+      p.runCommand("stopsound @s " + f.t);
+      q.sf = null;
+      f = null;
+    }
+    if (on && !f && !inr && d < 48) {
+      var sp = ln(v),
+        c = l;
+      if (sp > 0.1) {
+        var to = ad(p.location, sc(l, -1)),
+          a = dt(to, v) / (sp * sp);
+        if (a < 0) continue;
+        c = ad(l, sc(v, a));
+      }
+      p.playSound(r.t, { location: c, volume: 2 * (svl(p) / 100) });
+      q.sf = { e: e.id, t: r.t, l: c };
+    }
+  }
+}
 function ptk(p) {
   var q = pst(p),
     r = rdo(p);
+  if (T % 5 == 0) tsp(p, q, r);
+  if (T % 5 == 0) lgt(p, q, r);
+  alt(p, q, r);
   if (T % 10 == 0) {
     var hf = hnd(p);
     if (hf && hf.typeId == "ia:aircraft_finder") fnd(p, hf);
@@ -6692,7 +7907,15 @@ function pan(p, t) {
     f.button({ rawtext: [{ translate: "ia.set.weapons" }, { text: ": §2" }, wnm(p, e, s)] });
     a.push("wp");
   }
-  if (me && s.u.cargoHooks > 1.5) {
+  if (me && ghz(p, e)) {
+    f.button({ translate: "ia.gr.title" });
+    a.push("gr");
+  }
+  if (me && sto(s)) {
+    f.button({ translate: "item.ia:stereo" });
+    a.push("sr");
+  }
+  if (me && (s.u.cargoHooks > 1.5 || s.u.towHook > 1.5)) {
     f.button({ translate: s.hk ? "ia.hook.release" : "ia.hook.hook" });
     a.push("hk");
   }
@@ -6764,6 +7987,8 @@ function pan(p, t) {
     } else if (x == "pu") pku(p, e, s);
     else if (x == "hk") hko(e, s, p);
     else if (x == "wp") wpk(p, e);
+    else if (x == "sr") stm(p, e);
+    else if (x == "gr") gem(p, e);
     else if (x == "ap") apf(p, e);
     else if (x == "mf") {
       q.mf = !lst(q);
@@ -8171,7 +9396,7 @@ function dvm(p) {
       var ids =
         x == "ga"
           ? Object.keys(AC).map(aii)
-          : Object.keys(UPG).concat(Object.keys(WPI), ["ia:aircraft_settings"]);
+          : Object.keys(UPG).concat(Object.keys(WPI), ["ia:aircraft_settings", "ia:mixtape", "ia:logbook", "ia:cargo_crate", "ia:flare_gun", "ia:pilot_helmet", "ia:pilot_jacket", "ia:pilot_trousers", "ia:pilot_boots"]);
       for (var id of ids) {
         var lf = pc.addItem(new IS(id, 1));
         if (lf) p.dimension.spawnItem(lf, p.location);
@@ -8242,7 +9467,9 @@ function lor(it, n) {
           { translate: "item.immersive_aircraft." + k + ".description" },
         ],
       });
-  } else if (id == "ia:aircraft_finder" || id == "ia:aircraft_settings")
+  } else if (id == "ia:mixtape" && msc(it)) {
+    for (var tr of dsk(it)) o.push({ rawtext: [{ text: "§7" }, tln(tr)] });
+  } else if (id == "ia:aircraft_finder" || id == "ia:aircraft_settings" || id == "ia:mixtape" || id == "ia:logbook" || id == "ia:cargo_crate" || id == "ia:flare_gun" || id.indexOf("ia:pilot_") == 0)
     o.push({
       rawtext: [
         { text: "§7§o" },
@@ -8253,7 +9480,7 @@ function lor(it, n) {
   it.setLore(o);
   return true;
 }
-var UFL = { armorPiercing: 1, explosiveRounds: 1, incendiary: 1, bombBay: 1, gunnerStations: 1, cargoHooks: 1, parachutes: 1, searchlight: 1 },
+var UFL = { armorPiercing: 1, explosiveRounds: 1, incendiary: 1, bombBay: 1, gunnerStations: 1, cargoHooks: 1, parachutes: 1, searchlight: 1, stereo: 1, smokes: 1, duster: 1, camp: 1, canopy: 1, towHook: 1, heater: 1, ladder: 1, fireworks: 1 },
   JUP = { enhanced_propeller: 1, eco_engine: 1, nether_engine: 1, steel_boiler: 1, industrial_gears: 1, sturdy_pipes: 1, gyroscope: 1, gyroscope_hud: 1, gyroscope_dials: 1, hull_reinforcement: 1, improved_landing_gear: 1 };
 function lks(it) {
   var o = [];
@@ -8514,13 +9741,49 @@ w.beforeEvents.itemUse.subscribe(function (ev) {
     }
     return;
   }
+  if (r3 && isA(r3) && msc(it) && sto(gs(r3))) {
+    ev.cancel = true;
+    var q5 = pst(p);
+    if (q5.lp == T) return;
+    q5.lp = T;
+    sy.run(function () {
+      if (r3.isValid && p.isValid) sin(r3, gs(r3), p);
+    });
+    return;
+  }
+  if (it.typeId == "ia:logbook" || it.typeId == "ia:cargo_crate" || it.typeId == "ia:flare_gun") {
+    ev.cancel = true;
+    var q8 = pst(p),
+      k8 = it.typeId;
+    if (q8.lp == T || (k8 == "ia:flare_gun" && T - (q8.flt || -99) < 20)) return;
+    q8.lp = T;
+    if (k8 == "ia:flare_gun") q8.flt = T;
+    sy.run(function () {
+      if (!p.isValid) return;
+      if (k8 == "ia:logbook") lgm(p, 0);
+      else if (k8 == "ia:flare_gun") flf(p);
+      else if (r3 && isA(r3) && r3.isValid) crm(p, r3);
+      else say(p, { translate: "ia.cr.fly" });
+    });
+    return;
+  }
+  if (it.typeId == "ia:mixtape") {
+    ev.cancel = true;
+    var q6 = pst(p);
+    if (q6.lp == T) return;
+    q6.lp = T;
+    sy.run(function () {
+      if (p.isValid) mxt(p);
+    });
+    return;
+  }
   if (r3 && isA(r3) && !nfi(it)) wus(p, true);
 });
 var NFU =
   /potion|bow$|trident|shield|spyglass|ender_pearl|ender_eye|snowball|egg$|experience_bottle|fishing_rod|goat_horn|fire_charge|wind_charge|bucket|bottle|map$|totem|brush|carrot_on_a_stick|warped_fungus_on_a_stick/;
 function nfi(it) {
   var id = it.typeId;
-  if (id.indexOf("ia:") == 0) return id == "ia:aircraft_finder" || id == "ia:aircraft_settings";
+  if (id.indexOf("ia:") == 0) return id == "ia:aircraft_finder" || id == "ia:aircraft_settings" || id == "ia:mixtape" || id == "ia:logbook" || id == "ia:cargo_crate" || id == "ia:flare_gun";
   try {
     if (it.getComponent("minecraft:food")) return true;
   } catch (x) { }
@@ -8719,6 +9982,14 @@ function smn(p) {
     f.button({ rawtext: [{ translate: "ia.set.weapons" }, { text: ": §2" }, wnm(p, e, gs(e))] });
     a.push("w");
   }
+  if (e && ghz(p, e)) {
+    f.button({ rawtext: [{ text: "§1§l" }, { translate: "ia.gr.title" }] });
+    a.push("gr");
+  }
+  if (e && sto(gs(e))) {
+    f.button({ rawtext: [{ text: "§5§l" }, { translate: "item.ia:stereo" }] });
+    a.push("sr");
+  }
   if (mvo(p)) {
     f.button({ rawtext: [{ text: "§9§l" }, { translate: "ia.mv.title" }] });
     a.push("mv");
@@ -8738,6 +10009,8 @@ function smn(p) {
     var x = a[rr.selection];
     if (x == "ej") ejc(p);
     else if (x == "w") wpk(p, e);
+    else if (x == "sr") stm(p, e);
+    else if (x == "gr") gem(p, e);
     else if (x == "mv") mvm(p);
     else if (x == "m") sme(p);
     else if (x == "c") ctl(p, smn);
@@ -8825,6 +10098,16 @@ w.beforeEvents.playerInteractWithEntity.subscribe(function (ev) {
     ev.cancel = true;
     sy.run(function () {
       if (e.isValid && p.isValid) bnd(p, e);
+    });
+    return;
+  }
+  if (it && msc(it) && sto(s)) {
+    ev.cancel = true;
+    var q7 = pst(p);
+    if (q7.lp == T) return;
+    q7.lp = T;
+    sy.run(function () {
+      if (e.isValid && p.isValid) sin(e, s, p);
     });
     return;
   }
@@ -8937,7 +10220,25 @@ w.afterEvents.entityHitBlock.subscribe(function (ev) {
 });
 w.afterEvents.entityHitEntity.subscribe(function (ev) {
   var p = ev.damagingEntity;
+  if (isP(p) && ev.hitEntity && ev.hitEntity.typeId == "ia:crate") {
+    if (ev.hitEntity.isValid) crb(ev.hitEntity);
+    return;
+  }
   if (isP(p) && isA(rdo(p))) wus(p);
+});
+w.beforeEvents.playerBreakBlock.subscribe(function (ev) {
+  var t = ev.block.typeId;
+  if (t != "minecraft:bed" && t != "minecraft:campfire") return;
+  var b = ev.block.location,
+    d = ev.block.dimension.id,
+    c = cmg().find(function (x) {
+      return x.d == d && x.y == b.y && ((x.z == b.z && (x.x == b.x || x.x + 1 == b.x)) || (x.x == b.x && x.z + 2 == b.z));
+    });
+  if (!c) return;
+  ev.cancel = true;
+  sy.run(function () {
+    cmr(c);
+  });
 });
 w.afterEvents.entityContainerClosed.subscribe(function (ev) {
   var e = ev.entity;
@@ -9077,6 +10378,9 @@ sy.runInterval(function () {
       var s0 = gs(e);
       pkt(e, s0);
       tk(e, s0);
+      if (e.isValid && T % 5 == 0) tst(e, s0);
+      if (e.isValid && T % 5 == 0) sfb(e, s0);
+      if (e.isValid) tgx(e, s0);
       if (e.isValid) AL.push(ahc(e, s0));
     } catch (x) {
       if (T % 200 == 0) console.warn("[ia] " + x);
@@ -9087,6 +10391,7 @@ sy.runInterval(function () {
   tor();
   tdb();
   twf();
+  tgy();
   tcs();
   for (var p of w.getAllPlayers()) ptk(p);
 }, 1);

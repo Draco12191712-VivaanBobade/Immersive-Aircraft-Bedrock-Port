@@ -1,5 +1,5 @@
 pack.name=§6§lImmersive luftfartøjer§r §c[BP]§r
-pack.description=§eEt sæt luftfartøjer i vanilla-stil, der kan tilpasses og opgraderes, fra biplaner til luftskibe!§r\n\n§7Original mod af: §fConczin§r\n§7Bedrock-port af: §bDraco12191712§r\n§7Licens: §fGPL v3§r\n§8v1.5.2 "Backpack Patch Update"
+pack.description=§eEt sæt luftfartøjer i vanilla-stil, der kan tilpasses og opgraderes, fra biplaner til luftskibe!§r\n\n§7Original mod af: §fConczin§r\n§7Bedrock-port af: §bDraco12191712§r\n§7Licens: §fGPL v3§r\n§8v1.5.2 "Flight Gear Update"
 ia.settings.damage=§6§lSkade, nedstyrtninger og våben
 ia.settings.flight=§6§lFlyvning
 ia.settings.items=§6§lTing der tabes
@@ -56,3 +56,4 @@ option.immersive_aircraft.nosedives=Styrtdyk: uden brændstof eller skudt ned st
 ia.settings.note=Minecraft kan endnu ikke oversætte navnene på indstillingerne nedenfor. Du kan også ændre alle indstillinger på dit sprog i spillet: genstanden "Luftfartøjsindstillinger" → "Verdensindstillinger (operatører)".
 option.immersive_aircraft.breakupChance=Chance i procent for at et nedskudt fartøj går i stykker i luften, mens det falder (0 = aldrig).
 option.immersive_aircraft.wildfireRadius=Skovbrandens størrelse i blokke: hvor langt ilden spreder sig efter et styrt (0 = fra). Den brænder træer, planter, uld og træbygninger.
+option.immersive_aircraft.highAltitude=Kulde og tynd luft: højt oppe fryser du og mangler ilt uden pilotudstyr.

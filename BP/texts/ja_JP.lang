@@ -1,5 +1,5 @@
 pack.name=§6§lイマーシブ・エアクラフト§r §c[BP]§r
-pack.description=§e複葉機から飛行船まで、バニラ風でカスタマイズもアップグレードもできる乗り物のセット！§r\n\n§7原作MOD：§fConczin§r\n§7Bedrock版移植：§bDraco12191712§r\n§7ライセンス：§fGPL v3§r\n§8v1.5.2 "Backpack Patch Update"
+pack.description=§e複葉機から飛行船まで、バニラ風でカスタマイズもアップグレードもできる乗り物のセット！§r\n\n§7原作MOD：§fConczin§r\n§7Bedrock版移植：§bDraco12191712§r\n§7ライセンス：§fGPL v3§r\n§8v1.5.2 "Flight Gear Update"
 ia.settings.damage=§6§lダメージ・墜落・武器
 ia.settings.flight=§6§l飛行
 ia.settings.items=§6§lドロップ
@@ -56,3 +56,4 @@ option.immersive_aircraft.nosedives=急降下：燃料切れや撃墜される�
 ia.settings.note=Minecraft はまだ下の設定名を翻訳できません。すべての設定はゲーム内でも自分の言語で変更できます：「乗り物の設定」アイテム →「ワールド設定（オペレーター）」。
 option.immersive_aircraft.breakupChance=撃墜された機体が落下中に空中分解する確率（パーセント、0 = しない）。
 option.immersive_aircraft.wildfireRadius=山火事の大きさ（ブロック）：墜落後に火が広がる距離（0 = オフ）。木、植物、羊毛、木製の建物を燃やします。
+option.immersive_aircraft.highAltitude=寒さと薄い空気：高高度ではパイロット装備がないと凍え、酸素が減ります。
