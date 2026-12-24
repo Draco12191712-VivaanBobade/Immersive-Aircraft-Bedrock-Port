@@ -3414,6 +3414,7 @@ function wpu(e, s) {
   }
 }
 function gun(rs, o) {
+  rs = rs.filter(isP);
   return rs.length ? rs[Math.max(0, rs.length - 1 - o)] : undefined;
 }
 function scp(e, s, p) {
@@ -7665,7 +7666,7 @@ function fov(p, q, e, s) {
   if (T % 20 == 0 && (f > 0.55 || WX[e.dimension.id] == WeatherType.Thunder))
     try {
       p.camera.addShake({
-        intensity: Math.min(0.25, 0.04 + Math.max(0, f - 0.55) * 0.3),
+        intensity: Math.min(0.12, 0.02 + Math.max(0, f - 0.55) * 0.15),
         duration: 1.05,
         type: "Rotational",
       });
