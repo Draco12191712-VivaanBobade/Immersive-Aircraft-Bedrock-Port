@@ -209,6 +209,57 @@
     "ia_searchlight": {
       "textures": "textures/ia/items/searchlight"
     },
+    "ia_stereo": {
+      "textures": "textures/ia/items/stereo"
+    },
+    "ia_mixtape": {
+      "textures": "textures/ia/items/mixtape"
+    },
+    "ia_logbook": {
+      "textures": "textures/ia/items/logbook"
+    },
+    "ia_cargo_crate": {
+      "textures": "textures/ia/items/cargo_crate"
+    },
+    "ia_flare_gun": {
+      "textures": "textures/ia/items/flare_gun"
+    },
+    "ia_smoke_canister": {
+      "textures": "textures/ia/items/smoke_canister"
+    },
+    "ia_crop_duster": {
+      "textures": "textures/ia/items/crop_duster"
+    },
+    "ia_camp_roll": {
+      "textures": "textures/ia/items/camp_roll"
+    },
+    "ia_emergency_canopy": {
+      "textures": "textures/ia/items/emergency_canopy"
+    },
+    "ia_tow_hook": {
+      "textures": "textures/ia/items/tow_hook"
+    },
+    "ia_cabin_heater": {
+      "textures": "textures/ia/items/cabin_heater"
+    },
+    "ia_rope_ladder": {
+      "textures": "textures/ia/items/rope_ladder"
+    },
+    "ia_firework_rack": {
+      "textures": "textures/ia/items/firework_rack"
+    },
+    "ia_pilot_helmet": {
+      "textures": "textures/ia/items/pilot_helmet"
+    },
+    "ia_pilot_jacket": {
+      "textures": "textures/ia/items/pilot_jacket"
+    },
+    "ia_pilot_trousers": {
+      "textures": "textures/ia/items/pilot_trousers"
+    },
+    "ia_pilot_boots": {
+      "textures": "textures/ia/items/pilot_boots"
+    },
     "ia_aircraft_settings": {
       "textures": "textures/ia/items/aircraft_settings"
     }

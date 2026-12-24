@@ -1,0 +1,71 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ia.rider.stand": {
+      "loop": true,
+      "bones": {
+        "rightleg": {
+          "rotation": [
+            "q.is_in_ui ? 0 : (0 - this)",
+            "q.is_in_ui ? 0 : -this",
+            "q.is_in_ui ? 0 : -this"
+          ]
+        },
+        "leftleg": {
+          "rotation": [
+            "q.is_in_ui ? 0 : (0 - this)",
+            "q.is_in_ui ? 0 : -this",
+            "q.is_in_ui ? 0 : -this"
+          ]
+        },
+        "rightarm": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : 14 + math.sin(q.life_time * 150) * 5"
+          ]
+        },
+        "leftarm": {
+          "rotation": [
+            0,
+            0,
+            "q.is_in_ui ? 0 : -14 - math.sin(q.life_time * 130) * 5"
+          ]
+        }
+      }
+    },
+    "animation.ia.rider.walk": {
+      "loop": true,
+      "bones": {
+        "rightleg": {
+          "rotation": [
+            "q.is_in_ui ? 0 : (math.sin(q.life_time * 500) * 32 - this)",
+            "q.is_in_ui ? 0 : -this",
+            "q.is_in_ui ? 0 : -this"
+          ]
+        },
+        "leftleg": {
+          "rotation": [
+            "q.is_in_ui ? 0 : (-math.sin(q.life_time * 500) * 32 - this)",
+            "q.is_in_ui ? 0 : -this",
+            "q.is_in_ui ? 0 : -this"
+          ]
+        },
+        "rightarm": {
+          "rotation": [
+            "q.is_in_ui ? 0 : -math.sin(q.life_time * 500) * 32",
+            0,
+            "q.is_in_ui ? 0 : 10"
+          ]
+        },
+        "leftarm": {
+          "rotation": [
+            "q.is_in_ui ? 0 : math.sin(q.life_time * 500) * 32",
+            0,
+            "q.is_in_ui ? 0 : -10"
+          ]
+        }
+      }
+    }
+  }
+}

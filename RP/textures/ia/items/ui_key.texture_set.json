@@ -1,0 +1,8 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "ui_key",
+    "metalness_emissive_roughness": "ui_key_mers",
+    "normal": "ui_key_normal"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ia:crate",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ia/entity/held_crate",
+        "default_vm": "textures/ia/entity/held_crate_vm",
+        "default_vn": "textures/ia/entity/held_crate_vn",
+        "default_v0": "textures/ia/entity/held_crate_v0",
+        "default_vmh": "textures/ia/entity/held_crate_vmh",
+        "default_vh": "textures/ia/entity/held_crate_vh"
+      },
+      "geometry": {
+        "default": "geometry.ia.crate"
+      },
+      "render_controllers": [
+        "controller.render.ia.crate"
+      ]
+    }
+  }
+}

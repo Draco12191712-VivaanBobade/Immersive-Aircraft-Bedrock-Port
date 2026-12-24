@@ -1,0 +1,25 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ia:canopy",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ia/entity/held_canopy",
+        "default_vm": "textures/ia/entity/held_canopy_vm",
+        "default_vn": "textures/ia/entity/held_canopy_vn",
+        "default_v0": "textures/ia/entity/held_canopy_v0",
+        "default_vmh": "textures/ia/entity/held_canopy_vmh",
+        "default_vh": "textures/ia/entity/held_canopy_vh"
+      },
+      "geometry": {
+        "default": "geometry.ia.canopy"
+      },
+      "render_controllers": [
+        "controller.render.ia.canopy"
+      ]
+    }
+  }
+}

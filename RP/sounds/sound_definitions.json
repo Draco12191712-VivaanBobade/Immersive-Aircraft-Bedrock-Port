@@ -141,6 +141,26 @@
           "load_on_low_memory": true
         }
       ]
+    },
+    "ia.stereo_crackle": {
+      "category": "record",
+      "sounds": [
+        {
+          "name": "sounds/ia/stereo_crackle1",
+          "is3D": false,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/ia/stereo_crackle2",
+          "is3D": false,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/ia/stereo_crackle3",
+          "is3D": false,
+          "load_on_low_memory": true
+        }
+      ]
     }
   }
 }

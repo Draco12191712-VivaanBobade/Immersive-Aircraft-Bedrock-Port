@@ -8,6 +8,9 @@
         "value": [
           {
             "ia_scope@ia_ui.scope_overlay": {}
+          },
+          {
+            "ia_frost@ia_ui.frost_overlay": {}
           }
         ]
       }
@@ -21,7 +24,7 @@
       },
       {
         "binding_type": "view",
-        "source_property_name": "(not ((#hud_title_text_string = '§s§c§o§p§e§r') or (#hud_title_text_string = '§n§o§s§c§r') or (#hud_title_text_string = '§r§i§d§e§r')))",
+        "source_property_name": "(not ((#hud_title_text_string = '§s§c§o§p§e§r') or (#hud_title_text_string = '§n§o§s§c§r') or (((#hud_title_text_string = '§r§i§d§e§r') or (#hud_title_text_string = '§c§o§l§1§r')) or (#hud_title_text_string = '§c§o§l§2§r'))))",
         "target_property_name": "#visible"
       }
     ]
@@ -50,7 +53,7 @@
                 },
                 {
                   "binding_type": "view",
-                  "source_property_name": "(not ((#hud_title_text_string = '§r§i§d§e§r') or (#hud_title_text_string = '§s§c§o§p§e§r')))",
+                  "source_property_name": "(not ((((#hud_title_text_string = '§r§i§d§e§r') or (#hud_title_text_string = '§c§o§l§1§r')) or (#hud_title_text_string = '§c§o§l§2§r')) or (#hud_title_text_string = '§s§c§o§p§e§r')))",
                   "target_property_name": "#visible"
                 }
               ],
@@ -103,7 +106,7 @@
                 },
                 {
                   "binding_type": "view",
-                  "source_property_name": "(not ((#hud_title_text_string = '§r§i§d§e§r') or (#hud_title_text_string = '§s§c§o§p§e§r')))",
+                  "source_property_name": "(not ((((#hud_title_text_string = '§r§i§d§e§r') or (#hud_title_text_string = '§c§o§l§1§r')) or (#hud_title_text_string = '§c§o§l§2§r')) or (#hud_title_text_string = '§s§c§o§p§e§r')))",
                   "target_property_name": "#visible"
                 }
               ],
@@ -160,7 +163,7 @@
                 },
                 {
                   "binding_type": "view",
-                  "source_property_name": "(not ((#hud_title_text_string = '§r§i§d§e§r') or (#hud_title_text_string = '§s§c§o§p§e§r')))",
+                  "source_property_name": "(not ((((#hud_title_text_string = '§r§i§d§e§r') or (#hud_title_text_string = '§c§o§l§1§r')) or (#hud_title_text_string = '§c§o§l§2§r')) or (#hud_title_text_string = '§s§c§o§p§e§r')))",
                   "target_property_name": "#visible"
                 }
               ],
@@ -213,7 +216,7 @@
                 },
                 {
                   "binding_type": "view",
-                  "source_property_name": "(not ((#hud_title_text_string = '§r§i§d§e§r') or (#hud_title_text_string = '§s§c§o§p§e§r')))",
+                  "source_property_name": "(not ((((#hud_title_text_string = '§r§i§d§e§r') or (#hud_title_text_string = '§c§o§l§1§r')) or (#hud_title_text_string = '§c§o§l§2§r')) or (#hud_title_text_string = '§s§c§o§p§e§r')))",
                   "target_property_name": "#visible"
                 }
               ],
@@ -270,7 +273,7 @@
                 },
                 {
                   "binding_type": "view",
-                  "source_property_name": "(not ((#hud_title_text_string = '§r§i§d§e§r') or (#hud_title_text_string = '§s§c§o§p§e§r')))",
+                  "source_property_name": "(not ((((#hud_title_text_string = '§r§i§d§e§r') or (#hud_title_text_string = '§c§o§l§1§r')) or (#hud_title_text_string = '§c§o§l§2§r')) or (#hud_title_text_string = '§s§c§o§p§e§r')))",
                   "target_property_name": "#visible"
                 }
               ],

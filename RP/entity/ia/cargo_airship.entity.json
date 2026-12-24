@@ -4,7 +4,8 @@
     "description": {
       "identifier": "ia:cargo_airship",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "ia_beam": "entity_beam_additive"
       },
       "textures": {
         "banner": "textures/entity/banner/banner_base",
@@ -19,14 +20,22 @@
         "tex1_vmh": "textures/ia/entity/airship_color_vmh",
         "tex1_vh": "textures/ia/entity/airship_color_vh",
         "tex0_vmh": "textures/ia/entity/cargo_airship_vmh",
-        "tex0_vh": "textures/ia/entity/cargo_airship_vh"
+        "tex0_vh": "textures/ia/entity/cargo_airship_vh",
+        "ia_lamp": "textures/ia/entity/lamp",
+        "ia_beam1": "textures/ia/entity/beam1",
+        "ia_beam2": "textures/ia/entity/beam2",
+        "ia_beam3": "textures/ia/entity/beam3",
+        "ia_beam4": "textures/ia/entity/beam4"
       },
       "geometry": {
         "banner_0": "geometry.ia.cargo_airship.banner_0",
         "colored_1": "geometry.ia.cargo_airship.colored_1",
         "main_0": "geometry.ia.cargo_airship.main_0",
         "sails_0": "geometry.ia.cargo_airship.sails_0",
-        "uncolored_0": "geometry.ia.cargo_airship.uncolored_0"
+        "uncolored_0": "geometry.ia.cargo_airship.uncolored_0",
+        "ia_lamp": "geometry.ia.cargo_airship.lamp",
+        "ia_lens": "geometry.ia.cargo_airship.lens",
+        "ia_beam": "geometry.ia.cargo_airship.beam"
       },
       "animations": {
         "main": "animation.ia.cargo_airship.main",
@@ -34,7 +43,8 @@
         "fx_bubbles": "animation.ia.cargo_airship.fx_bubbles",
         "fx_boost": "animation.ia.cargo_airship.fx_boost",
         "fx_engine": "animation.ia.cargo_airship.fx_engine",
-        "fx_trails": "animation.ia.cargo_airship.fx_trails"
+        "fx_trails": "animation.ia.cargo_airship.fx_trails",
+        "ia_beam": "animation.ia.beam"
       },
       "particle_effects": {
         "smoke": "ia:smoke",
@@ -73,7 +83,8 @@
           },
           {
             "fx_trails": "q.property('ia:trails') && q.property('ia:speed') > 0.01"
-          }
+          },
+          "ia_beam"
         ]
       },
       "render_controllers": [
@@ -81,7 +92,16 @@
         "controller.render.ia.cargo_airship.colored_1",
         "controller.render.ia.cargo_airship.main_0",
         "controller.render.ia.cargo_airship.sails_0",
-        "controller.render.ia.cargo_airship.uncolored_0"
+        "controller.render.ia.cargo_airship.uncolored_0",
+        {
+          "controller.render.ia.search.lamp": "q.property('ia:beam') >= 0"
+        },
+        {
+          "controller.render.ia.search.lens": "q.property('ia:beam') >= 0"
+        },
+        {
+          "controller.render.ia.search.beam": "q.property('ia:beam') > 0"
+        }
       ],
       "enable_attachables": false
     }

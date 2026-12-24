@@ -1,0 +1,8 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "held_stereo",
+    "metalness_emissive_roughness": "held_stereo_mers",
+    "normal": "held_stereo_normal"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ia.beam": {
+      "loop": true,
+      "bones": {
+        "ia_beam": {
+          "scale": [
+            "q.property('ia:beam_r')",
+            "q.property('ia:beam_l')",
+            "q.property('ia:beam_r')"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "held_camp_roll_vn",
+    "normal": "held_camp_roll_normal"
+  }
+}

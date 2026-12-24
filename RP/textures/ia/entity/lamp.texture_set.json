@@ -1,0 +1,8 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "lamp",
+    "metalness_emissive_roughness": "lamp_mers",
+    "normal": "lamp_normal"
+  }
+}

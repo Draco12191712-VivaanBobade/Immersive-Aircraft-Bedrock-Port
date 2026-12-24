@@ -4,7 +4,8 @@
     "description": {
       "identifier": "ia:bamboo_hopper",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "ia_beam": "entity_beam_additive"
       },
       "textures": {
         "tex0": "textures/ia/entity/bamboo_hopper",
@@ -84,7 +85,12 @@
         "wpn_tpd_vmh": "textures/ia/entity/torpedo_vmh",
         "wpn_tpd_vh": "textures/ia/entity/torpedo_vh",
         "wpn_ts_vmh": "textures/ia/entity/telescope_vmh",
-        "wpn_ts_vh": "textures/ia/entity/telescope_vh"
+        "wpn_ts_vh": "textures/ia/entity/telescope_vh",
+        "ia_lamp": "textures/ia/entity/lamp",
+        "ia_beam1": "textures/ia/entity/beam1",
+        "ia_beam2": "textures/ia/entity/beam2",
+        "ia_beam3": "textures/ia/entity/beam3",
+        "ia_beam4": "textures/ia/entity/beam4"
       },
       "geometry": {
         "main_0": "geometry.ia.bamboo_hopper.main_0",
@@ -99,7 +105,10 @@
         "wpn_rc_0": "geometry.ia.bamboo_hopper.wpn_rc_0",
         "wpn_rocket_pod_0": "geometry.ia.bamboo_hopper.wpn_rocket_pod_0",
         "wpn_tpd_0": "geometry.ia.bamboo_hopper.wpn_tpd_0",
-        "wpn_ts_0": "geometry.ia.bamboo_hopper.wpn_ts_0"
+        "wpn_ts_0": "geometry.ia.bamboo_hopper.wpn_ts_0",
+        "ia_lamp": "geometry.ia.bamboo_hopper.lamp",
+        "ia_lens": "geometry.ia.bamboo_hopper.lens",
+        "ia_beam": "geometry.ia.bamboo_hopper.beam"
       },
       "animations": {
         "main": "animation.ia.bamboo_hopper.main",
@@ -108,7 +117,8 @@
         "fx_boost": "animation.ia.bamboo_hopper.fx_boost",
         "fx_engine": "animation.ia.bamboo_hopper.fx_engine",
         "fx_splash": "animation.ia.bamboo_hopper.fx_splash",
-        "fx_trails": "animation.ia.bamboo_hopper.fx_trails"
+        "fx_trails": "animation.ia.bamboo_hopper.fx_trails",
+        "ia_beam": "animation.ia.beam"
       },
       "particle_effects": {
         "smoke": "ia:smoke",
@@ -242,7 +252,8 @@
           },
           {
             "fx_trails": "q.property('ia:trails') && q.property('ia:speed') > 0.01"
-          }
+          },
+          "ia_beam"
         ]
       },
       "render_controllers": [
@@ -258,7 +269,16 @@
         "controller.render.ia.bamboo_hopper.wpn_rc_0",
         "controller.render.ia.bamboo_hopper.wpn_rocket_pod_0",
         "controller.render.ia.bamboo_hopper.wpn_tpd_0",
-        "controller.render.ia.bamboo_hopper.wpn_ts_0"
+        "controller.render.ia.bamboo_hopper.wpn_ts_0",
+        {
+          "controller.render.ia.search.lamp": "q.property('ia:beam') >= 0"
+        },
+        {
+          "controller.render.ia.search.lens": "q.property('ia:beam') >= 0"
+        },
+        {
+          "controller.render.ia.search.beam": "q.property('ia:beam') > 0"
+        }
       ],
       "enable_attachables": false
     }

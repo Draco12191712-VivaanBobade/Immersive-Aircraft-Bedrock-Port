@@ -1,0 +1,25 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ia:walker",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ia/entity/held_ladder",
+        "default_vm": "textures/ia/entity/held_ladder_vm",
+        "default_vn": "textures/ia/entity/held_ladder_vn",
+        "default_v0": "textures/ia/entity/held_ladder_v0",
+        "default_vmh": "textures/ia/entity/held_ladder_vmh",
+        "default_vh": "textures/ia/entity/held_ladder_vh"
+      },
+      "geometry": {
+        "default": "geometry.ia.walker"
+      },
+      "render_controllers": [
+        "controller.render.ia.walker"
+      ]
+    }
+  }
+}

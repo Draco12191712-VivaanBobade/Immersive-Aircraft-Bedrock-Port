@@ -1,0 +1,72 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "ia:smoke_canister",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ia/entity/held_smoke_canister",
+        "vm": "textures/ia/entity/held_smoke_canister_vm",
+        "vn": "textures/ia/entity/held_smoke_canister_vn",
+        "v0": "textures/ia/entity/held_smoke_canister_v0",
+        "vmh": "textures/ia/entity/held_smoke_canister_vmh",
+        "vh": "textures/ia/entity/held_smoke_canister_vh",
+        "icon": "textures/ia/items/smoke_canister"
+      },
+      "geometry": {
+        "weapon": "geometry.ia.mini.smoke_canister",
+        "flat": "geometry.ia.flat"
+      },
+      "animations": {
+        "pose_fp": "animation.ia.mini.pose_fp",
+        "pose_tp": "animation.ia.mini.pose_tp",
+        "size": "animation.ia.mini.size",
+        "react": "animation.ia.mini.part",
+        "flat_fp": "animation.ia.flat.wield_fp",
+        "flat_tp": "animation.ia.flat.wield_tp"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.ia_k = 1.35;",
+          "v.ia_cy = q.camera_rotation(1);",
+          "v.ia_d = math.clamp(math.mod(v.ia_cy - (v.ia_py ?? v.ia_cy) + 540, 360) - 180, -25, 25);",
+          "v.ia_py = v.ia_cy;",
+          "v.ia_sw = math.lerp(v.ia_sw ?? 0, v.ia_d, 0.15);",
+          "v.ia_dm = q.modified_distance_moved;",
+          "v.ia_v = math.clamp((v.ia_dm - (v.ia_pm ?? v.ia_dm)) / math.max(q.delta_time, 0.001), 0, 8);",
+          "v.ia_pm = v.ia_dm;",
+          "v.ia_mv = math.lerp(v.ia_mv ?? 0, math.clamp(v.ia_v / 4.3, 0, 1), 0.2);",
+          "v.ia_wb = math.sin(v.ia_dm * 38.17) * v.ia_mv;",
+          "v.ia_sp = math.lerp(v.ia_sp ?? 0, v.ia_v > 5.0 ? 1 : 0, 0.1);",
+          "v.ia_spin = (v.ia_spin ?? 0) + q.delta_time * (3 + 12 * v.ia_mv);"
+        ],
+        "animate": [
+          {
+            "pose_fp": "c.is_first_person"
+          },
+          {
+            "pose_tp": "!c.is_first_person"
+          },
+          "size",
+          "react",
+          {
+            "flat_fp": "c.is_first_person"
+          },
+          {
+            "flat_tp": "!c.is_first_person"
+          }
+        ]
+      },
+      "render_controllers": [
+        {
+          "controller.render.ia.mini.weapon": "!q.is_in_ui && q.is_pack_setting_enabled('ia:items_3d')"
+        },
+        {
+          "controller.render.ia.flat": "!(!q.is_in_ui && q.is_pack_setting_enabled('ia:items_3d'))"
+        }
+      ]
+    }
+  }
+}

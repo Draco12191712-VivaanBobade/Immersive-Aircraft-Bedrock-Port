@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.ia.search.lamp": {
+      "geometry": "Geometry.ia_lamp",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.ia_lamp"
+      ]
+    },
+    "controller.render.ia.search.lens": {
+      "geometry": "Geometry.ia_lens",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.ia_lamp"
+      ],
+      "ignore_lighting": true
+    },
+    "controller.render.ia.search.beam": {
+      "arrays": {
+        "textures": {
+          "Array.beam": [
+            "Texture.ia_beam1",
+            "Texture.ia_beam2",
+            "Texture.ia_beam3",
+            "Texture.ia_beam4"
+          ]
+        }
+      },
+      "geometry": "Geometry.ia_beam",
+      "materials": [
+        {
+          "*": "Material.ia_beam"
+        }
+      ],
+      "textures": [
+        "Array.beam[math.clamp(math.floor(q.property('ia:beam') * 4), 0, 3)]"
+      ],
+      "ignore_lighting": true
+    }
+  }
+}

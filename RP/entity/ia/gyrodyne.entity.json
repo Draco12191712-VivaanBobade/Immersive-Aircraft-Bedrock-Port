@@ -4,7 +4,8 @@
     "description": {
       "identifier": "ia:gyrodyne",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "ia_beam": "entity_beam_additive"
       },
       "textures": {
         "tex0": "textures/ia/entity/gyrodyne",
@@ -84,7 +85,12 @@
         "wpn_tpd_vmh": "textures/ia/entity/torpedo_vmh",
         "wpn_tpd_vh": "textures/ia/entity/torpedo_vh",
         "wpn_ts_vmh": "textures/ia/entity/telescope_vmh",
-        "wpn_ts_vh": "textures/ia/entity/telescope_vh"
+        "wpn_ts_vh": "textures/ia/entity/telescope_vh",
+        "ia_lamp": "textures/ia/entity/lamp",
+        "ia_beam1": "textures/ia/entity/beam1",
+        "ia_beam2": "textures/ia/entity/beam2",
+        "ia_beam3": "textures/ia/entity/beam3",
+        "ia_beam4": "textures/ia/entity/beam4"
       },
       "geometry": {
         "main_0": "geometry.ia.gyrodyne.main_0",
@@ -99,13 +105,17 @@
         "wpn_rc_0": "geometry.ia.gyrodyne.wpn_rc_0",
         "wpn_rocket_pod_0": "geometry.ia.gyrodyne.wpn_rocket_pod_0",
         "wpn_tpd_0": "geometry.ia.gyrodyne.wpn_tpd_0",
-        "wpn_ts_0": "geometry.ia.gyrodyne.wpn_ts_0"
+        "wpn_ts_0": "geometry.ia.gyrodyne.wpn_ts_0",
+        "ia_lamp": "geometry.ia.gyrodyne.lamp",
+        "ia_lens": "geometry.ia.gyrodyne.lens",
+        "ia_beam": "geometry.ia.gyrodyne.beam"
       },
       "animations": {
         "main": "animation.ia.gyrodyne.main",
         "fx_damage": "animation.ia.gyrodyne.fx_damage",
         "fx_bubbles": "animation.ia.gyrodyne.fx_bubbles",
-        "fx_boost": "animation.ia.gyrodyne.fx_boost"
+        "fx_boost": "animation.ia.gyrodyne.fx_boost",
+        "ia_beam": "animation.ia.beam"
       },
       "particle_effects": {
         "smoke": "ia:smoke",
@@ -164,7 +174,8 @@
           },
           {
             "fx_boost": "q.property('ia:boost') > 0"
-          }
+          },
+          "ia_beam"
         ]
       },
       "render_controllers": [
@@ -180,7 +191,16 @@
         "controller.render.ia.gyrodyne.wpn_rc_0",
         "controller.render.ia.gyrodyne.wpn_rocket_pod_0",
         "controller.render.ia.gyrodyne.wpn_tpd_0",
-        "controller.render.ia.gyrodyne.wpn_ts_0"
+        "controller.render.ia.gyrodyne.wpn_ts_0",
+        {
+          "controller.render.ia.search.lamp": "q.property('ia:beam') >= 0"
+        },
+        {
+          "controller.render.ia.search.lens": "q.property('ia:beam') >= 0"
+        },
+        {
+          "controller.render.ia.search.beam": "q.property('ia:beam') > 0"
+        }
       ],
       "enable_attachables": false
     }

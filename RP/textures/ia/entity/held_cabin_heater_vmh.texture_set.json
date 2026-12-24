@@ -1,0 +1,8 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "held_cabin_heater_vmh",
+    "metalness_emissive_roughness": "held_cabin_heater_mers",
+    "heightmap": "held_cabin_heater_heightmap"
+  }
+}

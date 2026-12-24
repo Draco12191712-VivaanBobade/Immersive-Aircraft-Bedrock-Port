@@ -4,7 +4,8 @@
     "description": {
       "identifier": "ia:biplane",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "ia_beam": "entity_beam_additive"
       },
       "textures": {
         "banner": "textures/entity/banner/banner_base",
@@ -85,7 +86,12 @@
         "wpn_tpd_vmh": "textures/ia/entity/torpedo_vmh",
         "wpn_tpd_vh": "textures/ia/entity/torpedo_vh",
         "wpn_ts_vmh": "textures/ia/entity/telescope_vmh",
-        "wpn_ts_vh": "textures/ia/entity/telescope_vh"
+        "wpn_ts_vh": "textures/ia/entity/telescope_vh",
+        "ia_lamp": "textures/ia/entity/lamp",
+        "ia_beam1": "textures/ia/entity/beam1",
+        "ia_beam2": "textures/ia/entity/beam2",
+        "ia_beam3": "textures/ia/entity/beam3",
+        "ia_beam4": "textures/ia/entity/beam4"
       },
       "geometry": {
         "banner_0": "geometry.ia.biplane.banner_0",
@@ -101,7 +107,10 @@
         "wpn_rc_0": "geometry.ia.biplane.wpn_rc_0",
         "wpn_rocket_pod_0": "geometry.ia.biplane.wpn_rocket_pod_0",
         "wpn_tpd_0": "geometry.ia.biplane.wpn_tpd_0",
-        "wpn_ts_0": "geometry.ia.biplane.wpn_ts_0"
+        "wpn_ts_0": "geometry.ia.biplane.wpn_ts_0",
+        "ia_lamp": "geometry.ia.biplane.lamp",
+        "ia_lens": "geometry.ia.biplane.lens",
+        "ia_beam": "geometry.ia.biplane.beam"
       },
       "animations": {
         "main": "animation.ia.biplane.main",
@@ -109,7 +118,8 @@
         "fx_bubbles": "animation.ia.biplane.fx_bubbles",
         "fx_boost": "animation.ia.biplane.fx_boost",
         "fx_engine": "animation.ia.biplane.fx_engine",
-        "fx_trails": "animation.ia.biplane.fx_trails"
+        "fx_trails": "animation.ia.biplane.fx_trails",
+        "ia_beam": "animation.ia.beam"
       },
       "particle_effects": {
         "smoke": "ia:smoke",
@@ -174,7 +184,8 @@
           },
           {
             "fx_trails": "q.property('ia:trails') && q.property('ia:speed') > 0.01"
-          }
+          },
+          "ia_beam"
         ]
       },
       "render_controllers": [
@@ -191,7 +202,16 @@
         "controller.render.ia.biplane.wpn_rc_0",
         "controller.render.ia.biplane.wpn_rocket_pod_0",
         "controller.render.ia.biplane.wpn_tpd_0",
-        "controller.render.ia.biplane.wpn_ts_0"
+        "controller.render.ia.biplane.wpn_ts_0",
+        {
+          "controller.render.ia.search.lamp": "q.property('ia:beam') >= 0"
+        },
+        {
+          "controller.render.ia.search.lens": "q.property('ia:beam') >= 0"
+        },
+        {
+          "controller.render.ia.search.beam": "q.property('ia:beam') > 0"
+        }
       ],
       "enable_attachables": false
     }

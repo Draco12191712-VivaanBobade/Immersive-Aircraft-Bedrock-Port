@@ -1,0 +1,8 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "held_ladder",
+    "metalness_emissive_roughness": "held_ladder_mers",
+    "normal": "held_ladder_normal"
+  }
+}

@@ -8590,5 +8590,57 @@
         }
       }
     ]
+  },
+  "frost_overlay": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 0,
+    "controls": [
+      {
+        "f1": {
+          "type": "image",
+          "texture": "textures/ui/ia/frost1",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_type": "global"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#hud_title_text_string = '§c§o§l§1§r')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "f2": {
+          "type": "image",
+          "texture": "textures/ui/ia/frost2",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_type": "global"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#hud_title_text_string = '§c§o§l§2§r')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      }
+    ]
   }
 }

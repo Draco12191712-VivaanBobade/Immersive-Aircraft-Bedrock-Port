@@ -1,0 +1,8 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "camp_roll",
+    "metalness_emissive_roughness": "camp_roll_mers",
+    "normal": "camp_roll_normal"
+  }
+}

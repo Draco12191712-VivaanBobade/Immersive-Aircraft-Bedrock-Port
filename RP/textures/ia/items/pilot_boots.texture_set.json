@@ -1,0 +1,8 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "pilot_boots",
+    "metalness_emissive_roughness": "pilot_boots_mers",
+    "normal": "pilot_boots_normal"
+  }
+}

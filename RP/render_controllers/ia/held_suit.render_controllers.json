@@ -1,0 +1,16 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.ia.held_suit": {
+      "geometry": "Geometry.held",
+      "materials": [
+        {
+          "*": "Material.held"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    }
+  }
+}
