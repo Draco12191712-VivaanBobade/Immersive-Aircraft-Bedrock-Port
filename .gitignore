@@ -26,5 +26,6 @@ extras/
 TESTING.md
 wiki/
 Marketing/Trailer Video.mov
+Marketing/*.mp4
 
 # Incase you wanted to know, the extras folder holds uncompiled .bbmodel files, uncompressed audio, decompiled Java .class files, unedited textures pulled from the original mod for reference during porting, and proprietary files from the Bedrock Schematic Engine I created.
